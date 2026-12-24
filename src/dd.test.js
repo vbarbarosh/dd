@@ -379,3 +379,134 @@ describe('dd', function () {
         assert.throws(() => dd({move: () => {}}), /\[event\] object is required/);
     });
 });
+
+describe('dd.prevent_default', function () {
+    let el;
+
+    // Whether something has stopped what the browser would do by itself
+    function is_prevented(target, type, detail = 0) {
+        return !target.dispatchEvent(new window.MouseEvent(type, {bubbles: true, cancelable: true, detail}));
+    }
+
+    function is_capture(options) {
+        return (typeof options === 'object') ? options.capture : Boolean(options);
+    }
+
+    function press(threshold) {
+        const event = new window.PointerEvent('pointerdown', {clientX: 100, clientY: 50, pointerId: 1, bubbles: true, cancelable: true});
+        const out = {event, threshold, mixins: [dd.prevent_default()]};
+        el.addEventListener('pointerdown', () => dd(out), {once: true});
+        el.dispatchEvent(event);
+        return out;
+    }
+
+    beforeEach(function () {
+        el = document.body.appendChild(document.createElement('a'));
+        el.textContent = 'A link';
+    });
+
+    afterEach(function () {
+        el.remove();
+    });
+
+    it('should prevent the default of the press without a threshold', function () {
+        const context = press(0);
+        assert.equal(context.event.defaultPrevented, true);
+        pointermove(300, 50);
+        pointerup(300, 50);
+        assert.equal(is_prevented(el, 'click', 1), false, 'nothing told a drag from a click');
+    });
+
+    it('should stop a native drag and a text selection from the press to the end', function () {
+        assert.equal(is_prevented(el, 'dragstart'), false);
+        const context = press(20);
+        assert.equal(context.event.defaultPrevented, false, 'below the threshold the press is a plain one');
+        assert.equal(is_prevented(el, 'dragstart'), true);
+        assert.equal(is_prevented(el.firstChild, 'selectstart'), true);
+        pointermove(300, 50);
+        assert.equal(is_prevented(el, 'dragstart'), true);
+        pointerup(300, 50);
+        assert.equal(is_prevented(el, 'dragstart'), false);
+        assert.equal(is_prevented(el.firstChild, 'selectstart'), false);
+    });
+
+    it('should leave the caret in an editable alone', function () {
+        // jsdom has no [isContentEditable]
+        el.isContentEditable = true;
+        press(20);
+        assert.equal(is_prevented(el.firstChild, 'selectstart'), false);
+        pointerup(100, 50);
+    });
+
+    it('should prevent the click that ends a drag with a threshold', function () {
+        press(20);
+        pointermove(300, 50);
+        pointerup(300, 50);
+        assert.equal(is_prevented(el, 'click', 1), true);
+        assert.equal(is_prevented(el, 'click', 1), false, 'one press, one click');
+    });
+
+    it('should prevent the click that comes after ESC', function () {
+        press(20);
+        pointermove(300, 50);
+        document.dispatchEvent(new window.KeyboardEvent('keydown', {key: 'Escape'}));
+        pointerup(300, 50);
+        assert.equal(is_prevented(el, 'click', 1), true);
+    });
+
+    it('should leave the click of a press below the threshold alone', function () {
+        press(20);
+        pointermove(110, 50);
+        pointerup(110, 50);
+        assert.equal(is_prevented(el, 'click', 1), false);
+    });
+
+    it('should take its listeners off again', function () {
+        const listeners = [];
+        document.addEventListener = function (...args) {
+            listeners.push(args);
+            window.EventTarget.prototype.addEventListener.apply(document, args);
+        };
+        document.removeEventListener = function (type, fn, options) {
+            const i = listeners.findIndex(v => v[0] === type && v[1] === fn && is_capture(v[2]) === is_capture(options));
+            assert.notEqual(i, -1, `[${type}] should be on`);
+            listeners.splice(i, 1);
+            window.EventTarget.prototype.removeEventListener.call(document, type, fn, options);
+        };
+        try {
+            press(20);
+            pointermove(300, 50);
+            pointerup(300, 50);
+            is_prevented(el, 'click', 1);
+            assert.deepEqual(listeners.map(v => v[0]), [], 'after the click');
+
+            press(20);
+            pointermove(300, 50);
+            pointerup(300, 50);
+            press(20);
+            pointerup(100, 50);
+            assert.deepEqual(listeners.map(v => v[0]), [], 'no click came, only the next press');
+        }
+        finally {
+            delete document.addEventListener;
+            delete document.removeEventListener;
+        }
+    });
+
+    it('should leave the clicks after the drag alone', function () {
+        press(20);
+        pointermove(300, 50);
+        pointerup(300, 50);
+
+        // Released where it gives no click
+        assert.equal(is_prevented(el, 'click', 0), false, 'a key or a script');
+        el.dispatchEvent(new window.PointerEvent('pointerdown', {bubbles: true}));
+        assert.equal(is_prevented(el, 'click', 1), false, 'the next press');
+
+        press(20);
+        pointermove(300, 50);
+        pointerup(300, 50);
+        el.dispatchEvent(new window.MouseEvent('mousedown', {bubbles: true}));
+        assert.equal(is_prevented(el, 'click', 1), false, 'the next press without PointerEvent');
+    });
+});

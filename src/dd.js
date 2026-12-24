@@ -219,10 +219,24 @@ dd.grid = function (n) {
     };
 };
 
+// With a threshold [begin] comes with a move, too late to stop what the
+// browser started at the press: its own drag of an image or a link, or a text
+// selection. Until then the press is a plain one, for a click or for focus.
 dd.prevent_default = function () {
     return {
+        begin_nothreshold: function () {
+            document.addEventListener('dragstart', prevent, true);
+            document.addEventListener('selectstart', prevent_selection, true);
+        },
         begin: function (ctx) {
             ctx.event.preventDefault();
+            if (ctx.threshold > 0) {
+                prevent_next_click();
+            }
+        },
+        end_nothreshold: function () {
+            document.removeEventListener('dragstart', prevent, true);
+            document.removeEventListener('selectstart', prevent_selection, true);
         },
     };
 };
@@ -239,6 +253,46 @@ dd.no_pointer_events = function () {
         },
     };
 };
+
+function prevent(event)
+{
+    event.preventDefault();
+}
+
+function prevent_selection(event)
+{
+    // It is sent to the text itself
+    const el = (event.target.nodeType === 3) ? event.target.parentNode : event.target;
+
+    // The caret of an editable is a selection too
+    if (!el.isContentEditable) {
+        event.preventDefault();
+    }
+}
+
+// The release of a dragged link is a click on it, and would open it. One press
+// gives one click at most, so what is set during a press and dropped at the
+// next one meets no other click. A key and a script click without a press:
+// their [detail] is 0.
+function prevent_next_click()
+{
+    document.addEventListener('click', click, true);
+    document.addEventListener('pointerdown', off, true);
+    document.addEventListener('mousedown', off, true);
+
+    function click(event) {
+        if (event.detail > 0) {
+            event.preventDefault();
+            off();
+        }
+    }
+
+    function off() {
+        document.removeEventListener('click', click, true);
+        document.removeEventListener('pointerdown', off, true);
+        document.removeEventListener('mousedown', off, true);
+    }
+}
 
 // dd.threshold = function (n) {
 //     return {
