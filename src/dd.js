@@ -4,10 +4,10 @@
 // + rudimentary support for threshold
 // + cancel when ESC is pressed, window loses focus, or pointer is canceled
 // + ignore other pointers (multi-touch) during an active drag
+// + cancel when the button was released where the page does not hear it
 // - no need to pass an event object
 // - prevent execution of several dd in parallel
 // - start when left button was pressed
-// - cancel when mouse button was released outside, then moved inside
 
 let active = 0;
 
@@ -27,6 +27,10 @@ function dd(context)
     // [pointerId] is undefined when a MouseEvent was passed in; in that
     // case no filtering is done.
     const pointer_id = context.event.pointerId;
+
+    // A press made by a script may hold no button: such a drag goes on
+    // without one.
+    const is_button_drag = (context.event.buttons > 0);
 
     // 🐛️ This method does not work when [dd] is called from [mousemove] handler.
     //
@@ -103,6 +107,10 @@ function dd(context)
         if (pointer_id !== undefined && event.pointerId !== pointer_id) {
             return;
         }
+        if (is_release_lost(event)) {
+            cancel();
+            return;
+        }
         dd.log('pointermove');
         context.event = event;
         translate();
@@ -124,6 +132,18 @@ function dd(context)
         }
         run('move');
         run('update');
+    }
+
+    // An iframe, a context menu or a dialog can take the release. The
+    // pointer then comes back with no button held.
+    function is_release_lost(event) {
+        if (!is_button_drag || event.buttons !== 0) {
+            return false;
+        }
+
+        // WebKit repeats the last move, without the buttons, while the
+        // right one is still held: only another place is a move.
+        return event.clientX !== context.event.clientX || event.clientY !== context.event.clientY;
     }
 
     function pointerup(event) {

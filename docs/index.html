@@ -315,7 +315,7 @@
         <tr><td><code>dx</code>, <code>dy</code></td><td>Distance traveled: <code>x - x0</code>, <code>y - y0</code>.</td></tr>
         <tr><td><code>client_x</code>, <code>client_y</code>, <code>client_x0</code>, <code>client_y0</code>, <code>client_dx</code>, <code>client_dy</code></td><td>Same, in untranslated client coordinates.</td></tr>
         <tr><td><code>event</code></td><td>The last pointer event seen.</td></tr>
-        <tr><td><code>canceled</code></td><td><code>true</code> when the interaction was canceled: <kbd>ESC</kbd>, the window lost focus, or the browser took over the pointer (<code>pointercancel</code>, e.g. touch scrolling).</td></tr>
+        <tr><td><code>canceled</code></td><td><code>true</code> when the interaction was canceled: <kbd>ESC</kbd>, the window lost focus, the browser took over the pointer (<code>pointercancel</code>, e.g. touch scrolling), or the pointer came back with no button held (released over an iframe or a context menu).</td></tr>
     </table>
 
     <h3>Built-in mixins</h3>

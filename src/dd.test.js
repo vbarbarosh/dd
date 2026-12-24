@@ -1,14 +1,14 @@
 const assert = require('node:assert/strict');
 const dd = require('./dd.js');
 
-function pointerdown(x, y)
+function pointerdown(x, y, buttons = 0)
 {
-    return new window.PointerEvent('pointerdown', {clientX: x, clientY: y, pointerId: 1});
+    return new window.PointerEvent('pointerdown', {clientX: x, clientY: y, pointerId: 1, buttons});
 }
 
-function pointermove(x, y, pointer_id = 1)
+function pointermove(x, y, pointer_id = 1, buttons = 0)
 {
-    document.dispatchEvent(new window.PointerEvent('pointermove', {clientX: x, clientY: y, pointerId: pointer_id}));
+    document.dispatchEvent(new window.PointerEvent('pointermove', {clientX: x, clientY: y, pointerId: pointer_id, buttons}));
 }
 
 function pointerup(x, y, pointer_id = 1)
@@ -229,6 +229,62 @@ describe('dd', function () {
         assert.equal(context.x, 100, 'coordinates should stay at the last pointer position');
     });
 
+    it('should cancel when the pointer moves with no button held', function () {
+        const calls = [];
+        const context = {
+            event: pointerdown(100, 50, 1),
+            ...recorder(['move', 'end', 'end_nothreshold'], calls),
+        };
+        dd(context);
+        pointermove(110, 80, 1, 1);
+
+        // The release went to an iframe, a context menu or a dialog
+        pointermove(300, 80, 1, 0);
+        assert.equal(context.canceled, true);
+        assert.deepEqual(calls, ['move', 'end', 'end_nothreshold']);
+        assert.equal(context.x, 110, 'coordinates should stay at the last move with a button held');
+        assert.equal(context.dx, 10);
+        pointermove(200, 200, 1, 1);
+        assert.equal(context.x, 110, 'detached: pointermove should have no effect');
+    });
+
+    it('should run only end_nothreshold when the release was lost below threshold', function () {
+        const calls = [];
+        const context = {
+            event: pointerdown(100, 50, 2),
+            threshold: 20,
+            ...recorder(['begin', 'move', 'end', 'end_nothreshold'], calls),
+        };
+        dd(context);
+        pointermove(100, 300, 1, 0);
+        assert.equal(context.canceled, true);
+        assert.deepEqual(calls, ['end_nothreshold']);
+    });
+
+    it('should go on when the last move is repeated with no button held', function () {
+        const context = {event: pointerdown(100, 50, 2)};
+        dd(context);
+        pointermove(110, 80, 1, 2);
+
+        // WebKit does this while the right button is held
+        pointermove(110, 80, 1, 0);
+        assert.equal(context.canceled, false);
+        pointermove(120, 90, 1, 2);
+        assert.equal(context.dx, 20);
+        pointerup(120, 90);
+        assert.equal(context.canceled, false);
+    });
+
+    it('should go on without a button when it began without one', function () {
+        const context = {event: pointerdown(100, 50, 0)};
+        dd(context);
+        pointermove(110, 80, 1, 0);
+        assert.equal(context.dx, 10);
+        assert.equal(context.canceled, false);
+        pointerup(110, 80);
+        assert.equal(context.canceled, false);
+    });
+
     it('should ignore other pointers (multi-touch)', function () {
         const context = {event: pointerdown(100, 50)};
         dd(context);
@@ -253,6 +309,11 @@ describe('dd', function () {
             assert.equal(context.canceled, false);
             document.dispatchEvent(new window.MouseEvent('mousemove', {clientX: 200, clientY: 200}));
             assert.equal(context.x, 110, 'detached: mousemove should have no effect');
+
+            const lost = {event: new window.MouseEvent('mousedown', {clientX: 100, clientY: 50, buttons: 1})};
+            dd(lost);
+            document.dispatchEvent(new window.MouseEvent('mousemove', {clientX: 110, clientY: 80, buttons: 0}));
+            assert.equal(lost.canceled, true, 'no button held: the release was lost');
         }
         finally {
             window.PointerEvent = saved;
