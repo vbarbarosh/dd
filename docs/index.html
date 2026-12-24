@@ -289,6 +289,7 @@
         <tr><th>Option</th><th>Description</th></tr>
         <tr><td><code>event</code></td><td><strong>Required.</strong> The initiating <code>PointerEvent</code> or <code>MouseEvent</code>.</td></tr>
         <tr><td><code>threshold</code></td><td>Distance in px the pointer must travel before <code>begin</code>/<code>move</code>/<code>update</code> start firing. Deltas keep measuring from the original press point — <code>begin</code> fires with <code>dx/dy ≈ threshold</code>, so a dragged item realigns with the pointer grip.</td></tr>
+        <tr><td><code>button</code></td><td>The mouse button that drags, numbered as in <code>event.button</code>: <code>0</code>, the main one, by default, <code>1</code> the middle one, <code>2</code> the right one. A press of any other is canceled at once: nothing moves, and <code>end</code> comes with <code>ctx.canceled</code>. For the right one prevent <code>contextmenu</code> on the item too, or its menu ends the drag.</td></tr>
         <tr><td><code>mixins</code></td><td>Array of handler objects. For every event, mixin handlers run first (in array order), then the context's own handler.</td></tr>
     </table>
 
@@ -315,7 +316,7 @@
         <tr><td><code>dx</code>, <code>dy</code></td><td>Distance traveled: <code>x - x0</code>, <code>y - y0</code>.</td></tr>
         <tr><td><code>client_x</code>, <code>client_y</code>, <code>client_x0</code>, <code>client_y0</code>, <code>client_dx</code>, <code>client_dy</code></td><td>Same, in untranslated client coordinates.</td></tr>
         <tr><td><code>event</code></td><td>The last pointer event seen.</td></tr>
-        <tr><td><code>canceled</code></td><td><code>true</code> when the interaction was canceled: <kbd>ESC</kbd>, the window lost focus, the browser took over the pointer (<code>pointercancel</code>, e.g. touch scrolling), or the pointer came back with no button held (released over an iframe or a context menu).</td></tr>
+        <tr><td><code>canceled</code></td><td><code>true</code> when the interaction was canceled: <kbd>ESC</kbd>, the window lost focus, the browser took over the pointer (<code>pointercancel</code>, e.g. touch scrolling), another mouse button than <code>button</code> was pressed, or the pointer came back with no button held (released over an iframe or a context menu).</td></tr>
     </table>
 
     <h3>Built-in mixins</h3>

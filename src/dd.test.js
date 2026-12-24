@@ -296,6 +296,48 @@ describe('dd', function () {
         pointerup(110, 80);
     });
 
+    it('should drag with the main button only', function () {
+        // The middle one, the right one
+        for (const press of [{button: 1, buttons: 4}, {button: 2, buttons: 2}]) {
+            const calls = [];
+            const context = {
+                event: new window.PointerEvent('pointerdown', {clientX: 100, clientY: 50, pointerId: 1, ...press}),
+                ...recorder(['begin_nothreshold', 'begin', 'move', 'end', 'end_nothreshold'], calls),
+            };
+            dd(context);
+            pointermove(110, 80, 1, press.buttons);
+            assert.equal(context.canceled, true);
+            assert.equal(context.dx, 0);
+            assert.deepEqual(calls, ['begin_nothreshold', 'begin', 'end', 'end_nothreshold'], 'what begins ends');
+        }
+    });
+
+    it('should drag with the button asked for', function () {
+        const context = {event: new window.MouseEvent('mousedown', {clientX: 100, clientY: 50, button: 2, buttons: 2}), button: 2};
+        dd(context);
+        document.dispatchEvent(new window.MouseEvent('mousemove', {clientX: 110, clientY: 80, buttons: 2}));
+        document.dispatchEvent(new window.MouseEvent('mouseup', {clientX: 110, clientY: 80, button: 2}));
+        assert.equal(context.dx, 10);
+        assert.equal(context.canceled, false);
+
+        const main = {event: pointerdown(100, 50, 1), button: 2};
+        dd(main);
+        assert.equal(main.canceled, true, 'the main button is another one now');
+    });
+
+    it('should not ask a move for its button', function () {
+        // It is -1 in a [pointermove], and 0 in a [mousemove] whichever is held
+        const pointer = {event: new window.PointerEvent('pointermove', {clientX: 100, clientY: 50, pointerId: 1, button: -1, buttons: 1})};
+        dd(pointer);
+        assert.equal(pointer.canceled, false);
+        pointerup(100, 50);
+
+        const mouse = {event: new window.MouseEvent('mousemove', {clientX: 100, clientY: 50, buttons: 4}), button: 1};
+        dd(mouse);
+        assert.equal(mouse.canceled, false);
+        document.dispatchEvent(new window.MouseEvent('mouseup', {clientX: 100, clientY: 50, button: 1}));
+    });
+
     it('should follow mouse events when a mouse event started it', function () {
         const context = {event: new window.MouseEvent('mousedown', {clientX: 100, clientY: 50, buttons: 1})};
         dd(context);

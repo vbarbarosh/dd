@@ -5,9 +5,9 @@
 // + cancel when ESC is pressed, window loses focus, or pointer is canceled
 // + ignore other pointers (multi-touch) during an active drag
 // + cancel when the button was released where the page does not hear it
+// + start when left button was pressed, or the one asked for
 // - no need to pass an event object
 // - prevent execution of several dd in parallel
-// - start when left button was pressed
 
 let active = 0;
 
@@ -38,6 +38,11 @@ function dd(context)
     const is_mouse_drag = !window.PointerEvent || /^mouse/.test(context.event.type);
     const events = is_mouse_drag ? {move: 'mousemove', up: 'mouseup'} : {move: 'pointermove', up: 'pointerup'};
 
+    // Only a press tells its button: a [pointermove] has -1 there, and a
+    // [mousemove] has 0 whichever is held.
+    const button = context.button || 0;
+    const is_other_button = /down$/.test(context.event.type) && (context.event.button !== button);
+
     // 🐛️ This method does not work when [dd] is called from [mousemove] handler.
     //
     // init.push(function (event) {
@@ -46,6 +51,11 @@ function dd(context)
     // });
 
     begin();
+
+    // Not just ignored: the caller may be waiting for [end]
+    if (is_other_button) {
+        cancel();
+    }
 
     function begin() {
         active++;
