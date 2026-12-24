@@ -282,8 +282,8 @@
 
     <p>Starts a drag interaction. Call it from a <code>pointerdown</code> (or <code>mousedown</code>)
        handler and pass the event in — <code>dd</code> throws without it. Document-level listeners are
-       attached immediately (pointer events when the browser supports them, mouse events otherwise)
-       and detached when the interaction ends or is canceled.</p>
+       attached immediately (pointer events after a <code>pointerdown</code>, mouse events after a
+       <code>mousedown</code>) and detached when the interaction ends or is canceled.</p>
 
     <table>
         <tr><th>Option</th><th>Description</th></tr>
@@ -340,7 +340,8 @@
         <li><strong>Multi-touch:</strong> the interaction is bound to the initiating pointer;
             other fingers are ignored.</li>
         <li><strong>Old browsers:</strong> without <code>PointerEvent</code> support (IE, pre-2019
-            Safari) <code>dd</code> falls back to mouse events automatically.</li>
+            Safari) there is no <code>pointerdown</code>: initiate from <code>mousedown</code>, which
+            works everywhere, but with a mouse only.</li>
         <li><strong>Gotcha:</strong> <code>IFRAME</code> and <code>BUTTON[disabled]</code> swallow
             pointer events — <code>dd.no_pointer_events()</code> is the usual cure.
             (<a href="https://jakearchibald.com/2017/events-and-disabled-form-fields/" target="_blank">background</a>)</li>

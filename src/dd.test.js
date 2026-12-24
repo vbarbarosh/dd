@@ -296,6 +296,61 @@ describe('dd', function () {
         pointerup(110, 80);
     });
 
+    it('should follow mouse events when a mouse event started it', function () {
+        const context = {event: new window.MouseEvent('mousedown', {clientX: 100, clientY: 50, buttons: 1})};
+        dd(context);
+        pointermove(300, 300, 1, 1);
+        assert.equal(context.x, 100, 'pointermove is not its event');
+        document.dispatchEvent(new window.MouseEvent('mousemove', {clientX: 110, clientY: 80, buttons: 1}));
+        assert.equal(context.dx, 10);
+        assert.equal(context.dy, 30);
+        document.dispatchEvent(new window.MouseEvent('mouseup', {clientX: 110, clientY: 80}));
+        document.dispatchEvent(new window.MouseEvent('mousemove', {clientX: 200, clientY: 200, buttons: 1}));
+        assert.equal(context.x, 110, 'detached: mousemove should have no effect');
+        assert.equal(context.canceled, false);
+    });
+
+    it('should end after a tap on a touch screen, whose mouse events come late', function () {
+        const calls = [];
+
+        // By then the finger is up: pointerdown and pointerup are over
+        dd({
+            event: new window.MouseEvent('mousedown', {clientX: 100, clientY: 50, buttons: 1}),
+            ...recorder(['begin', 'move', 'end'], calls),
+        });
+        document.dispatchEvent(new window.MouseEvent('mouseup', {clientX: 100, clientY: 50}));
+        assert.deepEqual(calls, ['begin', 'end']);
+        pointermove(300, 300, 2, 1);
+        assert.deepEqual(calls, ['begin', 'end'], 'the next finger should drag nothing');
+    });
+
+    it('should cancel on pointercancel when a mouse event started it', function () {
+        const context = {event: new window.MouseEvent('mousedown', {clientX: 100, clientY: 50, buttons: 1})};
+        dd(context);
+        document.dispatchEvent(new window.PointerEvent('pointercancel', {pointerId: 1}));
+        assert.equal(context.canceled, true);
+    });
+
+    it('should hear nothing after the end', function () {
+        const events = [pointerdown(100, 50, 1), new window.MouseEvent('mousedown', {clientX: 100, clientY: 50, buttons: 1})];
+        for (const event of events) {
+            const calls = [];
+            dd({event, ...recorder(['move', 'update', 'end'], calls)});
+            for (let i = 0; i < 2; ++i) {
+                pointerup(100, 50);
+                document.dispatchEvent(new window.MouseEvent('mouseup', {clientX: 100, clientY: 50}));
+                assert.deepEqual(calls, ['update', 'end']);
+            }
+            pointermove(200, 200, 1, 1);
+            document.dispatchEvent(new window.MouseEvent('mousemove', {clientX: 200, clientY: 200, buttons: 1}));
+            document.dispatchEvent(new window.PointerEvent('pointercancel', {pointerId: 1}));
+            document.dispatchEvent(new window.KeyboardEvent('keydown', {key: 'Escape'}));
+            document.dispatchEvent(new window.Event('scroll'));
+            window.dispatchEvent(new window.Event('blur'));
+            assert.deepEqual(calls, ['update', 'end']);
+        }
+    });
+
     it('should fall back to mouse events without PointerEvent', function () {
         const saved = window.PointerEvent;
         delete window.PointerEvent;

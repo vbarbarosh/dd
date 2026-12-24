@@ -32,6 +32,12 @@ function dd(context)
     // without one.
     const is_button_drag = (context.event.buttons > 0);
 
+    // A drag goes on with the events it began with. After a tap on a touch
+    // screen [mousedown] comes when the finger is already up: only
+    // [mouseup] is still to come.
+    const is_mouse_drag = !window.PointerEvent || /^mouse/.test(context.event.type);
+    const events = is_mouse_drag ? {move: 'mousemove', up: 'mouseup'} : {move: 'pointermove', up: 'pointerup'};
+
     // 🐛️ This method does not work when [dd] is called from [mousemove] handler.
     //
     // init.push(function (event) {
@@ -44,15 +50,9 @@ function dd(context)
     function begin() {
         active++;
         dd.log('begin');
-        if (window.PointerEvent) {
-            document.addEventListener('pointermove', pointermove);
-            document.addEventListener('pointerup', pointerup);
-            document.addEventListener('pointercancel', pointercancel);
-        }
-        else {
-            document.addEventListener('mousemove', pointermove);
-            document.addEventListener('mouseup', pointerup);
-        }
+        document.addEventListener(events.move, pointermove);
+        document.addEventListener(events.up, pointerup);
+        document.addEventListener('pointercancel', pointercancel);
         document.addEventListener('keydown', keydown);
         window.addEventListener('blur', blur);
         // [scroll] does not bubble; capture is the only way to see
@@ -79,15 +79,9 @@ function dd(context)
     function end() {
         active--;
         dd.log('end');
-        if (window.PointerEvent) {
-            document.removeEventListener('pointermove', pointermove);
-            document.removeEventListener('pointerup', pointerup);
-            document.removeEventListener('pointercancel', pointercancel);
-        }
-        else {
-            document.removeEventListener('mousemove', pointermove);
-            document.removeEventListener('mouseup', pointerup);
-        }
+        document.removeEventListener(events.move, pointermove);
+        document.removeEventListener(events.up, pointerup);
+        document.removeEventListener('pointercancel', pointercancel);
         document.removeEventListener('keydown', keydown);
         window.removeEventListener('blur', blur);
         document.removeEventListener('scroll', scroll, {capture: true});
