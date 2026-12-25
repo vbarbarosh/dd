@@ -126,6 +126,14 @@ describe('dd', function () {
         pointerup(30, 65);
     });
 
+    it('should leave coordinates as they are with dd.grid(0)', function () {
+        const context = {event: pointerdown(100, 50), mixins: [dd.grid(0)]};
+        dd(context);
+        pointermove(133, 67);
+        assert.deepEqual([context.x, context.y, context.dx, context.dy], [133, 67, 33, 17]);
+        pointerup(133, 67);
+    });
+
     it('should round what the own translate gave with dd.grid mixin', function () {
         const context = {
             event: pointerdown(107, 57),

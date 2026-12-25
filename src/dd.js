@@ -279,8 +279,11 @@ dd.log = function (method) {
 dd.grid = function (n) {
     return {
         translate: function (ctx) {
-            ctx.x = Math.round(ctx.x/n)*n;
-            ctx.y = Math.round(ctx.y/n)*n;
+            // 0 is no grid
+            if (n) {
+                ctx.x = Math.round(ctx.x/n)*n;
+                ctx.y = Math.round(ctx.y/n)*n;
+            }
         },
     };
 };
