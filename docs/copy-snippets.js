@@ -24,14 +24,18 @@
         if (target) bind_copy(button, target);
     });
 
-    // Safari does not stop by Tab at a box that scrolls, as other browsers do
-    window.addEventListener('load', function () {
+    // Safari does not stop by Tab at a box that scrolls, as other browsers do;
+    // in a narrower window more of them scroll
+    window.addEventListener('load', add_tab_stops);
+    window.addEventListener('resize', add_tab_stops);
+
+    function add_tab_stops() {
         for (const el of document.querySelectorAll('pre, .install-option code, table')) {
             if (el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight) {
                 el.tabIndex = 0;
             }
         }
-    });
+    }
 
     function wrap_copyable(element, text_element, class_name)
     {
