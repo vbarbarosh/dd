@@ -11,7 +11,7 @@ An abstraction for working with the mouse.
             console.log('The end');
         },
         move: function (ctx) {
-            console.log(`Position: x=${ctx.x} y={ctx.y}; distance: dx=${ctx.dx} dy=${ctx.dy}`);
+            console.log(`Position: x=${ctx.x} y=${ctx.y}; distance: dx=${ctx.dx} dy=${ctx.dy}`);
         },
     });
 
@@ -82,9 +82,12 @@ press and release, even when the threshold was never crossed.
 * `dd.no_pointer_events()` disables hit-testing for the whole page, so
   wheel events stop reaching scrollable containers — skip it when the
   user should be able to scroll a container mid-drag.
-* `IFRAME` and `BUTTON[disabled]` stops propagation of mouse
-  events. As a result `dd` will not call `begin` nor `update`
-  handlers ([Events and disabled form fields](https://jakearchibald.com/2017/events-and-disabled-form-fields/)).
+* An `IFRAME` takes the events of a pointer that is over it: `dd` hears
+  neither the moves nor the release there. `dd.no_pointer_events()` is
+  the cure.
+* A `BUTTON[disabled]` takes a `mousedown` on it and a `mouseup` over it
+  ([Events and disabled form fields](https://jakearchibald.com/2017/events-and-disabled-form-fields/)).
+  A drag that begins with `pointerdown` is not affected.
 
 ## Resources
 
