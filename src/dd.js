@@ -24,6 +24,8 @@ function dd(context)
     }
 
     let waiting_threshold = (context.threshold > 0);
+    let unheld_move = null;
+
     // [pointerId] is undefined when a MouseEvent was passed in; in that
     // case no filtering is done.
     const pointer_id = context.event.pointerId;
@@ -123,10 +125,11 @@ function dd(context)
         if (pointer_id !== undefined && event.pointerId !== pointer_id) {
             return;
         }
-        if (is_release_lost(event)) {
-            cancel();
+        if (is_button_drag && event.buttons === 0) {
+            pointermove_unheld(event);
             return;
         }
+        unheld_move = null;
         dd.log('pointermove');
         context.event = event;
         translate();
@@ -151,16 +154,16 @@ function dd(context)
         run('update');
     }
 
-    // An iframe, a context menu or a dialog can take the release. The
-    // pointer then comes back with no button held.
-    function is_release_lost(event) {
-        if (!is_button_drag || event.buttons !== 0) {
-            return false;
+    // An iframe, a context menu or a dialog can take the release: the
+    // pointer then comes back with no button held. Two such moves in a row,
+    // at two places, tell it. One does not: WebKit repeats the last move so
+    // while the right button is held, and on Linux it sends one right before
+    // the release when the button is let go outside the window.
+    function pointermove_unheld(event) {
+        if (unheld_move && (event.clientX !== unheld_move.clientX || event.clientY !== unheld_move.clientY)) {
+            cancel();
         }
-
-        // WebKit repeats the last move, without the buttons, while the
-        // right one is still held: only another place is a move.
-        return event.clientX !== context.event.clientX || event.clientY !== context.event.clientY;
+        unheld_move = event;
     }
 
     function pointerup(event) {

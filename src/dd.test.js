@@ -340,6 +340,7 @@ describe('dd', function () {
 
         // The release went to an iframe, a context menu or a dialog
         pointermove(300, 80, 1, 0);
+        pointermove(300, 90, 1, 0);
         assert.equal(context.canceled, true);
         assert.deepEqual(calls, ['move', 'end', 'end_nothreshold']);
         assert.equal(context.x, 110, 'coordinates should stay at the last move with a button held');
@@ -357,8 +358,25 @@ describe('dd', function () {
         };
         dd(context);
         pointermove(100, 300, 1, 0);
+        pointermove(110, 300, 1, 0);
         assert.equal(context.canceled, true);
         assert.deepEqual(calls, ['end_nothreshold']);
+    });
+
+    it('should drop when one move with no button comes right before the release', function () {
+        const context = {event: pointerdown(100, 50, 1)};
+        dd(context);
+        pointermove(110, 80, 1, 1);
+
+        // WebKit on Linux, the button let go outside the window
+        pointermove(300, 80, 1, 0);
+        assert.equal(context.canceled, false);
+        assert.equal(context.x, 110, 'the item should stay where the button was last held');
+        pointerup(310, 80);
+        assert.equal(context.canceled, false);
+        pointermove(200, 200, 1, 0);
+        pointermove(210, 210, 1, 0);
+        assert.equal(context.canceled, false, 'ended by the release');
     });
 
     it('should go on when the last move is repeated with no button held', function () {
@@ -368,9 +386,12 @@ describe('dd', function () {
 
         // WebKit does this while the right button is held
         pointermove(110, 80, 1, 0);
+        pointermove(110, 80, 1, 0);
         assert.equal(context.canceled, false);
         pointermove(120, 90, 1, 2);
         assert.equal(context.dx, 20);
+        pointermove(120, 90, 1, 0);
+        assert.equal(context.canceled, false);
         pointerup(120, 90);
         assert.equal(context.canceled, false);
     });
@@ -510,6 +531,7 @@ describe('dd', function () {
             const lost = {event: new window.MouseEvent('mousedown', {clientX: 100, clientY: 50, buttons: 1})};
             dd(lost);
             document.dispatchEvent(new window.MouseEvent('mousemove', {clientX: 110, clientY: 80, buttons: 0}));
+            document.dispatchEvent(new window.MouseEvent('mousemove', {clientX: 120, clientY: 80, buttons: 0}));
             assert.equal(lost.canceled, true, 'no button held: the release was lost');
         }
         finally {
