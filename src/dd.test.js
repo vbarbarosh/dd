@@ -16,6 +16,12 @@ function pointerup(x, y, pointer_id = 1)
     document.dispatchEvent(new window.PointerEvent('pointerup', {clientX: x, clientY: y, pointerId: pointer_id}));
 }
 
+function dispatch(el, type, key = 'Escape')
+{
+    const Event = (type === 'keydown') ? window.KeyboardEvent : window.PointerEvent;
+    el.dispatchEvent(new Event(type, {clientX: 110, clientY: 80, pointerId: 1, key, bubbles: true}));
+}
+
 function recorder(names, calls)
 {
     const out = {};
@@ -503,6 +509,100 @@ describe('dd', function () {
         dd(context);
         document.dispatchEvent(new window.PointerEvent('pointercancel', {pointerId: 1}));
         assert.equal(context.canceled, true);
+    });
+
+    it('should hear what an element stops on its way up', async function () {
+        const el = document.body.appendChild(document.createElement('div'));
+        for (const type of ['pointermove', 'pointerup', 'pointercancel', 'keydown']) {
+            el.addEventListener(type, v => v.stopPropagation());
+        }
+        assert.deepEqual(await drag(['pointermove', 'pointerup']), ['move', 'end']);
+        assert.deepEqual(await drag(['pointercancel']), ['canceled']);
+        assert.deepEqual(await drag(['keydown']), ['canceled']);
+        assert.deepEqual(await drag(['pointerup', 'keydown']), ['end'], 'both in one go: the first one counts');
+        el.remove();
+
+        async function drag(types) {
+            const out = [];
+            const context = {
+                event: pointerdown(100, 50),
+                move: () => out.push('move'),
+                end: v => out.push(v.canceled ? 'canceled' : 'end'),
+            };
+            dd(context);
+            for (const type of types) {
+                dispatch(el, type);
+            }
+            await new Promise(v => setTimeout(v, 5));
+            assert.equal(context.canceled, out.includes('canceled'));
+            return out;
+        }
+    });
+
+    it("should let the page's own handlers hear each event first", function () {
+        const el = document.body.appendChild(document.createElement('div'));
+        const calls = [];
+        for (const type of ['pointermove', 'pointerup', 'pointercancel', 'keydown']) {
+            el.addEventListener(type, () => calls.push(type));
+        }
+        drag('pointermove', 'pointerup');
+        assert.deepEqual(calls.splice(0), ['pointermove', 'move', 'pointerup', 'end']);
+        drag('pointercancel');
+        assert.deepEqual(calls.splice(0), ['pointercancel', 'canceled']);
+        drag('keydown');
+        assert.deepEqual(calls.splice(0), ['keydown', 'canceled']);
+        el.remove();
+
+        function drag(...types) {
+            dd({
+                event: pointerdown(100, 50),
+                move: () => calls.push('move'),
+                end: v => calls.push(v.canceled ? 'canceled' : 'end'),
+            });
+            for (const type of types) {
+                dispatch(el, type);
+            }
+        }
+    });
+
+    it('should hear each event once', async function () {
+        const el = document.body.appendChild(document.createElement('div'));
+        const calls = [];
+
+        // One that is sent while another is on its way
+        el.addEventListener('pointermove', () => dispatch(el, 'keydown', 'a'));
+        dd({event: pointerdown(100, 50), move: () => calls.push('move'), end: () => calls.push('end')});
+        dispatch(el, 'pointermove');
+        await new Promise(v => setTimeout(v, 5));
+        assert.deepEqual(calls, ['move']);
+        dispatch(el, 'pointerup');
+        dispatch(el, 'pointerup');
+        await new Promise(v => setTimeout(v, 5));
+        assert.deepEqual(calls, ['move', 'end']);
+        el.remove();
+    });
+
+    it('should end at a release that comes right after a stopped move, whose handler throws', async function () {
+        const el = document.body.appendChild(document.createElement('div'));
+        const calls = [];
+        el.addEventListener('pointermove', v => v.stopPropagation());
+        window.addEventListener('error', error);
+        dd({event: pointerdown(100, 50), move: fail, end: () => calls.push('end')});
+        dispatch(el, 'pointermove');
+        dispatch(el, 'pointerup');
+        await new Promise(v => setTimeout(v, 5));
+        window.removeEventListener('error', error);
+        el.remove();
+        assert.deepEqual(calls, ['of the page', 'end']);
+
+        function fail() {
+            throw new Error('of the page');
+        }
+
+        function error(event) {
+            event.preventDefault();
+            calls.push(event.error.message);
+        }
     });
 
     it('should hear nothing after the end', function () {

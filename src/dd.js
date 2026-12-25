@@ -38,7 +38,11 @@ function dd(context)
     // screen [mousedown] comes when the finger is already up: only
     // [mouseup] is still to come.
     const is_mouse_drag = !window.PointerEvent || /^mouse/.test(context.event.type);
-    const events = is_mouse_drag ? {move: 'mousemove', up: 'mouseup'} : {move: 'pointermove', up: 'pointerup'};
+    const listeners = is_mouse_drag
+        ? {mousemove: pointermove, mouseup: pointerup, pointercancel, keydown}
+        : {pointermove, pointerup, pointercancel, keydown};
+
+    const unheard = [];
 
     // Only a press tells its button: a [pointermove] has -1 there, and a
     // [mousemove] has 0 whichever is held.
@@ -62,10 +66,10 @@ function dd(context)
     function begin() {
         active++;
         dd.log('begin');
-        document.addEventListener(events.move, pointermove);
-        document.addEventListener(events.up, pointerup);
-        document.addEventListener('pointercancel', pointercancel);
-        document.addEventListener('keydown', keydown);
+        for (const type of Object.keys(listeners)) {
+            document.addEventListener(type, on_way_down, {capture: true});
+            document.addEventListener(type, hear);
+        }
         window.addEventListener('blur', blur);
         // [scroll] does not bubble; capture is the only way to see
         // scrolls happening inside nested containers.
@@ -90,11 +94,12 @@ function dd(context)
 
     function end() {
         active--;
+        unheard.length = 0;
         dd.log('end');
-        document.removeEventListener(events.move, pointermove);
-        document.removeEventListener(events.up, pointerup);
-        document.removeEventListener('pointercancel', pointercancel);
-        document.removeEventListener('keydown', keydown);
+        for (const type of Object.keys(listeners)) {
+            document.removeEventListener(type, on_way_down, {capture: true});
+            document.removeEventListener(type, hear);
+        }
         window.removeEventListener('blur', blur);
         document.removeEventListener('scroll', scroll, {capture: true});
 
@@ -119,6 +124,21 @@ function dd(context)
         context.client_x = context.event.clientX;
         context.client_y = context.event.clientY;
         run('translate');
+    }
+
+    // An event is heard on its way up, after the page's own handlers: a folder
+    // takes the item before [end] lets go of it. An element below, an editor
+    // or a map, may stop it there: then it is heard a moment later.
+    function on_way_down(event) {
+        unheard.push(event);
+        setTimeout(hear, 0);
+    }
+
+    function hear() {
+        while (unheard.length) {
+            const event = unheard.shift();
+            listeners[event.type](event);
+        }
     }
 
     function pointermove(event) {
