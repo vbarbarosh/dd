@@ -1,5 +1,5 @@
 :root {
-    --accent-soft: #dbeafe;
+    --accent-soft: #eaf2ff;
     --header-bg: rgba(255,255,255,.88);
     --hero-glow: rgba(37,99,235,.14);
 }
@@ -227,7 +227,7 @@ html[data-theme="dark"] .theme-option-dark { color: var(--fg); opacity: 1; }
 }
 
 .button-link:hover { border-color: var(--accent); text-decoration: none; }
-.button-link.primary { color: #fff; background: var(--accent); border-color: var(--accent); }
+.button-link.primary { color: var(--card); background: var(--accent); border-color: var(--accent); }
 
 .hero-visual {
     padding: 9px;

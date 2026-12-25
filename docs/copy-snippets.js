@@ -24,6 +24,15 @@
         if (target) bind_copy(button, target);
     });
 
+    // Safari does not stop by Tab at a box that scrolls, as other browsers do
+    window.addEventListener('load', function () {
+        for (const el of document.querySelectorAll('pre, .install-option code, table')) {
+            if (el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight) {
+                el.tabIndex = 0;
+            }
+        }
+    });
+
     function wrap_copyable(element, text_element, class_name)
     {
         const wrapper = document.createElement('div');
