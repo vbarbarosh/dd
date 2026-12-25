@@ -120,7 +120,7 @@
         .check { display: flex; align-items: center; gap: 7px; padding-bottom: 7px; cursor: pointer; }
         .check input { accent-color: var(--accent); }
         .toolbar-actions { display: flex; gap: 8px; margin-left: auto; }
-        .primary { color: #fff; background: var(--accent); border-color: var(--accent); }
+        .primary { min-width: 104px; color: #fff; background: var(--accent); border-color: var(--accent); }
 
         .lab { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(250px, .8fr); }
         .board-wrap { padding: 16px; border-right: 1px solid var(--border); }
@@ -309,7 +309,7 @@
             <label class="check"><input id="rollback" type="checkbox" checked> Undo on cancel</label>
             <div class="toolbar-actions">
                 <button id="reset_button" type="button">Reset</button>
-                <button id="copy_button" class="primary" type="button">Copy code</button>
+                <button class="primary" type="button" data-copy-target="#generated_code">Copy code</button>
             </div>
         </div>
 
@@ -337,7 +337,7 @@
     <section class="panel code-panel" aria-labelledby="generated_title">
         <div class="code-head">
             <strong id="generated_title">Generated setup</strong>
-            <button id="copy_button" class="copy-icon-button" type="button" data-copy-target="#generated_code" aria-label="Copy to clipboard" title="Copy to clipboard">
+            <button class="copy-icon-button" type="button" data-copy-target="#generated_code" aria-label="Copy to clipboard" title="Copy to clipboard">
                 <svg class="copy-icon copy-icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
                 <svg class="copy-icon copy-icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"></path></svg>
             </button>

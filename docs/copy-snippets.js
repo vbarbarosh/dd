@@ -81,12 +81,22 @@
         clearTimeout(button.copy_timer);
         button.classList.toggle('copied', copied);
         button.classList.toggle('copy-failed', !copied);
-        button.setAttribute('aria-label', copied ? 'Copied' : 'Could not copy');
-        button.title = copied ? 'Copied' : 'Could not copy';
+        render_label(button, copied ? 'Copied' : 'Could not copy');
         button.copy_timer = setTimeout(function () {
             button.classList.remove('copied', 'copy-failed');
-            button.setAttribute('aria-label', 'Copy to clipboard');
-            button.title = 'Copy to clipboard';
+            render_label(button, null);
         }, 1600);
+    }
+
+    // An icon has its words in the tooltip, any other button on itself;
+    // [null] puts back its own
+    function render_label(button, result) {
+        if (button.classList.contains('copy-icon-button')) {
+            button.setAttribute('aria-label', result || 'Copy to clipboard');
+            button.title = result || 'Copy to clipboard';
+            return;
+        }
+        button.copy_label = button.copy_label || button.textContent;
+        button.textContent = result || button.copy_label;
     }
 })();
