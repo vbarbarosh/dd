@@ -227,7 +227,9 @@ describe('dd', function () {
         assert.equal(context.event, pointermove_event, 'scroll should keep the last pointer event');
         assert.equal(context.x, 140, 'translate should re-run with the new scroll offset');
         assert.equal(context.dx, 40);
+        assert.equal(context.dy, 40);
         assert.equal(context.client_dx, 10, 'client deltas are scroll-independent');
+        assert.equal(context.client_dy, 10);
         pointerup(110, 60);
         container.remove();
     });
@@ -454,6 +456,29 @@ describe('dd', function () {
         pointermove(110, 80);
         assert.equal(context.x, 110, 'still attached after foreign pointerup');
         pointerup(110, 80);
+    });
+
+    it('should go on when the browser takes another finger for scrolling', function () {
+        const context = {event: pointerdown(100, 50)};
+        dd(context);
+        document.dispatchEvent(new window.PointerEvent('pointercancel', {pointerId: 2}));
+        assert.equal(context.canceled, false);
+        pointermove(110, 50);
+        assert.equal(context.dx, 10);
+        pointerup(110, 50);
+    });
+
+    it('should follow any pointer when the first event has no pointer of its own', function () {
+        const calls = [];
+        const context = {
+            event: new window.MouseEvent('dblclick', {clientX: 100, clientY: 50}),
+            ...recorder(['end'], calls),
+        };
+        dd(context);
+        pointermove(110, 50, 7);
+        assert.equal(context.dx, 10);
+        pointerup(110, 50, 7);
+        assert.deepEqual(calls, ['end']);
     });
 
     it('should drag with the main button only', function () {
@@ -685,6 +710,31 @@ describe('dd', function () {
 
     it('should throw when no event was passed', function () {
         assert.throws(() => dd({move: () => {}}), /\[event\] object is required/);
+    });
+});
+
+describe('dd.debug', function () {
+    const log = console.log;
+
+    afterEach(function () {
+        console.log = log;
+        dd.debug = false;
+    });
+
+    it('should print the drag to the console, and nothing unless it is set', function () {
+        const lines = [];
+        console.log = function (...args) {
+            lines.push(args.join(' '));
+        };
+        dd({event: pointerdown(100, 50)});
+        pointerup(100, 50);
+        assert.deepEqual(lines, []);
+        dd.debug = true;
+        dd({event: pointerdown(100, 50)});
+        pointermove(110, 50);
+        document.dispatchEvent(new window.Event('scroll'));
+        pointerup(110, 50);
+        assert.deepEqual(lines, ['dd active=1 begin', 'dd active=1 pointermove', 'dd active=1 scroll', 'dd active=0 end']);
     });
 });
 
