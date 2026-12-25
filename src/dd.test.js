@@ -652,3 +652,146 @@ describe('dd.prevent_default', function () {
         assert.equal(is_prevented(el, 'click', 1), false, 'the next press without PointerEvent');
     });
 });
+
+describe('dd.no_pointer_events', function () {
+    const page = document.documentElement.style;
+    let item = null;
+    let button = null;
+    let errors = null;
+
+    function error(event) {
+        errors.push(event.error.message);
+    }
+
+    function press(el, pointer_id = 1, options = {}) {
+        const event = new window.PointerEvent('pointerdown', {clientX: 100, clientY: 50, pointerId: pointer_id, bubbles: true});
+        el.addEventListener('pointerdown', () => dd({event, mixins: [dd.no_pointer_events()], ...options}), {once: true});
+        el.dispatchEvent(event);
+    }
+
+    function is_on(el) {
+        return window.getComputedStyle(el).pointerEvents !== 'none';
+    }
+
+    beforeEach(function () {
+        item = document.body.appendChild(document.createElement('div'));
+        button = item.appendChild(document.createElement('button'));
+        item.style.cursor = 'grab';
+        errors = [];
+        window.addEventListener('error', error);
+    });
+
+    afterEach(function () {
+        window.removeEventListener('error', error);
+        item.remove();
+        page.cursor = '';
+        page.pointerEvents = '';
+        assert.deepEqual(errors, []);
+    });
+
+    it('should switch the page off from the press to the end', function () {
+        press(item);
+        assert.equal(is_on(document.body), false);
+        assert.equal(page.cursor, 'grab');
+        pointermove(130, 90);
+        assert.equal(is_on(document.body), false);
+        pointerup(130, 90);
+        assert.equal(is_on(document.body), true);
+        assert.equal(page.cursor, '');
+    });
+
+    it('should leave the pressed element on until the pointer moves', function () {
+        press(button);
+        assert.equal(is_on(button), true);
+        assert.equal(is_on(item), false);
+        pointermove(100, 50);
+        assert.equal(is_on(button), true, 'a move on the spot');
+        pointermove(100, 51);
+        assert.equal(is_on(button), false);
+        pointerup(100, 51);
+        assert.equal(is_on(button), true);
+        assert.equal(button.getAttribute('style') || '', '');
+    });
+
+    it('should put back what the pressed element had', function () {
+        button.style.pointerEvents = 'all';
+        press(button);
+        assert.equal(button.style.pointerEvents, 'all');
+        pointerup(100, 50);
+        assert.equal(button.style.pointerEvents, 'all');
+    });
+
+    it('should switch off an element with an iframe inside at once', function () {
+        item.appendChild(document.createElement('iframe'));
+        press(item);
+        assert.equal(is_on(item), false);
+        pointerup(100, 50);
+        assert.equal(is_on(item), true);
+    });
+
+    it('should keep the cursor of the pressed element when a threshold is crossed over another', function () {
+        press(item, 1, {threshold: 10});
+        assert.equal(page.cursor, '');
+        document.body.dispatchEvent(new window.PointerEvent('pointermove', {clientX: 120, clientY: 50, pointerId: 1, bubbles: true}));
+        assert.equal(page.cursor, 'grab');
+        assert.equal(is_on(item), false);
+        pointerup(120, 50);
+    });
+
+    it('should keep the cursor that the item got in begin', function () {
+        press(item, 1, {
+            begin: function () {
+                item.style.cursor = 'grabbing';
+            },
+        });
+        assert.equal(page.cursor, 'grabbing');
+        pointerup(100, 50);
+    });
+
+    it('should put back the cursor of the page', function () {
+        page.cursor = 'crosshair';
+        press(item);
+        assert.equal(page.cursor, 'grab');
+        pointerup(100, 50);
+        assert.equal(page.cursor, 'crosshair');
+    });
+
+    it('should leave nothing behind after two drags at once', function () {
+        const other = item.cloneNode();
+        document.body.appendChild(other);
+        other.style.cursor = 'move';
+        press(item, 1);
+        press(other, 2);
+        pointermove(130, 90, 1);
+        pointermove(130, 90, 2);
+        pointerup(130, 90, 1);
+        pointermove(140, 90, 2);
+        assert.equal(is_on(document.body), false, 'the second drag goes on');
+        pointerup(140, 90, 2);
+        assert.equal(is_on(document.body), true);
+        assert.equal(page.cursor, '');
+        other.remove();
+    });
+
+    it('should keep the page off when the second of two drags ends first', function () {
+        press(item, 1);
+        press(button, 2);
+        pointerup(100, 50, 2);
+        assert.equal(is_on(document.body), false);
+        assert.equal(page.cursor, 'grab');
+        pointerup(100, 50, 1);
+        assert.equal(is_on(document.body), true);
+        assert.equal(page.cursor, '');
+    });
+
+    it('should switch the page off in the next drag too', function () {
+        const mixins = [dd.no_pointer_events()];
+        press(item, 1, {mixins});
+        pointerup(100, 50);
+        press(button, 1, {mixins});
+        assert.equal(is_on(item), false);
+        assert.equal(is_on(button), true);
+        pointerup(100, 50);
+        assert.equal(is_on(item), true);
+    });
+});

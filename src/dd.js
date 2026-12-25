@@ -277,15 +277,43 @@ dd.prevent_default = function () {
     };
 };
 
+// The page is off from the press on: an iframe beside a thin splitter would
+// take even the first move. Only the pressed element stays on until that move,
+// or a click on it, a button inside the item, would go to <html>.
 dd.no_pointer_events = function () {
+    const page = document.documentElement.style;
+    let pressed = null;
+    let old = null;
+
     return {
-        begin: function (ctx) {
-            document.documentElement.style.cursor = window.getComputedStyle(ctx.event.target).cursor;
-            document.documentElement.style.pointerEvents = 'none';
+        begin_nothreshold: function (ctx) {
+            pressed = ctx.event.target;
+        },
+        // Not [begin]: the item may get another cursor there
+        update: function (ctx) {
+            // Two fingers, two drags: the page is off for both
+            if (page.pointerEvents !== 'none') {
+                const {cursor, pointerEvents} = window.getComputedStyle(pressed);
+                old = {cursor: page.cursor, pointerEvents: pressed.style.pointerEvents};
+
+                // An embedded page would stay on with the element around it
+                if (!pressed.querySelector('iframe, object, embed')) {
+                    pressed.style.pointerEvents = pointerEvents;
+                }
+                page.cursor = cursor;
+                page.pointerEvents = 'none';
+            }
+            if (old && (ctx.client_dx || ctx.client_dy)) {
+                pressed.style.pointerEvents = old.pointerEvents;
+            }
         },
         end: function () {
-            document.documentElement.style.cursor = '';
-            document.documentElement.style.pointerEvents = '';
+            if (old) {
+                pressed.style.pointerEvents = old.pointerEvents;
+                page.cursor = old.cursor;
+                page.pointerEvents = '';
+                old = null;
+            }
         },
     };
 };
