@@ -20,7 +20,9 @@ https://vbarbarosh.github.io/dd/docs/
 - `docs/`: the website, plain HTML with no build. `index.html` and
   `playground.html` load `../dist/dd.js`: a change of `src/dd.js` shows there
   only after `bin/build`. `demo1.html` to `demo3.html` load the released
-  version from unpkg: it shows there only after a release.
+  version from unpkg: it shows there only after a release. All five open with the
+  same header: a change of it goes into each. Its styles and the colors are in
+  `site.css`, the light and the dark theme in `theme.js`.
 - GitHub Pages gets the website from a release, once npm has the package: a push
   alone changes nothing online. The two settings it needs on GitHub are at the
   top of `.github/workflows/npm-publish.yml`. The `index.html` of the root leads

@@ -1,13 +1,32 @@
 :root {
+    --bg: #f6f7f9;
+    --fg: #1c2330;
+    --muted: #5b6472;
+    --card: #fff;
+    --border: #dde1e7;
+    --accent: #2563eb;
     --accent-soft: #eaf2ff;
+    --code-bg: #eef1f5;
     --header-bg: rgba(255,255,255,.88);
     --hero-glow: rgba(37,99,235,.14);
 }
 
-html[data-theme="dark"] {
+:root[data-theme="dark"] {
+    --bg: #12161d;
+    --fg: #e6e9ef;
+    --muted: #98a1b3;
+    --card: #1a202b;
+    --border: #2a3240;
+    --accent: #60a5fa;
     --accent-soft: #172d4f;
+    --code-bg: #10141b;
     --header-bg: rgba(26,32,43,.88);
     --hero-glow: rgba(96,165,250,.12);
+}
+
+/* What a link or the keyboard leads to stops below the header */
+html {
+    scroll-padding-top: 72px;
 }
 
 .home .eyebrow,
@@ -19,36 +38,32 @@ html[data-theme="dark"] {
     text-transform: uppercase;
 }
 
-/* Shared site header */
+/* The header, the same on every page: the project on the left, the pages after
+   it, GitHub and the theme on the right */
 
 .site-header {
     position: sticky;
     top: 0;
     z-index: 30;
-    display: block;
-    padding: 0 24px;
-    background: var(--header-bg);
-    border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(16px) saturate(1.25);
-    -webkit-backdrop-filter: blur(16px) saturate(1.25);
-}
-
-.header-inner {
-    width: min(1180px, 100%);
-    min-height: 64px;
-    margin: 0 auto;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 20px;
+    height: 56px;
+    padding: 0 20px;
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border);
+    font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    backdrop-filter: blur(16px) saturate(1.25);
+    -webkit-backdrop-filter: blur(16px) saturate(1.25);
+    transition: background-color .2s, border-color .2s;
 }
 
 .site-header .brand {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 10px;
     color: var(--fg);
-    font-weight: 700;
-    letter-spacing: -.015em;
     text-decoration: none;
 }
 
@@ -64,66 +79,90 @@ html[data-theme="dark"] {
     font: 700 13px/1 ui-monospace, monospace;
 }
 
-.brand-name { display: flex; align-items: baseline; gap: 5px; font: 700 15px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; }
-.brand-name small { color: var(--muted); font-size: 10px; line-height: 1; font-weight: 650; }
-
-.site-header nav {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+.brand-name {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -.015em;
+    white-space: nowrap;
 }
 
-.site-header nav > a {
-    padding: 7px 10px;
+.brand-name small {
+    margin-left: 3px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.header-nav {
+    display: flex;
+    gap: 2px;
+}
+
+.header-nav a {
+    padding: 5px 10px;
     color: var(--muted);
     border-radius: 7px;
-    font-size: 14px;
     font-weight: 550;
     text-decoration: none;
     transition: color .15s, background-color .15s;
 }
 
-.site-header nav > a:hover { color: var(--fg); background: var(--code-bg); }
-.site-header nav > a.nav-cta { color: var(--accent); background: var(--accent-soft); }
-.site-header nav > a.nav-cta:hover { color: var(--accent); }
-
-#theme_button.theme-switch {
-    position: relative;
-    width: 65px;
-    height: 34px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    margin-left: 6px;
-    padding: 3px;
-    color: var(--muted);
+.header-nav a:hover {
+    color: var(--fg);
     background: var(--code-bg);
-    border: 1px solid var(--border);
-    border-radius: 9px;
+}
+
+.header-nav a[aria-current] {
+    color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.header-links {
+    display: flex;
+    margin-left: auto;
+}
+
+.site-header .header-icon {
+    display: flex;
+    padding: 6px;
+    color: var(--fg);
+    background: none;
+    border: 0;
     cursor: pointer;
-    isolation: isolate;
 }
 
-#theme_button.theme-switch::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    top: 3px;
-    left: 3px;
-    width: 27px;
-    height: 26px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    box-shadow: 0 2px 5px var(--shadow);
-    transition: transform .2s ease;
+.site-header .header-icon:hover {
+    color: var(--accent);
 }
 
-html[data-theme="dark"] #theme_button.theme-switch::before { transform: translateX(31px); }
-.theme-option { display: grid; place-items: center; font-size: 14px; line-height: 1; opacity: .45; transition: opacity .2s, color .2s; }
-html[data-theme="light"] .theme-option-light,
-html[data-theme="dark"] .theme-option-dark { color: var(--fg); opacity: 1; }
+.theme-moon,
+:root[data-theme="dark"] .theme-sun {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-moon {
+    display: block;
+}
+
+/* In a narrow window the links to the pages go, then the badge; the name, the
+   version, GitHub and the theme always stay */
+
+@media (max-width: 680px) {
+    .site-header {
+        padding: 0 16px;
+    }
+
+    .header-nav {
+        display: none;
+    }
+}
+
+@media (max-width: 340px) {
+    .brand-badge {
+        display: none;
+    }
+}
 
 /* Copyable code */
 
@@ -167,6 +206,75 @@ html[data-theme="dark"] .theme-option-dark { color: var(--fg); opacity: 1; }
     transform: translateY(-50%);
 }
 .code-head .copy-icon-button { position: static; box-shadow: none; }
+
+/* The demos */
+
+.demo-page {
+    margin: 0;
+    color: var(--fg);
+    background: var(--bg);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.demo-page p a {
+    color: var(--accent);
+}
+
+/* The squares keep their light colors, and so dark words, in the dark too */
+.demo-page .rainbow {
+    color: #1c2330;
+    background: var(--card);
+}
+
+.demo-note {
+    box-sizing: border-box;
+    width: calc(100% - 32px);
+    max-width: 800px;
+    margin: 0 auto 24px;
+    padding: 16px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.demo-note h1 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+.demo-note p {
+    margin: 6px 0;
+}
+
+.demo-note code,
+.demo-note kbd {
+    padding: 1px 4px;
+    background: var(--code-bg);
+    border-radius: 3px;
+    font: 13px/1.5 ui-monospace, "SF Mono", Consolas, monospace;
+}
+
+.demo-note ol {
+    margin: 8px 0 0;
+    padding-left: 22px;
+}
+
+/* A window narrower than the board: the board takes its whole width, and a
+   square pulled past its edge does not widen the page */
+@media (max-width: 832px) {
+    .demo-page .w800 {
+        width: 100%;
+    }
+
+    .demo-page .flex-row {
+        box-sizing: border-box;
+        padding: 0 16px;
+    }
+
+    .demo-page .rainbow {
+        overflow: hidden;
+    }
+}
 
 /* Homepage */
 
@@ -377,11 +485,6 @@ html[data-theme="dark"] .theme-option-dark { color: var(--fg); opacity: 1; }
 }
 
 @media (max-width: 720px) {
-    .site-header { padding-inline: 16px; }
-    .header-inner { min-height: 58px; gap: 10px; }
-    .site-header .nav-secondary { display: none; }
-    .site-header nav > a { padding-inline: 8px; }
-    .brand-name small { display: none; }
     .home main { padding: 30px 16px 58px; }
     .install-bar, .feature-grid { grid-template-columns: 1fr; }
     .home-hero h1 { font-size: clamp(38px, 12vw, 54px); }
@@ -390,15 +493,11 @@ html[data-theme="dark"] .theme-option-dark { color: var(--fg); opacity: 1; }
 }
 
 @media (max-width: 500px) {
-    .brand-name { display: none; }
-    .site-header nav { gap: 2px; }
-    .site-header .nav-github { display: none; }
-    #theme_button.theme-switch { margin-left: 2px; }
     .home .demo { padding: 10px; }
     .home .canvas { height: 240px; }
     .home table { display: block; overflow-x: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .hero-visual, #theme_button.theme-switch::before { transition: none; }
+    .hero-visual { transition: none; }
 }
