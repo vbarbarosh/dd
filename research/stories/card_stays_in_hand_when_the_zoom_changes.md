@@ -1,5 +1,7 @@
 # Card stays in hand when the zoom changes
 
+![The canvas goes to 200% under a pointer that stands still, and the card stays in hand](img/card_stays_in_hand_when_the_zoom_changes.svg)
+
 Jan holds a card, the pointer still, and presses + to look closer: the canvas
 goes from 100% to 200%.
 

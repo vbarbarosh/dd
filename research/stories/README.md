@@ -6,6 +6,9 @@ the code. The mixins are made to fit them, and of those named here dd has only
 `grid`, `no_pointer_events` and `prevent_default` so far. A new use gets a story
 of its own.
 
+Most pictures show one pull twice: ✗ without the mixin, or with the list in
+another order, and ✓ as it is expected. The bar on top is the time.
+
 ## The rule behind them
 
 - The mixins run one after another, in the order of the list, and the caller's

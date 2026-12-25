@@ -1,5 +1,7 @@
 # Tile takes no step by a slip
 
+![A slip of 8 px is more than half a square: under a threshold the tile turns and stays on its square](img/tile_takes_no_step_by_a_slip.svg)
+
 Tess turns a tile with a click and moves it with a pull, by squares of 15 px.
 She clicks, and her hand slips by 8 px, more than half a square.
 

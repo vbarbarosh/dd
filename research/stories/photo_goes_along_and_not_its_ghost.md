@@ -1,5 +1,7 @@
 # Photo goes along and not its ghost
 
+![The photo itself goes along, not a pale copy of the browser](img/photo_goes_along_and_not_its_ghost.svg)
+
 Juno sorts her photos, each a link to its page. She pulls one to another place.
 
 ```js

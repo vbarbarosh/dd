@@ -1,5 +1,7 @@
 # Places to drop are drawn once the drag is on
 
+![A mere click draws nothing; once the drag is on, the places to drop are there](img/places_to_drop_are_drawn_once_the_drag_is_on.svg)
+
 Olga moves a card between three lists. Where it can land is measured when the
 drag begins, and drawn on the page as points.
 

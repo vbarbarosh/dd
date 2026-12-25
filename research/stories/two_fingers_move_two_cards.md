@@ -1,5 +1,7 @@
 # Two fingers move two cards
 
+![Each card goes with its own finger, and the page sleeps until the second one is let go](img/two_fingers_move_two_cards.svg)
+
 Fay has her board on a tablet. She puts a finger of each hand on a card, pulls
 both, and lets go of the left one first.
 

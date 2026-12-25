@@ -1,5 +1,7 @@
 # Same pull in all six orders
 
+![One pull of 60 px in the six orders: where the drag begins, and its steps](img/same_pull_in_all_six_orders.svg)
+
 Bo has his canvas at 200%. He takes a card by its corner, which is on a line of
 the canvas and of the screen, and pulls it to the right, with a threshold of 20
 and a grid of 10.

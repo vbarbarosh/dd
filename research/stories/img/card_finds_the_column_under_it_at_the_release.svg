@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 480 216" width="480" height="216">
+<title>Asked in end, the page is awake and names the column under the card</title>
+<style>
+:root{--sheet:#fff;--bg:#f6f7f9;--card:#fff;--line:#d3d9e2;--fg:#1c2330;--mut:#5b6472;--acc:#2563eb;--soft:#dbe7ff;--ok:#15803d;--no:#c2413b;--warn:#b45309;--land:#dcefe0;--road:#fff;--dim:#1c2330}
+@media (prefers-color-scheme:dark){:root{--sheet:#1a202b;--bg:#12161d;--card:#222a37;--line:#364153;--fg:#e6e9ef;--mut:#98a1b3;--acc:#60a5fa;--soft:#1f3b67;--ok:#4ade80;--no:#fb7185;--warn:#fbbf24;--land:#1f3a2d;--road:#35584a;--dim:#aab4c8}}
+text{font:600 13px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--fg)}
+.s{font-weight:400;font-size:12px;fill:var(--mut)}
+.c{font:600 11.5px ui-monospace,"SF Mono",Consolas,monospace}
+.n{font:700 12px ui-monospace,"SF Mono",Consolas,monospace;fill:var(--acc)}
+.x{font:9.5px ui-monospace,"SF Mono",Consolas,monospace;fill:var(--mut)}
+.no{fill:var(--no)}
+.ok{fill:var(--ok)}
+.warn{fill:var(--warn)}
+.mid{text-anchor:middle}
+.end{text-anchor:end}
+.box{fill:var(--card);stroke:var(--line)}
+.held{fill:var(--soft);stroke:var(--acc);stroke-width:1.5}
+.bars{fill:none;stroke:var(--mut);stroke-width:3;stroke-linecap:round;opacity:.45}
+.ghost{fill:none;stroke:var(--mut);stroke-dasharray:3 3}
+.ring{fill:none;stroke:var(--warn);stroke-width:1.5;stroke-dasharray:4 3}
+.way{fill:none;stroke:var(--acc);stroke-width:1.5;opacity:.55}
+.rule{fill:none;stroke:var(--line)}
+.m{animation-duration:5s;animation-timing-function:linear;animation-iteration-count:infinite}
+#still:target .m{animation:none!important}
+@keyframes t1{0%{transform:translate(16px,56px)}20%{transform:translate(16px,56px)}21.333%{transform:translate(16.9px,56.2px)}22%{transform:translate(17.9px,56.5px)}23.333%{transform:translate(21.1px,57.4px)}24.667%{transform:translate(25.8px,58.7px)}26%{transform:translate(31.6px,60.4px)}27.333%{transform:translate(38.5px,62.3px)}29.333%{transform:translate(50.5px,65.7px)}32%{transform:translate(68.8px,70.8px)}38.667%{transform:translate(118px,84.5px)}40.667%{transform:translate(131.5px,88.3px)}42.667%{transform:translate(143.5px,91.7px)}44.667%{transform:translate(153.5px,94.5px)}46%{transform:translate(158.7px,96px)}47.333%{transform:translate(162.7px,97.1px)}48.667%{transform:translate(165.1px,97.8px)}50%{transform:translate(166px,98px)}100%{transform:translate(166px,98px)}}
+@keyframes o2{0%{opacity:0}15.333%{opacity:0}16%{opacity:1}75.333%{opacity:1}76%{opacity:0}100%{opacity:0}}
+@keyframes o3{0%{opacity:0}15.333%{opacity:0}16%{opacity:1}75.333%{opacity:1}76%{opacity:0}100%{opacity:0}}
+@keyframes o4{0%{opacity:1}15.333%{opacity:1}16%{opacity:0}75.333%{opacity:0}76%{opacity:1}100%{opacity:1}}
+@keyframes o5{0%{opacity:0}15.333%{opacity:0}16%{opacity:1}57.333%{opacity:1}58%{opacity:0}100%{opacity:0}}
+@keyframes t6{0%{transform:translate(110px,172px)}0.667%{transform:translate(109.4px,171.1px)}1.333%{transform:translate(107.6px,168.5px)}2%{transform:translate(104.8px,164.4px)}2.667%{transform:translate(101.2px,159.1px)}3.333%{transform:translate(96.8px,152.8px)}4.667%{transform:translate(86.5px,137.7px)}6.667%{transform:translate(69.2px,112.5px)}8%{transform:translate(58.1px,96.4px)}8.667%{transform:translate(53.2px,89.2px)}9.333%{transform:translate(48.8px,82.9px)}10%{transform:translate(45.2px,77.6px)}10.667%{transform:translate(42.4px,73.5px)}11.333%{transform:translate(40.6px,70.9px)}12%{transform:translate(40px,70px)}20.667%{transform:translate(40.2px,70.1px)}21.333%{transform:translate(40.9px,70.2px)}22.667%{transform:translate(43.3px,70.9px)}24.667%{transform:translate(49.8px,72.7px)}26%{transform:translate(55.6px,74.4px)}27.333%{transform:translate(62.5px,76.3px)}28.667%{transform:translate(70.3px,78.5px)}30%{transform:translate(78.9px,80.9px)}32.667%{transform:translate(97.6px,86.1px)}38.667%{transform:translate(142px,98.5px)}40.667%{transform:translate(155.5px,102.3px)}42%{transform:translate(163.7px,104.6px)}44%{transform:translate(174.4px,107.6px)}45.333%{transform:translate(180.2px,109.3px)}47.333%{transform:translate(186.7px,111.1px)}48.667%{transform:translate(189.1px,111.8px)}50%{transform:translate(190px,112px)}84%{transform:translate(190px,112px)}84.667%{transform:translate(189.5px,112.7px)}85.333%{transform:translate(188.1px,114.6px)}86%{transform:translate(185.8px,117.5px)}86.667%{transform:translate(183px,121.3px)}88%{transform:translate(175.9px,130.7px)}90.667%{transform:translate(160.4px,151.3px)}92%{transform:translate(154.2px,159.5px)}92.667%{transform:translate(151.9px,162.4px)}93.333%{transform:translate(150.5px,164.3px)}94%{transform:translate(150px,165px)}100%{transform:translate(150px,165px)}}
+@keyframes o7{0%{opacity:0}59.333%{opacity:0}60%{opacity:1}100%{opacity:1}}
+@keyframes o8{0%{opacity:0}57.333%{opacity:0}58%{opacity:1}100%{opacity:1}}
+@keyframes t9{0%{transform:translate(16px,56px)}20%{transform:translate(16px,56px)}21.333%{transform:translate(16.9px,56.2px)}22%{transform:translate(17.9px,56.5px)}23.333%{transform:translate(21.1px,57.4px)}24.667%{transform:translate(25.8px,58.7px)}26%{transform:translate(31.6px,60.4px)}27.333%{transform:translate(38.5px,62.3px)}29.333%{transform:translate(50.5px,65.7px)}32%{transform:translate(68.8px,70.8px)}38.667%{transform:translate(118px,84.5px)}40.667%{transform:translate(131.5px,88.3px)}42.667%{transform:translate(143.5px,91.7px)}44.667%{transform:translate(153.5px,94.5px)}46%{transform:translate(158.7px,96px)}47.333%{transform:translate(162.7px,97.1px)}48.667%{transform:translate(165.1px,97.8px)}50%{transform:translate(166px,98px)}60%{transform:translate(166px,98px)}66%{transform:translate(168px,84px)}100%{transform:translate(168px,84px)}}
+@keyframes o10{0%{opacity:0}15.333%{opacity:0}16%{opacity:1}57.333%{opacity:1}58%{opacity:0}100%{opacity:0}}
+@keyframes o11{0%{opacity:0}15.333%{opacity:0}16%{opacity:1}57.333%{opacity:1}58%{opacity:0}100%{opacity:0}}
+@keyframes o12{0%{opacity:1}15.333%{opacity:1}16%{opacity:0}57.333%{opacity:0}58%{opacity:1}100%{opacity:1}}
+@keyframes o13{0%{opacity:0}15.333%{opacity:0}16%{opacity:1}57.333%{opacity:1}58%{opacity:0}100%{opacity:0}}
+@keyframes t14{0%{transform:translate(110px,172px)}0.667%{transform:translate(109.4px,171.1px)}1.333%{transform:translate(107.6px,168.5px)}2%{transform:translate(104.8px,164.4px)}2.667%{transform:translate(101.2px,159.1px)}3.333%{transform:translate(96.8px,152.8px)}4.667%{transform:translate(86.5px,137.7px)}6.667%{transform:translate(69.2px,112.5px)}8%{transform:translate(58.1px,96.4px)}8.667%{transform:translate(53.2px,89.2px)}9.333%{transform:translate(48.8px,82.9px)}10%{transform:translate(45.2px,77.6px)}10.667%{transform:translate(42.4px,73.5px)}11.333%{transform:translate(40.6px,70.9px)}12%{transform:translate(40px,70px)}20.667%{transform:translate(40.2px,70.1px)}21.333%{transform:translate(40.9px,70.2px)}22.667%{transform:translate(43.3px,70.9px)}24.667%{transform:translate(49.8px,72.7px)}26%{transform:translate(55.6px,74.4px)}27.333%{transform:translate(62.5px,76.3px)}28.667%{transform:translate(70.3px,78.5px)}30%{transform:translate(78.9px,80.9px)}32.667%{transform:translate(97.6px,86.1px)}38.667%{transform:translate(142px,98.5px)}40.667%{transform:translate(155.5px,102.3px)}42%{transform:translate(163.7px,104.6px)}44%{transform:translate(174.4px,107.6px)}45.333%{transform:translate(180.2px,109.3px)}47.333%{transform:translate(186.7px,111.1px)}48.667%{transform:translate(189.1px,111.8px)}50%{transform:translate(190px,112px)}84%{transform:translate(190px,112px)}84.667%{transform:translate(189.5px,112.7px)}85.333%{transform:translate(188.1px,114.6px)}86%{transform:translate(185.8px,117.5px)}86.667%{transform:translate(183px,121.3px)}88%{transform:translate(175.9px,130.7px)}90.667%{transform:translate(160.4px,151.3px)}92%{transform:translate(154.2px,159.5px)}92.667%{transform:translate(151.9px,162.4px)}93.333%{transform:translate(150.5px,164.3px)}94%{transform:translate(150px,165px)}100%{transform:translate(150px,165px)}}
+@keyframes o15{0%{opacity:0}59.333%{opacity:0}60%{opacity:1}100%{opacity:1}}
+@keyframes t16{0%{transform:translate(0px,0px) scale(0,1)}100%{transform:translate(0px,0px) scale(1)}}
+</style>
+<defs><clipPath id="w234"><rect width="234" height="182" rx="8"/></clipPath></defs>
+<rect width="480" height="216" fill="var(--sheet)"/><rect width="480" height="3" fill="var(--line)"/><rect class="m" style="animation-name:t16;transform:translate(0px,0px) scale(0.8,1)" width="480" height="3" fill="var(--acc)"/>
+<g transform="translate(6 1)"><path d="M1 11l9 9M10 11l-9 9" fill="none" stroke="var(--no)" stroke-width="2.5" stroke-linecap="round"/><text x="18" y="20" class=" no">asked while it sleeps</text></g>
+<g transform="translate(2 32)"><g clip-path="url(#w234)"><rect width="234" height="182" fill="var(--bg)"/>
+<rect x="8" y="34" width="66" height="116" rx="6" class="box"/>
+<rect x="84" y="34" width="66" height="116" rx="6" class="box"/>
+<rect x="160" y="34" width="66" height="116" rx="6" class="box"/>
+<g style="opacity:0"><rect x="160" y="34" width="66" height="116" rx="6" class="held"/></g>
+<text x="41" y="49" class="s mid">To do</text>
+<text x="117" y="49" class="s mid">Doing</text>
+<text x="193" y="49" class="s mid">Done</text>
+<g transform="translate(92 56)"><rect width="50" height="24" rx="5" class="box"/><path d="M9 8.6H27.5M9 15.4H39" class="bars"/></g>
+<g transform="translate(168 56)"><rect width="50" height="24" rx="5" class="box"/><path d="M9 8.6H27.5M9 15.4H39" class="bars"/></g>
+<g transform="translate(16 84)"><rect width="50" height="24" rx="5" class="box"/><path d="M9 8.6H27.5M9 15.4H39" class="bars"/></g>
+<rect x="16" y="56" width="50" height="24" rx="5" class="ghost"/>
+<g class="m" style="animation-name:t1;transform:translate(166px,98px)"><rect width="50" height="24" rx="5" class="held"/><path d="M9 8.6H27.5M9 15.4H39" class="bars"/></g>
+<g class="m" style="animation-name:o2;opacity:0"><rect width="234" height="182" fill="var(--dim)" fill-opacity=".16"/></g>
+<g class="m" style="animation-name:o3;opacity:0"><rect x="170.6" y="8" width="55.4" height="19" rx="9.5" fill="var(--card)" stroke="var(--acc)"/><text x="198.3" y="21.5" class="c mid" style="fill:var(--acc)">asleep</text></g>
+<g style="opacity:0"><rect x="170.6" y="8" width="55.4" height="19" rx="9.5" fill="var(--card)" stroke="var(--no)"/><text x="198.3" y="21.5" class="c mid" style="fill:var(--no)">asleep</text></g>
+<g class="m" style="animation-name:o4"><rect x="177.5" y="8" width="48.5" height="19" rx="9.5" fill="var(--card)" stroke="var(--mut)"/><text x="201.8" y="21.5" class="c mid" style="fill:var(--mut)">awake</text></g>
+<g style="opacity:0"><rect x="177.5" y="8" width="48.5" height="19" rx="9.5" fill="var(--card)" stroke="var(--no)"/><text x="201.8" y="21.5" class="c mid" style="fill:var(--no)">awake</text></g>
+<g class="m" style="animation-name:t6;transform:translate(190px,112px)"><g class="m" style="animation-name:o5;opacity:0"><circle r="9" fill="var(--acc)" fill-opacity=".22" stroke="var(--acc)" stroke-width="1.5"/></g><path d="M0 0V16.5L4.1 12.8L6.9 19L9.6 17.8L6.8 11.7H12.3Z" fill="var(--fg)" stroke="var(--bg)" stroke-width="1.4" stroke-linejoin="round"/></g>
+<g class="m" style="animation-name:o7"><text x="117" y="172" class="no mid">&lt;html&gt;, and no more</text></g>
+</g><rect width="234" height="182" rx="8" fill="none" stroke="var(--line)"/></g>
+<g transform="translate(248 1)"><path d="M0 16l4 4l7-9" fill="none" stroke="var(--ok)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="18" y="20" class=" ok">asked in end</text></g>
+<g transform="translate(244 32)"><g clip-path="url(#w234)"><rect width="234" height="182" fill="var(--bg)"/>
+<rect x="8" y="34" width="66" height="116" rx="6" class="box"/>
+<rect x="84" y="34" width="66" height="116" rx="6" class="box"/>
+<rect x="160" y="34" width="66" height="116" rx="6" class="box"/>
+<g class="m" style="animation-name:o8"><rect x="160" y="34" width="66" height="116" rx="6" class="held"/></g>
+<text x="41" y="49" class="s mid">To do</text>
+<text x="117" y="49" class="s mid">Doing</text>
+<text x="193" y="49" class="s mid">Done</text>
+<g transform="translate(92 56)"><rect width="50" height="24" rx="5" class="box"/><path d="M9 8.6H27.5M9 15.4H39" class="bars"/></g>
+<g transform="translate(168 56)"><rect width="50" height="24" rx="5" class="box"/><path d="M9 8.6H27.5M9 15.4H39" class="bars"/></g>
+<g transform="translate(16 84)"><rect width="50" height="24" rx="5" class="box"/><path d="M9 8.6H27.5M9 15.4H39" class="bars"/></g>
+<rect x="16" y="56" width="50" height="24" rx="5" class="ghost"/>
+<g class="m" style="animation-name:t9;transform:translate(168px,84px)"><rect width="50" height="24" rx="5" class="held"/><path d="M9 8.6H27.5M9 15.4H39" class="bars"/></g>
+<g class="m" style="animation-name:o10;opacity:0"><rect width="234" height="182" fill="var(--dim)" fill-opacity=".16"/></g>
+<g class="m" style="animation-name:o11;opacity:0"><rect x="170.6" y="8" width="55.4" height="19" rx="9.5" fill="var(--card)" stroke="var(--acc)"/><text x="198.3" y="21.5" class="c mid" style="fill:var(--acc)">asleep</text></g>
+<g style="opacity:0"><rect x="170.6" y="8" width="55.4" height="19" rx="9.5" fill="var(--card)" stroke="var(--no)"/><text x="198.3" y="21.5" class="c mid" style="fill:var(--no)">asleep</text></g>
+<g class="m" style="animation-name:o12"><rect x="177.5" y="8" width="48.5" height="19" rx="9.5" fill="var(--card)" stroke="var(--mut)"/><text x="201.8" y="21.5" class="c mid" style="fill:var(--mut)">awake</text></g>
+<g style="opacity:0"><rect x="177.5" y="8" width="48.5" height="19" rx="9.5" fill="var(--card)" stroke="var(--no)"/><text x="201.8" y="21.5" class="c mid" style="fill:var(--no)">awake</text></g>
+<g class="m" style="animation-name:t14;transform:translate(190px,112px)"><g class="m" style="animation-name:o13;opacity:0"><circle r="9" fill="var(--acc)" fill-opacity=".22" stroke="var(--acc)" stroke-width="1.5"/></g><path d="M0 0V16.5L4.1 12.8L6.9 19L9.6 17.8L6.8 11.7H12.3Z" fill="var(--fg)" stroke="var(--bg)" stroke-width="1.4" stroke-linejoin="round"/></g>
+<g class="m" style="animation-name:o15"><text x="117" y="172" class="ok mid">the column Done</text></g>
+</g><rect width="234" height="182" rx="8" fill="none" stroke="var(--line)"/></g>
+</svg>

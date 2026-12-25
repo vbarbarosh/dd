@@ -1,5 +1,7 @@
 # Pull over the boxes ticks them
 
+![On a page that stays awake each box hears the pointer come and is ticked](img/pull_over_the_boxes_ticks_them.svg)
+
 Bea has ticked the first box of a list. She presses on it and pulls down over
 ten more: she wants them ticked too.
 

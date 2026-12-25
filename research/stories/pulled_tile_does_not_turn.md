@@ -1,5 +1,7 @@
 # Pulled tile does not turn
 
+![The tile has moved and not turned: the click after the pull goes to the page](img/pulled_tile_does_not_turn.svg)
+
 Tess turns a tile with a click and moves it with a pull. She pulls it to another
 place and lets go.
 

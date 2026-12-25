@@ -1,5 +1,7 @@
 # Escape puts the card back
 
+![Escape ends the drag and the card goes back to its place; the dialog stays open](img/escape_puts_the_card_back.svg)
+
 Kira moves a card in a dialog, thinks better of it and presses Escape, the
 button still down.
 

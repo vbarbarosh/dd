@@ -1,5 +1,7 @@
 # Own mixin keeps the line on its board
 
+![Listed last, the own mixin has the last word: the line ends at 310, the edge itself](img/own_mixin_keeps_the_line_on_its_board.svg)
+
 Cid draws lines on a board 310 wide, with a grid of 15, and none may cross its
 sides. dd has nothing for that: he writes the mixin himself.
 

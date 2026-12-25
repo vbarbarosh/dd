@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 480 216" width="480" height="216">
+<title>At 50% the card goes from square to square of the screen, not of the canvas</title>
+<style>
+:root{--sheet:#fff;--bg:#f6f7f9;--card:#fff;--line:#d3d9e2;--fg:#1c2330;--mut:#5b6472;--acc:#2563eb;--soft:#dbe7ff;--ok:#15803d;--no:#c2413b;--warn:#b45309;--land:#dcefe0;--road:#fff;--dim:#1c2330}
+@media (prefers-color-scheme:dark){:root{--sheet:#1a202b;--bg:#12161d;--card:#222a37;--line:#364153;--fg:#e6e9ef;--mut:#98a1b3;--acc:#60a5fa;--soft:#1f3b67;--ok:#4ade80;--no:#fb7185;--warn:#fbbf24;--land:#1f3a2d;--road:#35584a;--dim:#aab4c8}}
+text{font:600 13px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--fg)}
+.s{font-weight:400;font-size:12px;fill:var(--mut)}
+.c{font:600 11.5px ui-monospace,"SF Mono",Consolas,monospace}
+.n{font:700 12px ui-monospace,"SF Mono",Consolas,monospace;fill:var(--acc)}
+.x{font:9.5px ui-monospace,"SF Mono",Consolas,monospace;fill:var(--mut)}
+.no{fill:var(--no)}
+.ok{fill:var(--ok)}
+.warn{fill:var(--warn)}
+.mid{text-anchor:middle}
+.end{text-anchor:end}
+.box{fill:var(--card);stroke:var(--line)}
+.held{fill:var(--soft);stroke:var(--acc);stroke-width:1.5}
+.bars{fill:none;stroke:var(--mut);stroke-width:3;stroke-linecap:round;opacity:.45}
+.ghost{fill:none;stroke:var(--mut);stroke-dasharray:3 3}
+.ring{fill:none;stroke:var(--warn);stroke-width:1.5;stroke-dasharray:4 3}
+.way{fill:none;stroke:var(--acc);stroke-width:1.5;opacity:.55}
+.rule{fill:none;stroke:var(--line)}
+.m{animation-duration:4.8s;animation-timing-function:linear;animation-iteration-count:infinite}
+#still:target .m{animation:none!important}
+@keyframes t1{0%{transform:translate(9px,73px)}31.944%{transform:translate(9px,73px)}32.639%{transform:translate(27px,73px)}37.5%{transform:translate(27px,73px)}38.194%{transform:translate(45px,73px)}42.361%{transform:translate(45px,73px)}43.056%{transform:translate(63px,73px)}47.222%{transform:translate(63px,73px)}47.917%{transform:translate(81px,73px)}52.778%{transform:translate(81px,73px)}53.472%{transform:translate(99px,73px)}100%{transform:translate(99px,73px)}}
+@keyframes o2{0%{opacity:0}18.056%{opacity:0}18.75%{opacity:1}72.222%{opacity:1}72.917%{opacity:0}100%{opacity:0}}
+@keyframes t3{0%{transform:translate(130px,172px)}0.694%{transform:translate(129.4px,171.5px)}1.389%{transform:translate(127.5px,169.9px)}2.083%{transform:translate(124.6px,167.5px)}2.778%{transform:translate(120.7px,164.2px)}3.472%{transform:translate(116px,160.3px)}4.167%{transform:translate(110.6px,155.7px)}5.556%{transform:translate(98.2px,145.4px)}9.028%{transform:translate(63.8px,116.6px)}10.417%{transform:translate(51.4px,106.3px)}11.806%{transform:translate(41.3px,97.8px)}12.5%{transform:translate(37.4px,94.5px)}13.194%{transform:translate(34.5px,92.1px)}13.889%{transform:translate(32.6px,90.5px)}14.583%{transform:translate(32px,90px)}25%{transform:translate(32px,90px)}27.083%{transform:translate(32.9px,90px)}28.472%{transform:translate(34.3px,90px)}30.556%{transform:translate(37.7px,90px)}32.639%{transform:translate(42.3px,90px)}34.722%{transform:translate(48px,90px)}38.889%{transform:translate(61.8px,90px)}47.222%{transform:translate(93.2px,90px)}50.694%{transform:translate(105.4px,90px)}54.167%{transform:translate(115.9px,90px)}56.944%{transform:translate(122.3px,90px)}59.722%{transform:translate(126.5px,90px)}61.806%{transform:translate(127.9px,90px)}77.083%{transform:translate(128px,90px)}77.778%{transform:translate(128.6px,90.5px)}78.472%{transform:translate(130.5px,92.1px)}79.167%{transform:translate(133.3px,94.4px)}79.861%{transform:translate(137.1px,97.6px)}80.556%{transform:translate(141.6px,101.3px)}81.944%{transform:translate(152.2px,110.2px)}84.722%{transform:translate(175.8px,129.8px)}86.111%{transform:translate(186.4px,138.7px)}86.806%{transform:translate(190.9px,142.4px)}87.5%{transform:translate(194.7px,145.6px)}88.194%{transform:translate(197.5px,147.9px)}88.889%{transform:translate(199.4px,149.5px)}89.583%{transform:translate(200px,150px)}100%{transform:translate(200px,150px)}}
+@keyframes o4{0%{opacity:0}61.806%{opacity:0}62.5%{opacity:1}100%{opacity:1}}
+@keyframes t5{0%{transform:translate(9px,73px)}34.722%{transform:translate(9px,73px)}35.417%{transform:translate(45px,73px)}45.139%{transform:translate(45px,73px)}45.833%{transform:translate(81px,73px)}56.25%{transform:translate(81px,73px)}56.944%{transform:translate(117px,73px)}100%{transform:translate(117px,73px)}}
+@keyframes o6{0%{opacity:0}18.056%{opacity:0}18.75%{opacity:1}72.222%{opacity:1}72.917%{opacity:0}100%{opacity:0}}
+@keyframes t7{0%{transform:translate(130px,172px)}0.694%{transform:translate(129.4px,171.5px)}1.389%{transform:translate(127.5px,169.9px)}2.083%{transform:translate(124.6px,167.5px)}2.778%{transform:translate(120.7px,164.2px)}3.472%{transform:translate(116px,160.3px)}4.167%{transform:translate(110.6px,155.7px)}5.556%{transform:translate(98.2px,145.4px)}9.028%{transform:translate(63.8px,116.6px)}10.417%{transform:translate(51.4px,106.3px)}11.806%{transform:translate(41.3px,97.8px)}12.5%{transform:translate(37.4px,94.5px)}13.194%{transform:translate(34.5px,92.1px)}13.889%{transform:translate(32.6px,90.5px)}14.583%{transform:translate(32px,90px)}25%{transform:translate(32px,90px)}27.083%{transform:translate(32.9px,90px)}28.472%{transform:translate(34.3px,90px)}30.556%{transform:translate(37.7px,90px)}32.639%{transform:translate(42.3px,90px)}34.722%{transform:translate(48px,90px)}38.889%{transform:translate(61.8px,90px)}47.222%{transform:translate(93.2px,90px)}50.694%{transform:translate(105.4px,90px)}54.167%{transform:translate(115.9px,90px)}56.944%{transform:translate(122.3px,90px)}59.722%{transform:translate(126.5px,90px)}61.806%{transform:translate(127.9px,90px)}77.083%{transform:translate(128px,90px)}77.778%{transform:translate(128.6px,90.5px)}78.472%{transform:translate(130.5px,92.1px)}79.167%{transform:translate(133.3px,94.4px)}79.861%{transform:translate(137.1px,97.6px)}80.556%{transform:translate(141.6px,101.3px)}81.944%{transform:translate(152.2px,110.2px)}84.722%{transform:translate(175.8px,129.8px)}86.111%{transform:translate(186.4px,138.7px)}86.806%{transform:translate(190.9px,142.4px)}87.5%{transform:translate(194.7px,145.6px)}88.194%{transform:translate(197.5px,147.9px)}88.889%{transform:translate(199.4px,149.5px)}89.583%{transform:translate(200px,150px)}100%{transform:translate(200px,150px)}}
+@keyframes o8{0%{opacity:0}61.806%{opacity:0}62.5%{opacity:1}100%{opacity:1}}
+@keyframes t9{0%{transform:translate(0px,0px) scale(0,1)}100%{transform:translate(0px,0px) scale(1)}}
+</style>
+<defs><clipPath id="w234"><rect width="234" height="182" rx="8"/></clipPath></defs>
+<rect width="480" height="216" fill="var(--sheet)"/><rect width="480" height="3" fill="var(--line)"/><rect class="m" style="animation-name:t9;transform:translate(0px,0px) scale(0.75,1)" width="480" height="3" fill="var(--acc)"/>
+<g transform="translate(6 1)"><path d="M1 11l9 9M10 11l-9 9" fill="none" stroke="var(--no)" stroke-width="2.5" stroke-linecap="round"/><text x="18" y="20" class="c no">[translate, grid]</text></g>
+<g transform="translate(2 32)"><g clip-path="url(#w234)"><rect width="234" height="182" fill="var(--bg)"/>
+<path d="M9 0V182M45 0V182M81 0V182M117 0V182M153 0V182M189 0V182M225 0V182M0 1H234M0 37H234M0 73H234M0 109H234M0 145H234M0 181H234" class="rule"/>
+<rect x="9" y="73" width="72" height="36" rx="5" class="ghost"/>
+<g><rect x="191.3" y="8" width="34.7" height="19" rx="9.5" fill="var(--card)" stroke="var(--mut)"/><text x="208.7" y="21.5" class="c mid" style="fill:var(--mut)">50%</text></g>
+<g class="m" style="animation-name:t1;transform:translate(99px,73px)"><rect width="72" height="36" rx="5" class="held"/><path d="M9 13H39.6M9 23H61" class="bars"/></g>
+<g class="m" style="animation-name:t3;transform:translate(128px,90px)"><g class="m" style="animation-name:o2;opacity:0"><circle r="9" fill="var(--acc)" fill-opacity=".22" stroke="var(--acc)" stroke-width="1.5"/></g><path d="M0 0V16.5L4.1 12.8L6.9 19L9.6 17.8L6.8 11.7H12.3Z" fill="var(--fg)" stroke="var(--bg)" stroke-width="1.4" stroke-linejoin="round"/></g>
+<g class="m" style="animation-name:o4"><text x="117" y="165" class="no mid">between two squares</text></g>
+</g><rect width="234" height="182" rx="8" fill="none" stroke="var(--line)"/></g>
+<g transform="translate(248 1)"><path d="M0 16l4 4l7-9" fill="none" stroke="var(--ok)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="18" y="20" class="c ok">[grid, translate]</text></g>
+<g transform="translate(244 32)"><g clip-path="url(#w234)"><rect width="234" height="182" fill="var(--bg)"/>
+<path d="M9 0V182M45 0V182M81 0V182M117 0V182M153 0V182M189 0V182M225 0V182M0 1H234M0 37H234M0 73H234M0 109H234M0 145H234M0 181H234" class="rule"/>
+<rect x="9" y="73" width="72" height="36" rx="5" class="ghost"/>
+<g><rect x="191.3" y="8" width="34.7" height="19" rx="9.5" fill="var(--card)" stroke="var(--mut)"/><text x="208.7" y="21.5" class="c mid" style="fill:var(--mut)">50%</text></g>
+<g class="m" style="animation-name:t5;transform:translate(117px,73px)"><rect width="72" height="36" rx="5" class="held"/><path d="M9 13H39.6M9 23H61" class="bars"/></g>
+<g class="m" style="animation-name:t7;transform:translate(128px,90px)"><g class="m" style="animation-name:o6;opacity:0"><circle r="9" fill="var(--acc)" fill-opacity=".22" stroke="var(--acc)" stroke-width="1.5"/></g><path d="M0 0V16.5L4.1 12.8L6.9 19L9.6 17.8L6.8 11.7H12.3Z" fill="var(--fg)" stroke="var(--bg)" stroke-width="1.4" stroke-linejoin="round"/></g>
+<g class="m" style="animation-name:o8"><text x="117" y="165" class="ok mid">on the squares</text></g>
+</g><rect width="234" height="182" rx="8" fill="none" stroke="var(--line)"/></g>
+</svg>

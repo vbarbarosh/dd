@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 480 216" width="480" height="216">
+<title>The list lights up from the press, through the threshold, to the drag</title>
+<style>
+:root{--sheet:#fff;--bg:#f6f7f9;--card:#fff;--line:#d3d9e2;--fg:#1c2330;--mut:#5b6472;--acc:#2563eb;--soft:#dbe7ff;--ok:#15803d;--no:#c2413b;--warn:#b45309;--land:#dcefe0;--road:#fff;--dim:#1c2330}
+@media (prefers-color-scheme:dark){:root{--sheet:#1a202b;--bg:#12161d;--card:#222a37;--line:#364153;--fg:#e6e9ef;--mut:#98a1b3;--acc:#60a5fa;--soft:#1f3b67;--ok:#4ade80;--no:#fb7185;--warn:#fbbf24;--land:#1f3a2d;--road:#35584a;--dim:#aab4c8}}
+text{font:600 13px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--fg)}
+.s{font-weight:400;font-size:12px;fill:var(--mut)}
+.c{font:600 11.5px ui-monospace,"SF Mono",Consolas,monospace}
+.n{font:700 12px ui-monospace,"SF Mono",Consolas,monospace;fill:var(--acc)}
+.x{font:9.5px ui-monospace,"SF Mono",Consolas,monospace;fill:var(--mut)}
+.no{fill:var(--no)}
+.ok{fill:var(--ok)}
+.warn{fill:var(--warn)}
+.mid{text-anchor:middle}
+.end{text-anchor:end}
+.box{fill:var(--card);stroke:var(--line)}
+.held{fill:var(--soft);stroke:var(--acc);stroke-width:1.5}
+.bars{fill:none;stroke:var(--mut);stroke-width:3;stroke-linecap:round;opacity:.45}
+.ghost{fill:none;stroke:var(--mut);stroke-dasharray:3 3}
+.ring{fill:none;stroke:var(--warn);stroke-width:1.5;stroke-dasharray:4 3}
+.way{fill:none;stroke:var(--acc);stroke-width:1.5;opacity:.55}
+.rule{fill:none;stroke:var(--line)}
+.m{animation-duration:6s;animation-timing-function:linear;animation-iteration-count:infinite}
+#still:target .m{animation:none!important}
+@keyframes o1{0%{opacity:0}16.111%{opacity:0}16.667%{opacity:1}77.778%{opacity:1}78.333%{opacity:0}100%{opacity:0}}
+@keyframes o2{0%{opacity:0}16.111%{opacity:0}16.667%{opacity:1}44.444%{opacity:1}45%{opacity:0}100%{opacity:0}}
+@keyframes o3{0%{opacity:0}44.444%{opacity:0}45%{opacity:1}77.778%{opacity:1}78.333%{opacity:0}100%{opacity:0}}
+@keyframes o4{0%{opacity:0}44.444%{opacity:0}45%{opacity:1}77.778%{opacity:1}78.333%{opacity:0}100%{opacity:0}}
+@keyframes t5{0%{transform:translate(322px,47px)}44.444%{transform:translate(322px,47px)}45%{transform:translate(348.6px,61.5px)}47.778%{transform:translate(352.1px,64.1px)}50.556%{transform:translate(358.1px,68.6px)}53.333%{transform:translate(365.7px,74.3px)}59.444%{transform:translate(384.6px,88.5px)}61.667%{transform:translate(391px,93.3px)}63.889%{transform:translate(396.5px,97.4px)}66.111%{transform:translate(400.8px,100.6px)}68.333%{transform:translate(403.4px,102.5px)}70%{transform:translate(404px,103px)}100%{transform:translate(404px,103px)}}
+@keyframes o6{0%{opacity:0}16.111%{opacity:0}16.667%{opacity:1}44.444%{opacity:1}45%{opacity:0}100%{opacity:0}}
+@keyframes o7{0%{opacity:0}16.111%{opacity:0}16.667%{opacity:1}44.444%{opacity:1}45%{opacity:0}100%{opacity:0}}
+@keyframes o8{0%{opacity:0}16.111%{opacity:0}16.667%{opacity:1}77.778%{opacity:1}78.333%{opacity:0}100%{opacity:0}}
+@keyframes t9{0%{transform:translate(420px,170px)}0.556%{transform:translate(419.5px,169.3px)}1.111%{transform:translate(418.2px,167.3px)}1.667%{transform:translate(416.1px,164.2px)}2.222%{transform:translate(413.3px,160.1px)}2.778%{transform:translate(410px,155.1px)}3.889%{transform:translate(401.9px,143px)}5%{transform:translate(392.4px,129.1px)}7.222%{transform:translate(372.7px,99.8px)}8.333%{transform:translate(363.9px,86.6px)}8.889%{transform:translate(360px,80.9px)}9.444%{transform:translate(356.7px,75.9px)}10%{transform:translate(353.9px,71.8px)}10.556%{transform:translate(351.8px,68.7px)}11.111%{transform:translate(350.5px,66.7px)}11.667%{transform:translate(350px,66px)}23.333%{transform:translate(350px,66px)}25.556%{transform:translate(350.9px,66.5px)}27.222%{transform:translate(352.6px,67.4px)}29.444%{transform:translate(355.8px,69.1px)}36.111%{transform:translate(368.3px,75.8px)}38.889%{transform:translate(372.7px,78.2px)}41.667%{transform:translate(375.5px,79.7px)}45%{transform:translate(376.6px,80.5px)}47.222%{transform:translate(379.2px,82.4px)}49.444%{transform:translate(383.5px,85.6px)}51.667%{transform:translate(389px,89.7px)}54.444%{transform:translate(397.1px,95.8px)}59.444%{transform:translate(412.6px,107.5px)}62.222%{transform:translate(420.5px,113.4px)}64.444%{transform:translate(425.7px,117.3px)}66.667%{transform:translate(429.6px,120.2px)}68.333%{transform:translate(431.4px,121.5px)}69.444%{transform:translate(431.9px,121.9px)}80%{transform:translate(432px,122px)}80.556%{transform:translate(432.2px,122.4px)}81.667%{transform:translate(433.8px,125.1px)}82.778%{transform:translate(436.5px,129.9px)}83.889%{transform:translate(440.1px,136.1px)}86.667%{transform:translate(449.8px,153.1px)}87.778%{transform:translate(453px,158.7px)}88.889%{transform:translate(455.2px,162.6px)}90%{transform:translate(456px,164px)}100%{transform:translate(456px,164px)}}
+@keyframes t10{0%{transform:translate(0px,0px) scale(0,1)}100%{transform:translate(0px,0px) scale(1)}}
+</style>
+<defs><clipPath id="w476"><rect width="476" height="182" rx="8"/></clipPath></defs>
+<rect width="480" height="216" fill="var(--sheet)"/><rect width="480" height="3" fill="var(--line)"/><rect class="m" style="animation-name:t10;transform:translate(0px,0px) scale(0.6,1)" width="480" height="3" fill="var(--acc)"/>
+<g transform="translate(6 1)"><path d="M0 16l4 4l7-9" fill="none" stroke="var(--ok)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="18" y="20" class=" ok">nine in one list</text></g>
+<g transform="translate(2 32)"><g clip-path="url(#w476)"><rect width="476" height="182" fill="var(--bg)"/>
+<rect x="8" y="6" width="150" height="53.599999999999994" rx="5" class="box"/>
+<g class="m" style="animation-name:o1"><rect x="8" y="6" width="150" height="53.599999999999994" rx="5" class="held"/></g>
+<text x="18" y="20.5" class="c">mouse_left()</text>
+<text x="18" y="36.7" class="c">esc()</text>
+<text x="18" y="52.9" class="c">prevent_default()</text>
+<text x="166" y="36.8" class="s">from the press on</text>
+<rect x="8" y="65.6" width="150" height="21.2" rx="5" class="box"/>
+<g class="m" style="animation-name:o2;opacity:0"><rect x="8" y="65.6" width="150" height="21.2" rx="5" class="held"/></g>
+<text x="18" y="80.1" class="c">threshold(10)</text>
+<text x="166" y="80.19999999999999" class="s">not yet</text>
+<rect x="8" y="92.8" width="150" height="86" rx="5" class="box"/>
+<g class="m" style="animation-name:o3"><rect x="8" y="92.8" width="150" height="86" rx="5" class="held"/></g>
+<text x="18" y="107.3" class="c">no_pointer_events()</text>
+<text x="18" y="123.5" class="c">cursor('move')</text>
+<text x="18" y="139.7" class="c">autoscroll(canvas)</text>
+<text x="18" y="155.9" class="c">translate(canvas)</text>
+<text x="18" y="172.1" class="c">grid(15)</text>
+<text x="166" y="139.8" class="s">while the drag goes on</text>
+<path d="M304 0V182" class="rule"/>
+<rect x="322" y="47" width="58" height="38" rx="5" class="ghost"/>
+<g class="m" style="animation-name:o4"><rect x="304" width="172" height="182" fill="var(--dim)" fill-opacity=".16"/></g>
+<g class="m" style="animation-name:t5;transform:translate(386.3px,89.7px)"><rect width="58" height="38" rx="5" class="held"/><path d="M9 13.7H31.9M9 24.3H47" class="bars"/></g>
+<g class="m" style="animation-name:o6;transform:translate(350px,66px);opacity:0"><circle r="30" class="ring"/></g>
+<g class="m" style="animation-name:o7;opacity:0"><text x="350" y="28" class="warn mid">10 px</text></g>
+<g class="m" style="animation-name:t9;transform:translate(414.3px,108.7px)"><g class="m" style="animation-name:o8"><circle r="9" fill="var(--acc)" fill-opacity=".22" stroke="var(--acc)" stroke-width="1.5"/></g><path d="M0 0V16.5L4.1 12.8L6.9 19L9.6 17.8L6.8 11.7H12.3Z" fill="var(--fg)" stroke="var(--bg)" stroke-width="1.4" stroke-linejoin="round"/></g>
+</g><rect width="476" height="182" rx="8" fill="none" stroke="var(--line)"/></g>
+</svg>

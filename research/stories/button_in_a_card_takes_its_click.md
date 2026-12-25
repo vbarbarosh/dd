@@ -1,5 +1,7 @@
 # Button in a card takes its click
 
+![The hand slips by 3 px on the button Done: on a page still awake the button gets its click](img/button_in_a_card_takes_its_click.svg)
+
 Vera's cards have a button, Done. She clicks it, and her hand slips by 3 px.
 
 ```js

@@ -1,5 +1,7 @@
 # List reads from the press to the drag
 
+![The list lights up from the press, through the threshold, to the drag](img/list_reads_from_the_press_to_the_drag.svg)
+
 Dina's editor wants it all: cards on a canvas that zooms and scrolls, in steps,
 on a page with links and a map.
 

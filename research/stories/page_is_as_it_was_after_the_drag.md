@@ -1,5 +1,7 @@
 # Page is as it was after the drag
 
+![What was put on last comes off first, and the page has its cross again](img/page_is_as_it_was_after_the_drag.svg)
+
 Zoe's page has a cross for its cursor. She pulls a card with two mixins that
 both change the cursor of the page: the first gives it the card's open hand.
 

@@ -1,5 +1,7 @@
 # One drag is one step to undo
 
+![As one step, a single Ctrl+Z brings the box back to where it was taken](img/one_drag_is_one_step_to_undo.svg)
+
 Cleo pulls a box across her page, and the mouse moves 200 times on the way. She
 does not like the new place and presses Ctrl+Z, once.
 

@@ -1,5 +1,7 @@
 # Selection frame keeps its rows while the table scrolls
 
+![The table scrolls under the frame, and its corner goes along with row 3](img/selection_frame_keeps_its_rows_while_the_table_scrolls.svg)
+
 Finn selects rows with a frame. He presses beside row 3, pulls down to row 12,
 and turns the wheel with the button still down, to get further.
 

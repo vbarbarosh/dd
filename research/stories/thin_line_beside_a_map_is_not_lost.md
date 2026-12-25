@@ -1,5 +1,7 @@
 # Thin line beside a map is not lost
 
+![The page sleeps from the press on, and the map does not keep the moves: the line follows](img/thin_line_beside_a_map_is_not_lost.svg)
+
 Will pulls the line between a list and a map, which is an iframe. The line is
 4 px wide. Its place is saved at `end`, and a mere press is to save nothing.
 

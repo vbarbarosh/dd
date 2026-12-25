@@ -1,5 +1,7 @@
 # Track goes by half seconds at any zoom
 
+![One pull at two zooms: the track goes by half seconds at both](img/track_goes_by_half_seconds_at_any_zoom.svg)
+
 Pia moves a track on the timeline of her audio, from its very start. A second is
 20 px wide there, and 100 px when she looks closer.
 

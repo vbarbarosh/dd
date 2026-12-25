@@ -1,5 +1,7 @@
 # Escape calls a waiting drag off
 
+![Escape 5 px from the press: nothing begins, however far the hand goes on](img/escape_calls_a_waiting_drag_off.svg)
+
 Yara presses on a card, sees after 5 px that it is the wrong one, and presses
 Escape. Her hand goes on.
 

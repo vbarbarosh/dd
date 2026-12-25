@@ -1,5 +1,7 @@
 # Card goes with the pointer
 
+![The card goes with the pointer, from begin through every update to end](img/card_goes_with_the_pointer.svg)
+
 Ann has cards on a board. She presses on one, pulls it 40 px to the right and
 10 down, and lets go.
 

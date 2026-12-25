@@ -1,5 +1,7 @@
 # Hand closes at the press
 
+![The hand closes at the press, before the map has moved](img/hand_closes_at_the_press.svg)
+
 Gita pulls a map about, and drops a pin on it with a click. Over the map the
 cursor is an open hand.
 

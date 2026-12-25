@@ -1,5 +1,7 @@
 # Slip of the hand is the same at every zoom
 
+![On a plan at 10% a slip of 4 px opens the machine and does not move it](img/slip_of_the_hand_is_the_same_at_every_zoom.svg)
+
 Rosa has the plan of her plant at 10%: a px on the screen is 10 on the plan. She
 clicks a machine to open it, and her hand slips by 4 px.
 

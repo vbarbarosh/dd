@@ -1,5 +1,7 @@
 # Photo waits for the threshold without its ghost
 
+![At 10 px the photo itself goes along; the browser has started nothing before](img/photo_waits_for_the_threshold_without_its_ghost.svg)
+
 Xena opens a photo with a click and moves it with a pull.
 
 ```js

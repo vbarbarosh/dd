@@ -1,5 +1,7 @@
 # Drag begins a whole pixel of the picture away
 
+![At 1600% nothing begins until the piece can be a whole pixel of the icon away](img/drag_begins_a_whole_pixel_of_the_picture_away.svg)
+
 Sam draws an icon at 1600%: a pixel of it is 16 px wide on the screen. He pulls
 a selected piece to its place.
 

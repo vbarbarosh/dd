@@ -1,5 +1,7 @@
 # Click with a slip stays a click
 
+![The hand slips by 4 px in a click: under a threshold of 10 the file stays and is selected](img/click_with_a_slip_stays_a_click.svg)
+
 Dan has his files in a tree: a click selects one, a pull moves it. He clicks,
 and his hand slips by 4 px.
 

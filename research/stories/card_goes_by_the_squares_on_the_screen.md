@@ -1,5 +1,7 @@
 # Card goes by the squares on the screen
 
+![At 50% the card goes from square to square of the screen, not of the canvas](img/card_goes_by_the_squares_on_the_screen.svg)
+
 Quinn has squares of 15 px drawn over the window. They do not zoom with the
 canvas, which is at 50%.
 

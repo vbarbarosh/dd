@@ -1,5 +1,7 @@
 # Row is taken after a long press
 
+![A swipe scrolls the list; a finger held for 300 ms takes the row](img/row_is_taken_after_a_long_press.svg)
+
 Mia has a shopping list on her phone. A swipe scrolls it, a finger held on a row
 for 300 ms takes the row.
 
