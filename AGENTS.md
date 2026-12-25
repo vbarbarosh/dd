@@ -22,6 +22,8 @@ https://vbarbarosh.github.io/dd/docs/
   only after `bin/build`. `demo1.html` to `demo3.html` load the released
   version from unpkg: it shows there only after a release.
 - GitHub Pages serves the root of `master`: a push updates the website.
+- `.github/workflows/node.js.yml`: the tests and the build, at every push and
+  pull request to `master`.
 - `research/`: experiments, no part of the package.
 
 ## Commands
