@@ -207,7 +207,8 @@
             --scale: .85;
             position: absolute;
             inset: 0 auto auto 0;
-            width: 520px;
+            /* Turned and scaled as above, it just fits the board */
+            width: min(520px, 119% - 100px);
             height: 320px;
             background-color: var(--bg);
             background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
@@ -230,11 +231,11 @@
             header { padding-inline: 16px; }
             header nav a:first-child { display: none; }
             main { padding: 30px 16px 56px; }
-            .lab { grid-template-columns: 1fr; }
+            .lab { grid-template-columns: minmax(0, 1fr); }
             .board-wrap { border-right: 0; border-bottom: 1px solid var(--border); }
             .board { height: 320px; }
-            .recipe-grid { grid-template-columns: 1fr; }
-            .quickstart { grid-template-columns: 1fr; }
+            .recipe-grid { grid-template-columns: minmax(0, 1fr); }
+            .quickstart { grid-template-columns: minmax(0, 1fr); }
         }
         @media (max-width: 520px) {
             header nav { gap: 9px; }
@@ -630,7 +631,9 @@
     const scale_input = document.querySelector('#scale');
     const rotation_value = document.querySelector('#rotation_value');
     const scale_value = document.querySelector('#scale_value');
-    const transform_position = {x: 180, y: 120};
+
+    // The world is narrower on a phone
+    const transform_position = {x: Math.min(180, transformed_world.clientWidth - transform_box.offsetWidth), y: 120};
 
     render_transform();
     rotation_input.addEventListener('input', render_transform);

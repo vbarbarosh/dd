@@ -363,6 +363,11 @@ html[data-theme="dark"] .theme-option-dark { color: var(--fg); opacity: 1; }
     padding: 22px 0 38px;
 }
 
+/* The glow keeps inside the page, or the page scrolls sideways */
+@media (max-width: 1320px) {
+    .home-hero::before { right: -16px; }
+}
+
 @media (max-width: 900px) {
     .home-hero { grid-template-columns: 1fr; gap: 28px; }
     .hero-copy { max-width: 690px; }
