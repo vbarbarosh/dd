@@ -21,8 +21,10 @@ https://vbarbarosh.github.io/dd/docs/
   `playground.html` load `../dist/dd.js`: a change of `src/dd.js` shows there
   only after `bin/build`. `demo1.html` to `demo3.html` load the released
   version from unpkg: it shows there only after a release.
-- GitHub Pages serves the root of `master`: a push updates the website. Its
-  `index.html` leads to `docs/`.
+- GitHub Pages gets the website from a release, once npm has the package: a push
+  alone changes nothing online. The two settings it needs on GitHub are at the
+  top of `.github/workflows/npm-publish.yml`. The `index.html` of the root leads
+  to `docs/`.
 - `.github/workflows/node.js.yml`: the tests and the build, at every push and
   pull request to `master`.
 - `CHANGELOG.md`: what a caller has to look at in a newer version. A change that
@@ -39,10 +41,10 @@ https://vbarbarosh.github.io/dd/docs/
 - `bin/release major|minor|patch`: from a clean `master`, in one go, the tests,
   the version, `dist/`, the version in `README.md` and `docs/`, the commit, the
   tag and the push. The pushed tag starts `.github/workflows/npm-publish.yml`,
-  which tests again and publishes the package on npm. A publish that failed is
-  run again there, on GitHub; the version stays. 2.0.0 comes with the new
-  mechanism of the mixins, sketched at the end of `src/dd.js`: until it is in, a
-  release is `minor` or `patch`
+  which tests again, publishes the package on npm and then the website. A job
+  that failed is run again there, on GitHub; the version stays. 2.0.0 comes with
+  the new mechanism of the mixins, sketched at the end of `src/dd.js`: until it
+  is in, a release is `minor` or `patch`
 
 <!-- rules: begin https://github.com/vbarbarosh/rules 0d0f279edfa0634749897856effda301aa1765e6 2026-12-24 -->
 

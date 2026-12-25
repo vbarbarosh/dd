@@ -1,14 +1,18 @@
 # Publishes the package when a release tag is pushed (bin/release makes and
-# pushes the tag). A job that failed can be run again: the version stays.
+# pushes the tag), then the website of that release. A job that failed can be
+# run again: the version stays.
 #
 # Signs in to npm by Trusted Publishing (OIDC): no token and no secret. The
 # trusted publisher is set in the package's settings on npmjs.com: GitHub
 # Actions, vbarbarosh/dd, workflow npm-publish.yml.
 #
-# The website has no job here: GitHub Pages takes it from the root of master, at
-# every push.
+# The website needs two settings of the repository on GitHub:
+# - Settings, Pages: the source is "GitHub Actions". With a branch for a source
+#   every push publishes the website too, ahead of npm
+# - Settings, Environments, github-pages: a rule of type Tag, v*. Without it
+#   master alone may deploy, and deploy-docs is refused on every tag
 
-name: npm publish
+name: npm publish and docs
 
 on:
   push:
@@ -42,3 +46,39 @@ jobs:
     - name: Check committed dist is up to date with src
       run: git diff --exit-code -- dist
     - run: npm publish --access public
+
+  # After npm, so the docs never describe a version that npm does not give. The
+  # build is the one GitHub makes of a branch, so every address stays as it was
+  deploy-docs:
+
+    needs: publish
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pages: write
+      id-token: write # GitHub Pages checks which workflow deploys (OIDC)
+
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+    - uses: actions/checkout@v7
+    - name: Build the website
+      uses: actions/jekyll-build-pages@v1
+    - name: Upload the website
+      uses: actions/upload-pages-artifact@v5
+      with:
+        # A name for each attempt: a job run again uploads once more, and
+        # deploy-pages refuses a run with two artifacts of one name
+        name: github-pages-${{ github.run_attempt }}
+    - name: Deploy the website
+      id: deployment
+      uses: actions/deploy-pages@v5
+      with:
+        artifact_name: github-pages-${{ github.run_attempt }}

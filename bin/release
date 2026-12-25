@@ -58,5 +58,5 @@ git tag v$version
 git push
 git push --tags
 
-# Publish package on npm: github does it, the pushed tag starts the
-# npm-publish workflow
+# Publish package on npm, then the website: github does it, the pushed tag
+# starts the npm-publish workflow
