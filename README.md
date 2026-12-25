@@ -29,6 +29,7 @@ Full documentation: **[vbarbarosh.github.io/dd/docs](https://vbarbarosh.github.i
 
 * [Playground](https://vbarbarosh.github.io/dd/docs/playground.html): drag a
   block with a threshold and a grid, copy the code
+* [CHANGELOG.md](CHANGELOG.md): what to look at when you take a newer version
 
 ## Description
 

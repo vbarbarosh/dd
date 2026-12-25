@@ -25,6 +25,8 @@ https://vbarbarosh.github.io/dd/docs/
   `index.html` leads to `docs/`.
 - `.github/workflows/node.js.yml`: the tests and the build, at every push and
   pull request to `master`.
+- `CHANGELOG.md`: what a caller has to look at in a newer version. A change that
+  needs it writes its line there, under the version to come.
 - `research/`: experiments, no part of the package.
 
 ## Commands
