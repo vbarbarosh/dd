@@ -209,7 +209,14 @@ function dd(context)
             }
         }
         const tmp = Array.isArray(context.mixins) ? context.mixins.map(v => v[name]) : [];
-        tmp.push(context[name]);
+
+        // A mixin works on the caller's own coordinates: a grid rounds them
+        if (name === 'translate') {
+            tmp.unshift(context[name]);
+        }
+        else {
+            tmp.push(context[name]);
+        }
         tmp.filter(v => typeof v == 'function').forEach(fn => fn(context));
     }
 }

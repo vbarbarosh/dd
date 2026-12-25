@@ -290,7 +290,7 @@
         <tr><td><code>event</code></td><td><strong>Required.</strong> The initiating <code>PointerEvent</code> or <code>MouseEvent</code>.</td></tr>
         <tr><td><code>threshold</code></td><td>Distance in px the pointer must travel before <code>begin</code>/<code>move</code>/<code>update</code> start firing. Deltas keep measuring from the original press point — <code>begin</code> fires with <code>dx/dy ≈ threshold</code>, so a dragged item realigns with the pointer grip.</td></tr>
         <tr><td><code>button</code></td><td>The mouse button that drags, numbered as in <code>event.button</code>: <code>0</code>, the main one, by default, <code>1</code> the middle one, <code>2</code> the right one. A press of any other is canceled at once: nothing moves, and <code>end</code> comes with <code>ctx.canceled</code>. For the right one prevent <code>contextmenu</code> on the item too, or its menu ends the drag.</td></tr>
-        <tr><td><code>mixins</code></td><td>Array of handler objects. For every event, mixin handlers run first (in array order), then the context's own handler.</td></tr>
+        <tr><td><code>mixins</code></td><td>Array of handler objects. For every event, mixin handlers run first (in array order), then the context's own handler. <code>translate</code> is the other way round: the context's own first, so that <code>dd.grid(n)</code> rounds your coordinates.</td></tr>
     </table>
 
     <h3>Handlers</h3>

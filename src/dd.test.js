@@ -120,6 +120,37 @@ describe('dd', function () {
         pointerup(30, 65);
     });
 
+    it('should round what the own translate gave with dd.grid mixin', function () {
+        const context = {
+            event: pointerdown(107, 57),
+            mixins: [dd.grid(20)],
+            translate: function (ctx) {
+                ctx.x = ctx.client_x - 7;
+                ctx.y = ctx.client_y - 7;
+            },
+        };
+        dd(context);
+        assert.equal(context.x0, 100);
+        assert.equal(context.y0, 60);
+        pointermove(140, 74);
+        assert.equal(context.x, 140);
+        assert.equal(context.dx, 40);
+        assert.equal(context.dy, 0);
+        pointerup(140, 74);
+    });
+
+    it('should run the own translate before those of the mixins, in their order', function () {
+        const calls = [];
+        const context = {
+            event: pointerdown(100, 50),
+            mixins: [{translate: () => calls.push('mixin1')}, {translate: () => calls.push('mixin2')}],
+            translate: () => calls.push('own'),
+        };
+        dd(context);
+        assert.deepEqual(calls, ['own', 'mixin1', 'mixin2']);
+        pointerup(100, 50);
+    });
+
     it('should catch scroll from a nested container and recompute deltas', function () {
         const container = document.createElement('div');
         document.body.appendChild(container);
