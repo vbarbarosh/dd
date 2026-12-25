@@ -340,6 +340,11 @@
             the gesture for scrolling and cancels the pointer.</li>
         <li><strong>Multi-touch:</strong> the interaction is bound to the initiating pointer;
             other fingers are ignored.</li>
+        <li><strong>Click or drag:</strong> an item that is clicked as well as dragged needs a
+            <code>threshold</code>: a press below it stays a plain click. After a drag the browser
+            sends a click too. With <code>dd.prevent_default()</code> it comes with
+            <code>event.defaultPrevented</code>, for the item's own listener to leave it alone; with
+            <code>dd.no_pointer_events()</code> it goes to the page, not to the item.</li>
         <li><strong>Old browsers:</strong> without <code>PointerEvent</code> support (IE, pre-2019
             Safari) there is no <code>pointerdown</code>: initiate from <code>mousedown</code>, which
             works everywhere, but with a mouse only.</li>

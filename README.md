@@ -67,6 +67,10 @@ press and release, even when the threshold was never crossed.
 * To drag on touch devices, call `dd` from a `pointerdown` handler and
   set `touch-action: none` on the drag handle — otherwise the browser
   takes over the gesture for scrolling and cancels the pointer.
+* An item that is clicked as well as dragged needs a `threshold`. After a
+  drag the browser sends a click too: with `dd.prevent_default()` it has
+  `event.defaultPrevented`, with `dd.no_pointer_events()` it goes to the
+  page, not to the item.
 * `dd.no_pointer_events()` disables hit-testing for the whole page, so
   wheel events stop reaching scrollable containers — skip it when the
   user should be able to scroll a container mid-drag.
