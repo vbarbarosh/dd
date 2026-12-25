@@ -95,8 +95,20 @@ function dd(context)
         document.removeEventListener('keydown', keydown);
         window.removeEventListener('blur', blur);
         document.removeEventListener('scroll', scroll, {capture: true});
-        run('end');
-        run('end_nothreshold');
+
+        // They tidy up: one that throws must not keep the others from it
+        const errors = [];
+        for (const fn of handlers_of('end').concat(handlers_of('end_nothreshold'))) {
+            try {
+                fn(context);
+            }
+            catch (error) {
+                errors.push(error);
+            }
+        }
+        if (errors.length) {
+            throw errors[0];
+        }
     }
 
     function translate() {
@@ -198,6 +210,12 @@ function dd(context)
     }
 
     function run(name) {
+        for (const fn of handlers_of(name)) {
+            fn(context);
+        }
+    }
+
+    function handlers_of(name) {
         if (waiting_threshold) {
             switch (name) {
             case 'begin_nothreshold':
@@ -205,7 +223,7 @@ function dd(context)
             case 'translate':
                 break;
             default:
-                return;
+                return [];
             }
         }
         const tmp = Array.isArray(context.mixins) ? context.mixins.map(v => v[name]) : [];
@@ -217,7 +235,7 @@ function dd(context)
         else {
             tmp.push(context[name]);
         }
-        tmp.filter(v => typeof v == 'function').forEach(fn => fn(context));
+        return tmp.filter(v => typeof v == 'function');
     }
 }
 

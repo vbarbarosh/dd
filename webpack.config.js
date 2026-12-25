@@ -19,6 +19,9 @@ function render_config(mode)
                     use: {
                         loader: 'babel-loader',
                         options: {
+                            // The library loops over arrays only: for...of
+                            // becomes a plain loop, without a Symbol, which IE lacks
+                            assumptions: {iterableIsArray: true},
                             presets: ['@babel/preset-env'],
                         },
                     },

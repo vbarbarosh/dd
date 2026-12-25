@@ -151,6 +151,43 @@ describe('dd', function () {
         pointerup(100, 50);
     });
 
+    it('should run every end handler when one of them throws', function () {
+        const calls = [];
+        const errors = [];
+        const context = {
+            event: pointerdown(100, 50),
+            mixins: [
+                {
+                    end: function () {
+                        throw new Error('first');
+                    },
+                },
+                {
+                    end: () => calls.push('mixin_end'),
+                    end_nothreshold: function () {
+                        throw new Error('second');
+                    },
+                },
+            ],
+            ...recorder(['end', 'end_nothreshold'], calls),
+        };
+        window.addEventListener('error', error);
+        try {
+            dd(context);
+            pointerup(100, 50);
+        }
+        finally {
+            window.removeEventListener('error', error);
+        }
+        assert.deepEqual(calls, ['mixin_end', 'end', 'end_nothreshold']);
+        assert.deepEqual(errors, ['first'], 'the error is still reported');
+
+        function error(event) {
+            event.preventDefault();
+            errors.push(event.error.message);
+        }
+    });
+
     it('should catch scroll from a nested container and recompute deltas', function () {
         const container = document.createElement('div');
         document.body.appendChild(container);
