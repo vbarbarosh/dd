@@ -248,6 +248,30 @@
             margin-bottom: 0;
         }
 
+        /* The ways to try a story, under its snippet */
+        .ways {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .ways a,
+        .ways button {
+            padding: 3px 10px;
+            color: var(--accent);
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            font: 14px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .ways a:hover,
+        .ways button:hover {
+            border-color: var(--accent);
+        }
+
         @media (max-width: 1200px) {
             main {
                 display: block;
@@ -330,6 +354,10 @@
 
 </main>
 
+<form id="codepen_form" action="https://codepen.io/pen/define" method="post" hidden>
+    <input name="data">
+</form>
+
 <script src="https://unpkg.com/marked@18.3.0/lib/marked.umd.js"></script>
 <script>
 // Shows the files of research/stories as they are: its README.md, and in each
@@ -339,6 +367,7 @@
     let is_still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let place_timer = null;
 
+    const codepen_form = document.querySelector('#codepen_form');
     const folder_url = new URL('../research/stories/', location.href);
     const motion_button = document.querySelector('#motion_button');
     const stories = document.querySelector('#stories');
@@ -474,12 +503,61 @@
                 side.append(content_from_markdown(markdown, 2));
                 out.append(side);
             }
+            const example = out.querySelector('a[href*="/stories/examples/"]');
+            if (example) {
+                example.target = '_blank';
+                example.parentElement.className = 'ways';
+                example.after(make_codepen_button(example.href));
+            }
         }
         catch (error) {
             console.error(error);
             out.textContent = `${out.id}.md did not load`;
         }
         return out;
+    }
+
+    // CodePen takes a page in its parts and opens them as a pen not saved yet
+    function make_codepen_button(url) {
+        const out = document.createElement('button');
+        out.type = 'button';
+        out.textContent = 'CodePen';
+        out.addEventListener('click', async function () {
+            // The tab comes with the click: once the files are here a browser
+            // may take it for a popup
+            const tab_name = `codepen_${Date.now()}`;
+            const tab = window.open('', tab_name);
+            out.textContent = 'CodePen';
+            try {
+                codepen_form.elements.data.value = JSON.stringify(await pen_fetch(url));
+                codepen_form.target = tab_name;
+                codepen_form.submit();
+            }
+            catch (error) {
+                console.error(error);
+                tab?.close();
+                out.textContent = 'The example did not load';
+            }
+        });
+        return out;
+    }
+
+    // The example comes first and dd below it: the pen needs no other file, runs
+    // from any address, and lets one change the mixins too
+    async function pen_fetch(url) {
+        const page = new DOMParser().parseFromString(await text_fetch(url), 'text/html');
+        const dd_js = await text_fetch(new URL('dd.js', url));
+        const js = page.querySelector('script:not([src])').textContent;
+        const css = page.querySelector('style').textContent;
+        for (const script of page.querySelectorAll('script')) {
+            script.remove();
+        }
+        return {
+            title: page.title,
+            html: page.body.innerHTML.trim(),
+            css: css.replace(/^ {8}/gm, '').trim(),
+            js: `${js.trim()}\n\n${dd_js.trim()}\n`,
+        };
     }
 })();
 </script>
