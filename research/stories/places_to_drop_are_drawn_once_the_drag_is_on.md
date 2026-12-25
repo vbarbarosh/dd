@@ -9,9 +9,13 @@ drag begins, and drawn on the page as points.
 dd({
     event,
     mixins: [dd.threshold(10)],
-    begin: ctx => ctx.mixin(dd.svg_points(places_measure(lists))),
+    begin: function (ctx) {
+        ctx.mixin(dd.svg_points(places_measure(lists)));
+    },
 });
 ```
+
+[Try it](examples/places_to_drop_are_drawn_once_the_drag_is_on.html)
 
 ## Expected
 

@@ -9,6 +9,8 @@ right.
 mixins: [dd.translate(canvas)]
 ```
 
+[Try it](examples/card_stays_under_the_pointer_on_a_zoomed_canvas.html)
+
 ## Expected
 
 `dx` is 200, in the numbers of the canvas, as the card's `left` is. On the

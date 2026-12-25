@@ -11,6 +11,8 @@ const drag = dd({event, mixins: [dd.translate(canvas)], update});
 editor.on('zoom', () => drag.update());
 ```
 
+[Try it](examples/card_stays_in_hand_when_the_zoom_changes.html)
+
 ## Expected
 
 An `update` comes though the pointer has not moved, with its place on the canvas

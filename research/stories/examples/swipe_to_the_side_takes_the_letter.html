@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Swipe to the side takes the letter</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .list {
+            width: 300px;
+            height: 320px;
+            overflow: hidden auto;
+            border: 1px solid #8888;
+            border-radius: 8px;
+        }
+
+        .letter {
+            padding: 14px;
+            border-bottom: 1px solid #8883;
+            touch-action: pan-y;
+        }
+
+        .letter.is-taken {
+            color: #123;
+            background: #cfe0ff;
+        }
+    </style>
+</head>
+<body>
+
+<p>With a finger: a swipe up or down scrolls the list, one to the side takes the letter away.</p>
+
+<div class="list"></div>
+
+<script src="dd.js"></script>
+<script>
+const list = document.querySelector('.list');
+
+for (let i = 0; i < 30; ++i) {
+    const letter = document.createElement('div');
+    letter.className = 'letter';
+    letter.textContent = `Letter ${i + 1}`;
+    letter.addEventListener('pointerdown', v => letter_pull(letter, v));
+    list.append(letter);
+}
+
+function letter_pull(letter, event)
+{
+    dd({
+        event,
+        // The other way round 10 px up take the letter too
+        mixins: [dd.only_x(), dd.threshold(10)],
+        begin: function () {
+            letter.classList.add('is-taken');
+        },
+        update: function ({dx}) {
+            letter.style.transform = `translateX(${dx}px)`;
+        },
+        end: function ({dx, canceled}) {
+            letter.classList.remove('is-taken');
+            letter.style.transform = '';
+            if (!canceled && (Math.abs(dx) > 120)) {
+                letter.remove();
+            }
+        },
+    });
+}
+</script>
+
+</body>
+</html>

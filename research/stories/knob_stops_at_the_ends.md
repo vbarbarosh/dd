@@ -9,6 +9,8 @@ past the end, and comes back.
 mixins: [dd.translate(slider), dd.clamp_x(0, 200)]
 ```
 
+[Try it](examples/knob_stops_at_the_ends.html)
+
 ## Expected
 
 The knob stops at 200 and waits there, however far the pointer goes. It leaves

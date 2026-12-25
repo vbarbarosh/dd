@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Knob goes round more than once</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .knob {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 20px;
+            box-sizing: border-box;
+            background: #cfe0ff;
+            border: 2px solid #5b8def;
+            border-radius: 50%;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        .knob::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 14px;
+            width: 10px;
+            height: 34px;
+            margin-left: -5px;
+            background: #5b8def;
+            border-radius: 5px;
+        }
+
+        output {
+            display: block;
+            min-height: 1.5em;
+            font: 14px/1.5 ui-monospace, monospace;
+        }
+
+        p > output {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+
+<p>Pull the mark round and round: a whole turn is an hour, and it counts on, both ways.</p>
+
+<div class="knob"></div>
+<output></output>
+
+<script src="dd.js"></script>
+<script>
+const knob = document.querySelector('.knob');
+const output = document.querySelector('output');
+
+let knob_turn = 0;
+
+knob.addEventListener('pointerdown', function (event) {
+    const turn0 = knob_turn;
+    dd({
+        event,
+        // With a plain translate to the angle it would jump by an hour at the left
+        mixins: [dd.turn(knob)],
+        update: function ({dx}) {
+            knob_show(turn0 + dx);
+        },
+    });
+});
+
+knob_show(0);
+
+function knob_show(turn)
+{
+    const minutes = Math.round(12*60 + turn/6);
+    knob_turn = turn;
+    knob.style.rotate = `${turn}deg`;
+    output.textContent = `${Math.floor(minutes/60)}:${String(minutes % 60).padStart(2, '0')}, turned by ${Math.round(turn)}`;
+}
+</script>
+
+</body>
+</html>

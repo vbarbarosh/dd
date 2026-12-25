@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Click with a slip stays a click</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .files {
+            position: relative;
+            height: 220px;
+        }
+
+        .file {
+            position: absolute;
+            width: 180px;
+            padding: 6px 12px;
+            border: 1px solid #8888;
+            border-radius: 6px;
+            cursor: default;
+            touch-action: none;
+        }
+
+        .file:active {
+            z-index: 1;
+        }
+
+        .file.is-selected {
+            color: #123;
+            background: #cfe0ff;
+            border-color: #5b8def;
+        }
+    </style>
+</head>
+<body>
+
+<p>Click a file, even with a slip of the hand: it is selected. Pull it 10 px and more: it comes along.</p>
+
+<div class="files"></div>
+
+<script src="dd.js"></script>
+<script>
+const names = ['ann.jpg', 'bob.jpg', 'notes.txt', 'plan.txt'];
+const files = names.map((name, i) => make_file(name, 0, i*46));
+document.querySelector('.files').append(...files);
+
+function make_file(name, left, top)
+{
+    const el = document.createElement('div');
+    el.className = 'file';
+    el.textContent = name;
+    file_move(el, left, top);
+    el.addEventListener('click', function () {
+        for (const file of files) {
+            file.classList.toggle('is-selected', file === el);
+        }
+    });
+    el.addEventListener('pointerdown', function (event) {
+        const x0 = el.offsetLeft;
+        const y0 = el.offsetTop;
+        dd({
+            event,
+            // Take it out, and every slip moves the file
+            mixins: [dd.threshold(10)],
+            begin: function () {
+                console.log('begin');
+            },
+            update: function ({dx, dy}) {
+                file_move(el, x0 + dx, y0 + dy);
+            },
+        });
+    });
+    return el;
+}
+
+function file_move(el, left, top)
+{
+    el.style.left = `${left}px`;
+    el.style.top = `${top}px`;
+}
+</script>
+
+</body>
+</html>

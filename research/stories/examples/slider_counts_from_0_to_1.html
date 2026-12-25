@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Slider counts from 0 to 1</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .slider {
+            position: relative;
+            width: 240px;
+            height: 6px;
+            margin: 40px 20px;
+            background: #8886;
+            border-radius: 3px;
+        }
+
+        .slider.is-short {
+            width: 120px;
+        }
+
+        .knob {
+            position: absolute;
+            top: -9px;
+            width: 24px;
+            height: 24px;
+            margin-left: -12px;
+            box-sizing: border-box;
+            background: #cfe0ff;
+            border: 2px solid #5b8def;
+            border-radius: 50%;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        output {
+            display: block;
+            min-height: 1.5em;
+            font: 14px/1.5 ui-monospace, monospace;
+        }
+
+        p > output {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+
+<p>Two sliders of two widths, one code: half of the way is 0.5 on both.</p>
+
+<div class="slider"><div class="knob"></div></div>
+<div class="slider is-short"><div class="knob"></div></div>
+<output></output>
+
+<script src="dd.js"></script>
+<script>
+const output = document.querySelector('output');
+
+for (const slider of document.querySelectorAll('.slider')) {
+    slider_start(slider);
+}
+
+function slider_start(slider)
+{
+    const knob = slider.querySelector('.knob');
+
+    let share = 0.25;
+
+    knob.addEventListener('pointerdown', function (event) {
+        const share0 = share;
+        dd({
+            event,
+            mixins: [dd.translate(share_from_point)],
+            update: function ({dx}) {
+                share_set(share0 + dx);
+                output.textContent = `${share.toFixed(3)}, dx ${dx.toFixed(3)}`;
+            },
+        });
+    });
+
+    share_set(share);
+
+    function share_from_point({x, y}) {
+        const {left, width} = slider.getBoundingClientRect();
+        return {x: (x - left)/width, y};
+    }
+
+    function share_set(value) {
+        share = clamp(0, 1, value);
+        knob.style.left = `${100*share}%`;
+    }
+}
+
+function clamp(min, max, value)
+{
+    return Math.max(min, Math.min(max, value));
+}
+</script>
+
+</body>
+</html>

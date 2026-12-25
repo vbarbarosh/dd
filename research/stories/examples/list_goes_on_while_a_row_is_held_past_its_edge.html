@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>List goes on while a row is held past its edge</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .list {
+            position: relative;
+            width: 300px;
+            height: 260px;
+            margin-bottom: 120px;
+            overflow: auto;
+            border: 1px solid #8888;
+            border-radius: 8px;
+        }
+
+        .row {
+            position: absolute;
+            box-sizing: border-box;
+            width: 100%;
+            height: 26px;
+            padding-left: 14px;
+            line-height: 26px;
+            border-bottom: 1px solid #8883;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        .row.is-held {
+            z-index: 1;
+            color: #123;
+            background: #cfe0ff;
+        }
+    </style>
+</head>
+<body>
+
+<p>Take a row, pull it past the lower edge and hold it there: the list scrolls by itself, faster the further out.</p>
+
+<div class="list"></div>
+
+<script src="dd.js"></script>
+<script>
+const ROW_HEIGHT = 26;
+const list = document.querySelector('.list');
+
+const rows = [];
+for (let i = 0; i < 200; ++i) {
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.textContent = `Row ${i + 1}`;
+    row.addEventListener('pointerdown', v => row_pull(row, v));
+    rows.push(row);
+}
+list.append(...rows);
+rows_show();
+
+function row_pull(row, event)
+{
+    const top0 = rows.indexOf(row)*ROW_HEIGHT;
+    row.classList.add('is-held');
+    dd({
+        event,
+        // Take the first one out: the list stands still, and row 200 is out of reach
+        mixins: [dd.autoscroll(list), dd.translate(list)],
+        update: function ({dy}) {
+            const top = clamp(0, (rows.length - 1)*ROW_HEIGHT, top0 + dy);
+            rows.splice(rows.indexOf(row), 1);
+            rows.splice(Math.round(top/ROW_HEIGHT), 0, row);
+            rows_show();
+            row.style.top = `${top}px`;
+        },
+        end: function () {
+            row.classList.remove('is-held');
+            rows_show();
+        },
+    });
+}
+
+function rows_show()
+{
+    for (let i = 0, end = rows.length; i < end; ++i) {
+        rows[i].style.top = `${i*ROW_HEIGHT}px`;
+    }
+}
+
+function clamp(min, max, value)
+{
+    return Math.max(min, Math.min(max, value));
+}
+</script>
+
+</body>
+</html>

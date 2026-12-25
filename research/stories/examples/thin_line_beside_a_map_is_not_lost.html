@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Thin line beside a map is not lost</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .panes {
+            display: flex;
+            height: 260px;
+            border: 1px solid #8888;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .panes > div:first-child {
+            flex: none;
+            box-sizing: border-box;
+            padding: 12px;
+            overflow: hidden;
+        }
+
+        .line {
+            flex: none;
+            width: 4px;
+            background: #5b8def;
+            cursor: col-resize;
+            touch-action: none;
+        }
+
+        iframe {
+            flex: 1;
+            min-width: 0;
+            border: 0;
+        }
+
+        output {
+            display: block;
+            min-height: 1.5em;
+            font: 14px/1.5 ui-monospace, monospace;
+        }
+
+        p > output {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+
+<p>Pull the thin line to the right, over the map: the map does not keep the moves, and the line comes along.</p>
+
+<div class="panes">
+    <div>A list</div>
+    <div class="line"></div>
+    <iframe title="A map" srcdoc="<body style='margin: 0; height: 100vh; color: #123; background: #cfe8d3; font: 15px sans-serif'><p style='margin: 0; padding: 12px'>A map in an iframe"></iframe>
+</div>
+<output></output>
+
+<script src="dd.js"></script>
+<script>
+const line = document.querySelector('.line');
+const output = document.querySelector('output');
+const pane = document.querySelector('.panes > div');
+
+let pane_width = 160;
+
+pane.style.width = `${pane_width}px`;
+
+line.addEventListener('pointerdown', function (event) {
+    const width0 = pane_width;
+    dd({
+        event,
+        // The other way round the map has the moves before 5 px are gone
+        mixins: [dd.no_pointer_events(), dd.threshold(5)],
+        update: function ({dx}) {
+            pane_width = Math.max(60, width0 + dx);
+            pane.style.width = `${pane_width}px`;
+        },
+        end: function () {
+            output.textContent = `saved: ${pane_width}`;
+        },
+    });
+});
+</script>
+
+</body>
+</html>

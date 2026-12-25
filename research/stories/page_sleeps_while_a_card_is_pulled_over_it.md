@@ -9,6 +9,8 @@ light up, a map in an iframe.
 mixins: [dd.no_pointer_events()]
 ```
 
+[Try it](examples/page_sleeps_while_a_card_is_pulled_over_it.html)
+
 ## Expected
 
 Nothing on the way lights up, shows its hint or opens. The cursor stays the

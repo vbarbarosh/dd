@@ -9,6 +9,8 @@ at a time.
 mixins: [dd.autoscroll(list), dd.translate(list)]
 ```
 
+[Try it](examples/list_goes_on_while_a_row_is_held_past_its_edge.html)
+
 ## Expected
 
 While the pointer is past the lower edge, the list scrolls by itself, faster the
@@ -16,6 +18,9 @@ further out, and stops when the pointer is back inside. Every step gives an
 `update`, though the pointer stands still, and the row stays under it. Listed
 before the translate, `autoscroll` sees the pointer on the screen, where the
 edge is.
+
+Safari scrolls a list by itself, too, while the pointer is pressed: the two do
+not add up.
 
 ## Why
 

@@ -8,6 +8,8 @@ Leo presses the right button on a card for its menu, and his hand slips by 5 px.
 mixins: [dd.mouse_left()]
 ```
 
+[Try it](examples/right_press_opens_the_menu_and_moves_nothing.html)
+
 ## Expected
 
 The menu opens, and the card has not moved: no `begin`, no `end`. This is no

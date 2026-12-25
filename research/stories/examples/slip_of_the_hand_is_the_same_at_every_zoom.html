@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Slip of the hand is the same at every zoom</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .board {
+            position: relative;
+            height: 300px;
+            border: 1px solid #8888;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .plan {
+            position: absolute;
+            width: 1000%;
+            height: 1000%;
+            transform: scale(.1);
+            transform-origin: 0 0;
+        }
+
+        .machine {
+            position: absolute;
+            width: 900px;
+            height: 450px;
+            color: #123;
+            background: #cfe0ff;
+            border: 10px solid #5b8def;
+            border-radius: 60px;
+            font-size: 150px;
+            line-height: 430px;
+            text-align: center;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        .machine.is-open {
+            background: #b7efc0;
+        }
+
+        output {
+            display: block;
+            min-height: 1.5em;
+            font: 14px/1.5 ui-monospace, monospace;
+        }
+
+        p > output {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+
+<p>The plan is at 10%. Click the machine, with a slip of the hand: it opens and stays where it is. Pull it 10 px and more: it moves.</p>
+
+<div class="board"><div class="plan"><div class="machine">Press 1</div></div></div>
+<output></output>
+
+<script src="dd.js"></script>
+<script>
+const machine = document.querySelector('.machine');
+const output = document.querySelector('output');
+const plan = document.querySelector('.plan');
+
+let machine_x = 600;
+let machine_y = 800;
+
+machine.addEventListener('click', () => machine.classList.toggle('is-open'));
+
+machine.addEventListener('pointerdown', function (event) {
+    const x0 = machine_x;
+    const y0 = machine_y;
+    dd({
+        event,
+        // The other way round a slip of one px moves the machine by 10
+        mixins: [dd.threshold(10), dd.translate(plan)],
+        begin: function () {
+            console.log('begin');
+        },
+        update: function ({dx, dy}) {
+            machine_move(x0 + dx, y0 + dy);
+        },
+    });
+});
+
+function machine_move(x, y)
+{
+    machine_x = x;
+    machine_y = y;
+    machine.style.left = `${x}px`;
+    machine.style.top = `${y}px`;
+    output.textContent = `on the plan at ${Math.round(x)}, ${Math.round(y)}`;
+}
+
+machine_move(machine_x, machine_y);
+</script>
+
+</body>
+</html>

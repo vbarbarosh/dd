@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Slider goes by fives from 0 to 100</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .slider {
+            position: relative;
+            width: 260px;
+            height: 6px;
+            margin: 40px 20px;
+            background: #8886;
+            border-radius: 3px;
+        }
+
+        .knob {
+            position: absolute;
+            top: -9px;
+            width: 24px;
+            height: 24px;
+            margin-left: -12px;
+            box-sizing: border-box;
+            background: #cfe0ff;
+            border: 2px solid #5b8def;
+            border-radius: 50%;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        output {
+            display: block;
+            min-height: 1.5em;
+            font: 14px/1.5 ui-monospace, monospace;
+        }
+
+        p > output {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+
+<p>Pull the knob: whole fives, and no further than 100. Make the slider wider or narrower: the numbers stay.</p>
+
+<p><label>Width <input type="range" min="60" max="600" value="260"></label></p>
+<div class="slider"><div class="knob"></div></div>
+<output></output>
+
+<script src="dd.js"></script>
+<script>
+const knob = document.querySelector('.knob');
+const output = document.querySelector('output');
+const slider = document.querySelector('.slider');
+const width_input = document.querySelector('input');
+
+let percent = 20;
+
+width_input.addEventListener('input', function () {
+    slider.style.width = `${width_input.value}px`;
+});
+
+knob.addEventListener('pointerdown', function (event) {
+    const percent0 = percent;
+    dd({
+        event,
+        // The grid first: its steps are px, and the percent are anything
+        mixins: [dd.translate(percent_from_point), dd.grid(5), dd.clamp_x(0, 100)],
+        update: function ({dx}) {
+            percent_set(percent0 + dx);
+        },
+    });
+});
+
+function percent_from_point({x, y})
+{
+    const {left, width} = slider.getBoundingClientRect();
+    return {x: 100*(x - left)/width, y};
+}
+
+function percent_set(value)
+{
+    percent = value;
+    knob.style.left = `${value}%`;
+    output.textContent = `${value}%`;
+}
+
+percent_set(percent);
+</script>
+
+</body>
+</html>

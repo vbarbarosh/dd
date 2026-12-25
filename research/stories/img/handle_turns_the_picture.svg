@@ -41,7 +41,7 @@ text{font:600 13px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--fg)}
 <g class="m" style="animation-name:t3;transform:translate(167.6px,138.4px)"><g class="m" style="animation-name:o2"><circle r="9" fill="var(--acc)" fill-opacity=".22" stroke="var(--acc)" stroke-width="1.5"/></g><path d="M0 0V16.5L4.1 12.8L6.9 19L9.6 17.8L6.8 11.7H12.3Z" fill="var(--fg)" stroke="var(--bg)" stroke-width="1.4" stroke-linejoin="round"/></g>
 <g class="m" style="animation-name:o4"><text x="8" y="175" class="no">lost on the way</text></g>
 </g><rect width="234" height="182" rx="8" fill="none" stroke="var(--line)"/></g>
-<g transform="translate(248 1)"><path d="M0 16l4 4l7-9" fill="none" stroke="var(--ok)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="18" y="20" class="c ok">translate(to_angle)</text></g>
+<g transform="translate(248 1)"><path d="M0 16l4 4l7-9" fill="none" stroke="var(--ok)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="18" y="20" class="c ok">translate(angle_from_point)</text></g>
 <g transform="translate(244 32)"><g clip-path="url(#w234)"><rect width="234" height="182" fill="var(--bg)"/>
 <circle cx="117" cy="96" r="66" class="ghost"/>
 <g class="m" style="animation-name:t5;transform:translate(117px,96px) rotate(130deg)"><path d="M0 -22V-58" stroke="var(--acc)" stroke-width="2"/><rect x="-34" y="-24" width="68" height="48" rx="4" fill="var(--soft)" stroke="var(--acc)" stroke-width="1.5"/><circle cx="16" cy="-10" r="4.5" fill="var(--warn)"/><path d="M-31 21L-10 -4L4 11L13 3L31 21Z" fill="var(--acc)" fill-opacity=".6"/><circle cy="-66" r="8" class="held"/></g>

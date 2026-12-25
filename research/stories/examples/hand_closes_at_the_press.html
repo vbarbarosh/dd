@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hand closes at the press</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .board {
+            position: relative;
+            height: 300px;
+            border: 1px solid #8888;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .map {
+            position: absolute;
+            left: -300px;
+            top: -300px;
+            width: 1600px;
+            height: 1200px;
+            background: repeating-linear-gradient(25deg, #fff 0 5px, transparent 5px 170px), repeating-linear-gradient(110deg, #fff 0 4px, transparent 4px 230px), #cfe8d3;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        .pin {
+            position: absolute;
+            margin: -34px 0 0 -11px;
+            font-size: 24px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+<p>Press on the map: the hand closes before the map moves. A click puts a pin there.</p>
+
+<div class="board"><div class="map"></div></div>
+
+<script src="dd.js"></script>
+<script>
+const map = document.querySelector('.map');
+
+let map_x = 0;
+let map_y = 0;
+
+map.addEventListener('pointerdown', function (event) {
+    const x0 = map_x;
+    const y0 = map_y;
+    let is_pulled = false;
+    dd({
+        event,
+        // The other way round the hand is still open until 5 px are gone
+        mixins: [dd.cursor('grabbing'), dd.threshold(5)],
+        begin: function () {
+            is_pulled = true;
+        },
+        update: function ({dx, dy}) {
+            map_x = x0 + dx;
+            map_y = y0 + dy;
+            map.style.translate = `${map_x}px ${map_y}px`;
+        },
+    }).promise().then(() => is_pulled || pin_add(event));
+});
+
+function pin_add({clientX, clientY})
+{
+    const {left, top} = map.getBoundingClientRect();
+    const pin = document.createElement('div');
+    pin.className = 'pin';
+    pin.textContent = '📍';
+    pin.style.left = `${clientX - left}px`;
+    pin.style.top = `${clientY - top}px`;
+    map.append(pin);
+}
+</script>
+
+</body>
+</html>

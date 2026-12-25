@@ -9,6 +9,8 @@ cursor is an open hand.
 mixins: [dd.cursor('grabbing'), dd.threshold(5)]
 ```
 
+[Try it](examples/hand_closes_at_the_press.html)
+
 ## Expected
 
 The hand closes at the press, before the map moves, and opens at the release,

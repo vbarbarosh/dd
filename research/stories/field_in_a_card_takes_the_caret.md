@@ -8,6 +8,8 @@ Emil's cards have their titles in text fields. He clicks into one to write.
 mixins: [dd.prevent_default(), dd.threshold(10)]
 ```
 
+[Try it](examples/field_in_a_card_takes_the_caret.html)
+
 ## Expected
 
 The caret is in the field, and he writes. A click beside it, on the card, takes

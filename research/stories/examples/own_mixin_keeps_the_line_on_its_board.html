@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Own mixin keeps the line on its board</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .board {
+            position: relative;
+            width: 310px;
+            height: 200px;
+            background: linear-gradient(90deg, #8884 1px, transparent 1px) 0 0/15px 100%;
+            outline: 1px solid #8888;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .line {
+            position: absolute;
+            height: 4px;
+            background: #5b8def;
+            border-radius: 2px;
+            pointer-events: none;
+        }
+
+        output {
+            display: block;
+            min-height: 1.5em;
+            font: 14px/1.5 ui-monospace, monospace;
+        }
+
+        p > output {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+
+<p>Draw a line, far out to the right: it ends at 310, the edge of the board. Listed before the grid the own mixin would let it out to 315.</p>
+
+<div class="board"></div>
+<p><output></output></p>
+
+<script src="dd.js"></script>
+<script>
+const board = document.querySelector('.board');
+const output = document.querySelector('output');
+
+const on_the_board = {
+    translate: function (ctx) {
+        ctx.x = clamp(0, 310, ctx.x);
+    },
+};
+
+board.addEventListener('pointerdown', function (event) {
+    const line = document.createElement('div');
+    line.className = 'line';
+    board.append(line);
+    dd({
+        event,
+        mixins: [dd.translate(board), dd.grid(15), on_the_board],
+        update: function ({x0, y0, x}) {
+            line.style.left = `${Math.min(x0, x)}px`;
+            line.style.top = `${y0 - 2}px`;
+            line.style.width = `${Math.abs(x - x0)}px`;
+            output.textContent = `from ${x0} to ${x}`;
+        },
+    });
+});
+
+function clamp(min, max, value)
+{
+    return Math.max(min, Math.min(max, value));
+}
+</script>
+
+</body>
+</html>

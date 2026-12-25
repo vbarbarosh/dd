@@ -9,6 +9,8 @@ and his hand slips by 4 px.
 mixins: [dd.threshold(10)]
 ```
 
+[Try it](examples/click_with_a_slip_stays_a_click.html)
+
 ## Expected
 
 The file is selected, and nothing has begun: no `begin`, no `end`. Pulled on,

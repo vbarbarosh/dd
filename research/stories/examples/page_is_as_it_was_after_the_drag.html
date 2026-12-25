@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page is as it was after the drag</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            cursor: crosshair;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .board {
+            position: relative;
+            height: 300px;
+            border: 1px solid #8888;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .card {
+            position: absolute;
+            box-sizing: border-box;
+            width: 90px;
+            height: 45px;
+            padding: 9px 12px;
+            color: #123;
+            background: #cfe0ff;
+            border: 1px solid #5b8def;
+            border-radius: 6px;
+            cursor: grab;
+            touch-action: none;
+        }
+    </style>
+</head>
+<body>
+
+<p>The page has a cross for its cursor. Pull the card: a closed hand; let go and leave the card: the cross again.</p>
+
+<div class="board"><div class="card">Zoe</div></div>
+
+<script src="dd.js"></script>
+<script>
+const card = document.querySelector('.card');
+
+let card_x = 40;
+let card_y = 60;
+
+card.addEventListener('pointerdown', function (event) {
+    const x0 = card_x;
+    const y0 = card_y;
+    dd({
+        event,
+        // Both change the cursor of the page: the last of the list has the last word
+        mixins: [dd.no_pointer_events(), dd.cursor('grabbing')],
+        update: function ({dx, dy}) {
+            card_move(x0 + dx, y0 + dy);
+        },
+    });
+});
+
+function card_move(x, y)
+{
+    card_x = x;
+    card_y = y;
+    card.style.left = `${x}px`;
+    card.style.top = `${y}px`;
+}
+
+card_move(card_x, card_y);
+</script>
+
+</body>
+</html>

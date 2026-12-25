@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Escape calls a waiting drag off</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .board {
+            position: relative;
+            height: 300px;
+            border: 1px solid #8888;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .card {
+            position: absolute;
+            box-sizing: border-box;
+            width: 90px;
+            height: 45px;
+            padding: 9px 12px;
+            color: #123;
+            background: #cfe0ff;
+            border: 1px solid #5b8def;
+            border-radius: 6px;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        output {
+            display: block;
+            min-height: 1.5em;
+            font: 14px/1.5 ui-monospace, monospace;
+        }
+
+        p > output {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+
+<p>Press on the card, move by a few px, press Escape and go on: nothing begins, and the release is no click.</p>
+
+<div class="board"><div class="card">Yara</div></div>
+<output></output>
+
+<script src="dd.js"></script>
+<script>
+const output = document.querySelector('output');
+
+document.querySelector('.card').addEventListener('click', function () {
+    output.textContent = 'clicked';
+});
+
+const card = document.querySelector('.card');
+
+let card_x = 40;
+let card_y = 60;
+
+card.addEventListener('pointerdown', function (event) {
+    const x0 = card_x;
+    const y0 = card_y;
+    dd({
+        event,
+        // The other way round nobody hears Escape before 10 px
+        mixins: [dd.esc(), dd.threshold(10)],
+        update: function ({dx, dy}) {
+            card_move(x0 + dx, y0 + dy);
+        },
+        begin: function () {
+            output.textContent = 'begun';
+        },
+        end: function () {
+            output.textContent = 'end';
+        },
+    });
+});
+
+function card_move(x, y)
+{
+    card_x = x;
+    card_y = y;
+    card.style.left = `${x}px`;
+    card.style.top = `${y}px`;
+}
+
+card_move(card_x, card_y);
+</script>
+
+</body>
+</html>

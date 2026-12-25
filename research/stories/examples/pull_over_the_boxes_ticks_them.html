@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pull over the boxes ticks them</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .box {
+            width: 220px;
+            padding: 4px 10px;
+            cursor: pointer;
+        }
+
+        .box::before {
+            content: "☐";
+            margin-right: 10px;
+        }
+
+        .box.is-ticked {
+            background: #5b8def44;
+        }
+
+        .box.is-ticked::before {
+            content: "☑";
+        }
+    </style>
+</head>
+<body>
+
+<p>Press on a box and pull over the others. The boxes hear the pointer: no mixin has put the page to sleep.</p>
+
+<div class="boxes"></div>
+
+<script src="dd.js"></script>
+<script>
+let pressed_index = null;
+
+const boxes = [];
+for (let i = 0; i < 11; ++i) {
+    boxes.push(make_box(i));
+}
+document.querySelector('.boxes').append(...boxes);
+
+function make_box(index)
+{
+    const box = document.createElement('div');
+    box.className = 'box';
+    box.textContent = `Letter ${index + 1}`;
+    box.addEventListener('pointerdown', function (event) {
+        boxes_tick(index, index);
+        dd({
+            event,
+            begin: function () {
+                pressed_index = index;
+            },
+            end: function () {
+                pressed_index = null;
+            },
+        });
+    });
+    box.addEventListener('mouseover', function () {
+        if (pressed_index !== null) {
+            boxes_tick(pressed_index, index);
+        }
+    });
+    return box;
+}
+
+function boxes_tick(from, to)
+{
+    for (let i = 0, end = boxes.length; i < end; ++i) {
+        boxes[i].classList.toggle('is-ticked', (i >= Math.min(from, to)) && (i <= Math.max(from, to)));
+    }
+}
+</script>
+
+</body>
+</html>

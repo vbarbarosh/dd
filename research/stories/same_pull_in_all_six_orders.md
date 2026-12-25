@@ -6,6 +6,8 @@ Bo has his canvas at 200%. He takes a card by its corner, which is on a line of
 the canvas and of the screen, and pulls it to the right, with a threshold of 20
 and a grid of 10.
 
+[Try it](examples/same_pull_in_all_six_orders.html)
+
 ## Expected
 
 | mixins | the drag begins at | a step is |

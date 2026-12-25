@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Track goes by half seconds at any zoom</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .timeline {
+            position: relative;
+            height: 110px;
+            border: 1px solid #8888;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .track {
+            position: absolute;
+            top: 40px;
+            height: 44px;
+            color: #123;
+            background: #cfe0ff;
+            border: 1px solid #5b8def;
+            border-radius: 6px;
+            line-height: 44px;
+            text-align: center;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        output {
+            display: block;
+            min-height: 1.5em;
+            font: 14px/1.5 ui-monospace, monospace;
+        }
+
+        p > output {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+
+<p>Pull the track at both zooms: a step is half a second, 10 px or 50.</p>
+
+<p><label><input type="radio" name="zoom" value="20" checked> 20 px a second</label> <label><input type="radio" name="zoom" value="100"> 100 px a second</label></p>
+<div class="timeline"><div class="track">voice.mp3</div></div>
+<output></output>
+
+<script src="dd.js"></script>
+<script>
+const output = document.querySelector('output');
+const timeline = document.querySelector('.timeline');
+const track = document.querySelector('.track');
+
+let px_per_second = 20;
+let track_begin = 0;
+
+track.addEventListener('pointerdown', function (event) {
+    const begin0 = track_begin;
+    dd({
+        event,
+        // The other way round a step is half a px
+        mixins: [dd.translate(seconds_from_point), dd.grid(0.5)],
+        update: function ({dx}) {
+            track_move(begin0 + dx);
+        },
+    });
+});
+
+for (const input of document.querySelectorAll('input')) {
+    input.addEventListener('change', function () {
+        px_per_second = Number(input.value);
+        track_move(track_begin);
+    });
+}
+
+function seconds_from_point({x, y})
+{
+    return {x: x/px_per_second, y};
+}
+
+function track_move(seconds)
+{
+    track_begin = Math.max(0, seconds);
+    track.style.left = `${track_begin*px_per_second}px`;
+    track.style.width = `${4*px_per_second}px`;
+    timeline.style.background = `linear-gradient(90deg, #8888 1px, transparent 1px) 0 0/${px_per_second}px 100%`;
+    output.textContent = `begins at ${track_begin} s`;
+}
+
+track_move(track_begin);
+</script>
+
+</body>
+</html>

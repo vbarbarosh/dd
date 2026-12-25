@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>One drag is one step to undo</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .board {
+            position: relative;
+            height: 300px;
+            border: 1px solid #8888;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .card {
+            position: absolute;
+            box-sizing: border-box;
+            width: 90px;
+            height: 45px;
+            padding: 9px 12px;
+            color: #123;
+            background: #cfe0ff;
+            border: 1px solid #5b8def;
+            border-radius: 6px;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        output {
+            display: block;
+            min-height: 1.5em;
+            font: 14px/1.5 ui-monospace, monospace;
+        }
+
+        p > output {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+
+<p>Pull the box about, then press Ctrl+Z, or the button, once: it is back where you took it.</p>
+
+<div class="board"><div class="card">Cleo</div></div>
+<p><button type="button">Undo</button> <output></output></p>
+
+<script src="dd.js"></script>
+<script>
+const card = document.querySelector('.card');
+const output = document.querySelector('output');
+const undo_button = document.querySelector('button');
+
+let card_x = 40;
+let card_y = 60;
+
+// The smallest history there can be: where the card was before each step
+const steps = [];
+const history = {
+    as_one_step_async: async function (fn) {
+        const before = [card_x, card_y];
+        const {canceled} = await fn();
+        if (!canceled && ((card_x !== before[0]) || (card_y !== before[1]))) {
+            steps.push(before);
+        }
+        output.textContent = `${steps.length} to undo`;
+    },
+    undo: function () {
+        if (steps.length) {
+            card_move(...steps.pop());
+        }
+        output.textContent = `${steps.length} to undo`;
+    },
+};
+
+card.addEventListener('pointerdown', function (event) {
+    const x0 = card_x;
+    const y0 = card_y;
+    history.as_one_step_async(() => dd({event, update}).promise());
+
+    function update({dx, dy}) {
+        card_move(x0 + dx, y0 + dy);
+    }
+});
+
+undo_button.addEventListener('click', () => history.undo());
+document.addEventListener('keydown', function (event) {
+    if ((event.ctrlKey || event.metaKey) && (event.key === 'z')) {
+        event.preventDefault();
+        history.undo();
+    }
+});
+
+function card_move(x, y)
+{
+    card_x = x;
+    card_y = y;
+    card.style.left = `${x}px`;
+    card.style.top = `${y}px`;
+}
+
+card_move(card_x, card_y);
+</script>
+
+</body>
+</html>

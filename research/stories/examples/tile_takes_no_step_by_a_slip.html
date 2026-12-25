@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tile takes no step by a slip</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .board {
+            position: relative;
+            height: 300px;
+            border: 1px solid #8888;
+            border-radius: 8px;
+            overflow: hidden;
+            background: linear-gradient(#8884 1px, transparent 1px) 0 0/15px 15px, linear-gradient(90deg, #8884 1px, transparent 1px) 0 0/15px 15px;
+        }
+
+        output {
+            display: block;
+            min-height: 1.5em;
+            font: 14px/1.5 ui-monospace, monospace;
+        }
+
+        p > output {
+            display: inline;
+        }
+
+        .tile {
+            position: absolute;
+            box-sizing: border-box;
+            width: 45px;
+            height: 45px;
+            color: #123;
+            background: #cfe0ff;
+            border: 1px solid #5b8def;
+            border-radius: 6px;
+            font-size: 26px;
+            line-height: 42px;
+            text-align: center;
+            cursor: grab;
+            touch-action: none;
+            transition: rotate .15s;
+        }
+    </style>
+</head>
+<body>
+
+<p>Click the tile, with a slip of the hand: it turns and stays on its square. Pull it 10 px and more: it goes from square to square.</p>
+
+<div class="board"><div class="tile">↑</div></div>
+
+<script src="dd.js"></script>
+<script>
+const tile = document.querySelector('.tile');
+
+let tile_turn = 0;
+let tile_x = 60;
+let tile_y = 60;
+
+tile.addEventListener('click', function () {
+    tile_turn += 90;
+    tile.style.rotate = `${tile_turn}deg`;
+});
+
+tile.addEventListener('pointerdown', function (event) {
+    const x0 = tile_x;
+    const y0 = tile_y;
+    dd({
+        event,
+        // With the grid alone a slip of 8 px turns the tile and moves it too
+        mixins: [dd.threshold(10), dd.grid(15)],
+        update: function ({dx, dy}) {
+            tile_move(x0 + dx, y0 + dy);
+        },
+    });
+});
+
+function tile_move(x, y)
+{
+    tile_x = x;
+    tile_y = y;
+    tile.style.left = `${x}px`;
+    tile.style.top = `${y}px`;
+}
+
+tile_move(tile_x, tile_y);
+</script>
+
+</body>
+</html>

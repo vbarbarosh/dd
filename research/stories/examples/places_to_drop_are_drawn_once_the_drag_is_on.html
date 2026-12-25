@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Places to drop are drawn once the drag is on</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .lists {
+            display: flex;
+            gap: 12px;
+        }
+
+        .list {
+            width: 170px;
+            min-height: 260px;
+            padding: 10px;
+            border: 1px solid #8888;
+            border-radius: 8px;
+        }
+
+        .card {
+            position: relative;
+            margin: 14px 0;
+            padding: 9px 12px;
+            color: #123;
+            background: #cfe0ff;
+            border: 1px solid #5b8def;
+            border-radius: 6px;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        .card:active {
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+<p>Click a card: nothing is drawn. Pull it: the places where it can land are there, until the drop.</p>
+
+<div class="lists">
+    <div class="list"><div class="card">Paint</div><div class="card">Sand</div></div>
+    <div class="list"><div class="card">Saw</div><div class="card">Glue</div><div class="card">Nail</div></div>
+    <div class="list"></div>
+</div>
+
+<script src="dd.js"></script>
+<script>
+const lists = Array.from(document.querySelectorAll('.list'));
+
+for (const card of document.querySelectorAll('.card')) {
+    card.addEventListener('pointerdown', function (event) {
+        dd({
+            event,
+            mixins: [dd.threshold(10)],
+            // At the press it would be too early: most presses are clicks
+            begin: function (ctx) {
+                ctx.mixin(dd.svg_points(places_measure(lists)));
+            },
+            update: function ({dx, dy}) {
+                card.style.transform = `translate(${dx}px, ${dy}px)`;
+            },
+            end: function ({x, y}) {
+                card.style.transform = '';
+                const place = place_nearest(places_measure(lists), x, y);
+                place.list.insertBefore(card, place.before);
+            },
+        });
+    });
+}
+
+// Before each card, and after the last one
+function places_measure(lists)
+{
+    const out = [];
+    for (const list of lists) {
+        const {left, top, width} = list.getBoundingClientRect();
+        let y = top + 12;
+        for (const card of list.children) {
+            const rect = card.getBoundingClientRect();
+            out.push({x: left + width/2, y: rect.top - 7, list, before: card});
+            y = rect.bottom + 7;
+        }
+        out.push({x: left + width/2, y, list, before: null});
+    }
+    return out;
+}
+
+function place_nearest(places, x, y)
+{
+    return places.reduce((a, b) => (way(a) <= way(b)) ? a : b);
+
+    function way(place) {
+        return Math.hypot(place.x - x, place.y - y);
+    }
+}
+</script>
+
+</body>
+</html>

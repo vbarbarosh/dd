@@ -8,8 +8,12 @@ ten more: she wants them ticked too.
 ```js
 dd({
     event,
-    begin: () => { pressed_index = index; },
-    end: () => { pressed_index = null; },
+    begin: function () {
+        pressed_index = index;
+    },
+    end: function () {
+        pressed_index = null;
+    },
 });
 
 box.addEventListener('mouseover', function () {
@@ -18,6 +22,8 @@ box.addEventListener('mouseover', function () {
     }
 });
 ```
+
+[Try it](examples/pull_over_the_boxes_ticks_them.html)
 
 ## Expected
 

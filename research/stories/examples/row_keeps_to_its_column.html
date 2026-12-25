@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Row keeps to its column</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .table {
+            position: relative;
+            width: 320px;
+            height: 200px;
+        }
+
+        .row {
+            position: absolute;
+            box-sizing: border-box;
+            width: 100%;
+            height: 36px;
+            padding-left: 14px;
+            line-height: 34px;
+            border: 1px solid #8888;
+            border-radius: 6px;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        .row.is-held {
+            z-index: 1;
+            color: #123;
+            background: #cfe0ff;
+            border-color: #5b8def;
+        }
+    </style>
+</head>
+<body>
+
+<p>Pull a row up or down, and let your hand go to the side: the row stays in line with the others.</p>
+
+<div class="table"></div>
+
+<script src="dd.js"></script>
+<script>
+const ROW_HEIGHT = 40;
+const rows = ['First', 'Second', 'Third', 'Fourth', 'Fifth'].map(v => make_row(v));
+
+document.querySelector('.table').append(...rows);
+rows_show();
+
+function make_row(words)
+{
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.textContent = words;
+    row.addEventListener('pointerdown', function (event) {
+        const top0 = rows.indexOf(row)*ROW_HEIGHT;
+        row.classList.add('is-held');
+        dd({
+            event,
+            // Take it out: the row hangs out of its table
+            mixins: [dd.only_y()],
+            update: function ({dx, dy}) {
+                const top = clamp(0, (rows.length - 1)*ROW_HEIGHT, top0 + dy);
+                rows.splice(rows.indexOf(row), 1);
+                rows.splice(Math.round(top/ROW_HEIGHT), 0, row);
+                rows_show();
+                row.style.top = `${top}px`;
+                row.style.left = `${dx}px`;
+            },
+            end: function () {
+                row.classList.remove('is-held');
+                row.style.left = '';
+                rows_show();
+            },
+        });
+    });
+    return row;
+}
+
+function rows_show()
+{
+    for (let i = 0, end = rows.length; i < end; ++i) {
+        rows[i].style.top = `${i*ROW_HEIGHT}px`;
+    }
+}
+
+function clamp(min, max, value)
+{
+    return Math.max(min, Math.min(max, value));
+}
+</script>
+
+</body>
+</html>

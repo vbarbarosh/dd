@@ -4,10 +4,17 @@ Each story is one small use of dd, what a person wants to do with a drag, told
 in a few lines: the use, its mixins, what is expected and why. They come before
 the code. The mixins are made to fit them, and of those named here dd has only
 `grid`, `no_pointer_events` and `prevent_default` so far. A new use gets a story
-of its own.
+of its own, and its example.
 
 Most pictures show one pull twice: ✗ without the mixin, or with the list in
 another order, and ✓ as it is expected. The bar on top is the time.
+
+Each story can be tried. Its example is one HTML file in `examples/`, with
+nothing to build: it opens from the disk too. All of them run on
+`examples/dd.js`, a small draft of dd with every mixin named here, and no part
+of the package. GitHub shows only the source of an example. On
+[the website](https://vbarbarosh.github.io/dd/docs/stories.html) "Try it" runs
+it, and "CodePen" opens it there, its code beside it.
 
 ## The rule behind them
 

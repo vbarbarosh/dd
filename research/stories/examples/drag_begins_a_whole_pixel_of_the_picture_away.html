@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Drag begins a whole pixel of the picture away</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .zoomed {
+            position: relative;
+            height: 320px;
+            overflow: hidden;
+            border: 1px solid #8888;
+            border-radius: 8px;
+        }
+
+        .icon {
+            position: absolute;
+            width: 32px;
+            height: 20px;
+            background: linear-gradient(#8886 .06px, transparent .06px) 0 0/1px 1px, linear-gradient(90deg, #8886 .06px, transparent .06px) 0 0/1px 1px;
+            transform: scale(16);
+            transform-origin: 0 0;
+        }
+
+        .piece {
+            position: absolute;
+            width: 3px;
+            height: 2px;
+            background: #5b8defaa;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        output {
+            display: block;
+            min-height: 1.5em;
+            font: 14px/1.5 ui-monospace, monospace;
+        }
+
+        p > output {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+
+<p>The icon is at 1600%, a pixel of it is 16 px wide. Pull the blue piece: it begins once it can be a whole pixel away.</p>
+
+<div class="zoomed"><div class="icon"><div class="piece"></div></div></div>
+<output></output>
+
+<script src="dd.js"></script>
+<script>
+const icon = document.querySelector('.icon');
+const output = document.querySelector('output');
+const piece = document.querySelector('.piece');
+
+let piece_x = 5;
+let piece_y = 6;
+
+piece.addEventListener('pointerdown', function (event) {
+    const x0 = piece_x;
+    const y0 = piece_y;
+    dd({
+        event,
+        // The other way round it begins one px of the screen away
+        mixins: [dd.translate(icon), dd.threshold(1)],
+        begin: function () {
+            console.log('begin');
+        },
+        update: function ({dx, dy}) {
+            piece_move(x0 + dx, y0 + dy);
+        },
+    });
+});
+
+function piece_move(x, y)
+{
+    piece_x = x;
+    piece_y = y;
+    piece.style.left = `${x}px`;
+    piece.style.top = `${y}px`;
+    output.textContent = `at ${x.toFixed(2)}, ${y.toFixed(2)} of the icon`;
+}
+
+piece_move(piece_x, piece_y);
+</script>
+
+</body>
+</html>

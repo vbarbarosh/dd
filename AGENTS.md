@@ -40,7 +40,9 @@ https://vbarbarosh.github.io/dd/docs/
 - `research/`: experiments, no part of the package. In `research/stories/` small
   uses of dd, each with what is expected of it: the mixins of 2.0.0 are made to
   fit them. A new use gets a story of its own and its row in a table of the
-  `README.md` there: from it `docs/stories.html` takes the story.
+  `README.md` there: from it `docs/stories.html` takes the story. The story
+  gets an example too, `examples/<story>.html`, which runs on the draft of dd
+  beside it.
 
 ## Commands
 

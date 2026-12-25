@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cursor shows which way the hand goes</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .film {
+            height: 110px;
+            background: repeating-linear-gradient(90deg, #444 0 8px, #9ab 8px 88px);
+            border: solid #444;
+            border-width: 14px 0;
+            cursor: ew-resize;
+            touch-action: none;
+        }
+
+        output {
+            display: block;
+            min-height: 1.5em;
+            font: 14px/1.5 ui-monospace, monospace;
+        }
+
+        p > output {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+
+<p>Pull the film to the right and turn back on the way: the arrow at the pointer turns back with you.</p>
+
+<div class="film"></div>
+<output></output>
+
+<script src="dd.js"></script>
+<script>
+const film = document.querySelector('.film');
+const output = document.querySelector('output');
+
+let film_x = 0;
+
+film.addEventListener('pointerdown', function (event) {
+    const x0 = film_x;
+    dd({
+        event,
+        mixins: [dd.cursor_by(by_way)],
+        update: function (ctx) {
+            film_x = x0 + ctx.dx;
+            film.style.backgroundPositionX = `${film_x}px`;
+            output.textContent = `${by_way(ctx)}, dx ${ctx.dx}`;
+        },
+    });
+});
+
+// On some systems these two look alike: the words under the film tell them apart
+function by_way({way_x})
+{
+    return (way_x < 0) ? 'w-resize' : 'e-resize';
+}
+</script>
+
+</body>
+</html>

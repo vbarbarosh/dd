@@ -9,6 +9,8 @@ Will pulls the line between a list and a map, which is an iframe. The line is
 mixins: [dd.no_pointer_events(), dd.threshold(5)]
 ```
 
+[Try it](examples/thin_line_beside_a_map_is_not_lost.html)
+
 ## Expected
 
 Listed before the threshold, `no_pointer_events` puts the page to sleep at the

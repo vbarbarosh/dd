@@ -9,6 +9,8 @@ corner, which is on a line, and pulls it 40 px to the right.
 mixins: [dd.grid(15)]
 ```
 
+[Try it](examples/card_goes_in_steps.html)
+
 ## Expected
 
 The card goes to 15, 30 and 45 px and is never seen in between: each step comes

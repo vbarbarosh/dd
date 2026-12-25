@@ -9,6 +9,8 @@ Escape. Her hand goes on.
 mixins: [dd.esc(), dd.threshold(10)]
 ```
 
+[Try it](examples/escape_calls_a_waiting_drag_off.html)
+
 ## Expected
 
 Nothing begins, however far the pointer goes, and her release is no click on the

@@ -8,9 +8,13 @@ Ann has cards on a board. She presses on one, pulls it 40 px to the right and
 ```js
 dd({
     event,
-    update: ({dx, dy}) => card_move(card_x + dx, card_y + dy),
+    update: function ({dx, dy}) {
+        card_move(card_x + dx, card_y + dy);
+    },
 });
 ```
+
+[Try it](examples/card_goes_with_the_pointer.html)
 
 ## Expected
 

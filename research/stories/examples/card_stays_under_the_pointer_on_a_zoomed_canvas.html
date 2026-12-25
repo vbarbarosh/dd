@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Card stays under the pointer on a zoomed canvas</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .board {
+            position: relative;
+            height: 300px;
+            border: 1px solid #8888;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .canvas {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            transform-origin: 0 0;
+        }
+
+        .card {
+            position: absolute;
+            box-sizing: border-box;
+            width: 90px;
+            height: 45px;
+            padding: 9px 12px;
+            color: #123;
+            background: #cfe0ff;
+            border: 1px solid #5b8def;
+            border-radius: 6px;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        output {
+            display: block;
+            min-height: 1.5em;
+            font: 14px/1.5 ui-monospace, monospace;
+        }
+
+        p > output {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+
+<p>Pull the card at any zoom: it stays under the pointer, and <code>dx</code> is in the numbers of the canvas.</p>
+
+<p><label>Zoom <input type="range" min="25" max="200" value="50"></label> <output></output></p>
+<div class="board"><div class="canvas"><div class="card">Eve</div></div></div>
+
+<script src="dd.js"></script>
+<script>
+const canvas = document.querySelector('.canvas');
+const output = document.querySelector('output');
+const zoom_input = document.querySelector('input');
+
+zoom_input.addEventListener('input', zoom_show);
+zoom_show();
+
+function zoom_show()
+{
+    canvas.style.transform = `scale(${zoom_input.value/100})`;
+    output.textContent = `${zoom_input.value}%`;
+}
+
+const card = document.querySelector('.card');
+
+let card_x = 60;
+let card_y = 80;
+
+card.addEventListener('pointerdown', function (event) {
+    const x0 = card_x;
+    const y0 = card_y;
+    dd({
+        event,
+        // Take it out: at 50% the card goes half of the way
+        mixins: [dd.translate(canvas)],
+        update: function ({dx, dy}) {
+            card_move(x0 + dx, y0 + dy);
+            output.textContent = `${zoom_input.value}%, dx ${Math.round(dx)}`;
+        },
+    });
+});
+
+function card_move(x, y)
+{
+    card_x = x;
+    card_y = y;
+    card.style.left = `${x}px`;
+    card.style.top = `${y}px`;
+}
+
+card_move(card_x, card_y);
+</script>
+
+</body>
+</html>

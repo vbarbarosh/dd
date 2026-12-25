@@ -9,6 +9,8 @@ and her hand wanders 30 px up and down on the way.
 mixins: [dd.only_x()]
 ```
 
+[Try it](examples/knob_keeps_to_its_line.html)
+
 ## Expected
 
 `dx` goes to 100, and `dy` is 0 all the way: the knob never leaves its line. The

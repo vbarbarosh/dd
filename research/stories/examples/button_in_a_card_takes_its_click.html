@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Button in a card takes its click</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .board {
+            position: relative;
+            height: 300px;
+            border: 1px solid #8888;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .card {
+            position: absolute;
+            box-sizing: border-box;
+            width: 190px;
+            height: 90px;
+            padding: 9px 12px;
+            color: #123;
+            background: #cfe0ff;
+            border: 1px solid #5b8def;
+            border-radius: 6px;
+            cursor: grab;
+            touch-action: none;
+        }
+    </style>
+</head>
+<body>
+
+<p>Click the button Done, with a slip of the hand: it gets its click. Pull the card by the button, or beside it: the card moves.</p>
+
+<div class="board"><div class="card">Vera's card<br><button type="button">Done</button></div></div>
+
+<script src="dd.js"></script>
+<script>
+const button = document.querySelector('button');
+
+button.addEventListener('click', function () {
+    button.textContent = (button.textContent === 'Done') ? 'Done ✓' : 'Done';
+});
+
+const card = document.querySelector('.card');
+
+let card_x = 40;
+let card_y = 60;
+
+card.addEventListener('pointerdown', function (event) {
+    const x0 = card_x;
+    const y0 = card_y;
+    dd({
+        event,
+        // The other way round the page sleeps from the press on: no click
+        mixins: [dd.threshold(10), dd.no_pointer_events()],
+        update: function ({dx, dy}) {
+            card_move(x0 + dx, y0 + dy);
+        },
+    });
+});
+
+function card_move(x, y)
+{
+    card_x = x;
+    card_y = y;
+    card.style.left = `${x}px`;
+    card.style.top = `${y}px`;
+}
+
+card_move(card_x, card_y);
+</script>
+
+</body>
+</html>

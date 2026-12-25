@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Drag ends when its card is gone</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .board {
+            position: relative;
+            height: 300px;
+            border: 1px solid #8888;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .card {
+            position: absolute;
+            box-sizing: border-box;
+            width: 90px;
+            height: 45px;
+            padding: 9px 12px;
+            color: #123;
+            background: #cfe0ff;
+            border: 1px solid #5b8def;
+            border-radius: 6px;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        output {
+            display: block;
+            min-height: 1.5em;
+            font: 14px/1.5 ui-monospace, monospace;
+        }
+
+        p > output {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+
+<p>Pull the card: two seconds later somebody else deletes it, and the drag ends there and then. The button brings it back.</p>
+
+<div class="board"></div>
+<p><button type="button">Another card</button> <output></output></p>
+
+<script src="dd.js"></script>
+<script>
+const board = document.querySelector('.board');
+const output = document.querySelector('output');
+
+document.querySelector('button').addEventListener('click', card_add);
+card_add();
+
+function card_add()
+{
+    board.replaceChildren();
+    const card = make_card();
+    board.append(card.el);
+    card.el.addEventListener('pointerdown', function (event) {
+        const x0 = card.x;
+        const y0 = card.y;
+        output.textContent = 'pulled';
+
+        const drag = dd({event, update, end});
+
+        card.on('deleted', () => drag.cancel());
+        setTimeout(card.remove, 2000);
+
+        function update({dx, dy}) {
+            card.move(x0 + dx, y0 + dy);
+        }
+
+        function end({canceled}) {
+            output.textContent = canceled ? 'end, canceled' : 'end';
+        }
+    });
+}
+
+function make_card()
+{
+    const listeners = [];
+    const el = document.createElement('div');
+    el.className = 'card';
+    el.textContent = 'Ida';
+    const out = {
+        el,
+        on: function (name, fn) {
+            listeners.push({name, fn});
+        },
+        move: function (x, y) {
+            Object.assign(out, {x, y});
+            el.style.left = `${x}px`;
+            el.style.top = `${y}px`;
+        },
+        remove: function () {
+            el.remove();
+            for (const listener of listeners) {
+                if (listener.name === 'deleted') {
+                    listener.fn();
+                }
+            }
+        },
+    };
+    out.move(40, 60);
+    return out;
+}
+</script>
+
+</body>
+</html>

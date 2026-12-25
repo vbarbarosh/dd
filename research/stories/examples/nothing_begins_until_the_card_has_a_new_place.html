@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nothing begins until the card has a new place</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .board {
+            position: relative;
+            height: 300px;
+            border: 1px solid #8888;
+            border-radius: 8px;
+            overflow: hidden;
+            background: linear-gradient(#8884 1px, transparent 1px) 0 0/40px 40px, linear-gradient(90deg, #8884 1px, transparent 1px) 0 0/40px 40px;
+        }
+
+        .card {
+            position: absolute;
+            box-sizing: border-box;
+            width: 90px;
+            height: 45px;
+            padding: 9px 12px;
+            color: #123;
+            background: #cfe0ff;
+            border: 1px solid #5b8def;
+            border-radius: 6px;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        output {
+            display: block;
+            min-height: 1.5em;
+            font: 14px/1.5 ui-monospace, monospace;
+        }
+
+        p > output {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+
+<p>Take the card by its corner. Up to 20 px nothing begins, and there is nothing to undo; then it takes its first step, 40.</p>
+
+<div class="board"><div class="card">Uma</div></div>
+<output>0 to undo</output>
+
+<script src="dd.js"></script>
+<script>
+const output = document.querySelector('output');
+
+let steps_count = 0;
+
+const card = document.querySelector('.card');
+
+let card_x = 40;
+let card_y = 80;
+
+card.addEventListener('pointerdown', function (event) {
+    const x0 = card_x;
+    const y0 = card_y;
+    dd({
+        event,
+        // Without the threshold every press makes a step to undo
+        mixins: [dd.grid(40), dd.threshold(1)],
+        update: function ({dx, dy}) {
+            card_move(x0 + dx, y0 + dy);
+        },
+        begin: function () {
+            steps_count += 1;
+            output.textContent = `${steps_count} to undo`;
+        },
+    });
+});
+
+function card_move(x, y)
+{
+    card_x = x;
+    card_y = y;
+    card.style.left = `${x}px`;
+    card.style.top = `${y}px`;
+}
+
+card_move(card_x, card_y);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Photo waits for the threshold without its ghost</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .board {
+            position: relative;
+            height: 300px;
+            border: 1px solid #8888;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .photo {
+            position: absolute;
+        }
+
+        .photo img {
+            display: block;
+            width: 120px;
+            height: 80px;
+            border-radius: 6px;
+        }
+
+        output {
+            display: block;
+            min-height: 1.5em;
+            font: 14px/1.5 ui-monospace, monospace;
+        }
+
+        p > output {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+
+<p>Click the photo, with a slip of the hand: its page opens. Pull it 10 px and more: the photo itself goes along.</p>
+
+<div class="board">
+    <a class="photo" href="#the-page-of-the-photo"><img alt="A photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Crect width='120' height='80' fill='%23cfe0ff'/%3E%3Ccircle cx='90' cy='22' r='9' fill='%23f0b429'/%3E%3Cpath d='M0 80L42 30L66 58L82 42L120 80Z' fill='%235b8def'/%3E%3C/svg%3E"></a>
+</div>
+<output></output>
+
+<script src="dd.js"></script>
+<script>
+const photo = document.querySelector('.photo');
+const output = document.querySelector('output');
+
+let photo_x = 40;
+let photo_y = 60;
+
+photo.addEventListener('pointerdown', function (event) {
+    const x0 = photo_x;
+    const y0 = photo_y;
+    dd({
+        event,
+        // The other way round the browser starts its own drag before 10 px
+        mixins: [dd.prevent_default(), dd.threshold(10)],
+        update: function ({dx, dy}) {
+            photo_move(x0 + dx, y0 + dy);
+        },
+    });
+});
+
+window.addEventListener('hashchange', page_show);
+page_show();
+
+// Here the page of the photo is only an address
+function page_show()
+{
+    output.textContent = location.hash ? `opened: ${location.hash}` : 'Click it, and its page opens';
+}
+
+function photo_move(x, y)
+{
+    photo_x = x;
+    photo_y = y;
+    photo.style.left = `${x}px`;
+    photo.style.top = `${y}px`;
+}
+
+photo_move(photo_x, photo_y);
+</script>
+
+</body>
+</html>

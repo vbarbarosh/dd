@@ -8,12 +8,14 @@ sides. dd has nothing for that: he writes the mixin himself.
 ```js
 const on_the_board = {
     translate: function (ctx) {
-        ctx.x = Math.max(0, Math.min(310, ctx.x));
+        ctx.x = clamp(0, 310, ctx.x);
     },
 };
 
 mixins: [dd.translate(board), dd.grid(15), on_the_board]
 ```
+
+[Try it](examples/own_mixin_keeps_the_line_on_its_board.html)
 
 ## Expected
 

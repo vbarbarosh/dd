@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page sleeps while a card is pulled over it</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .board {
+            position: relative;
+            height: 300px;
+            border: 1px solid #8888;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .card {
+            position: absolute;
+            box-sizing: border-box;
+            width: 90px;
+            height: 45px;
+            padding: 9px 12px;
+            color: #123;
+            background: #cfe0ff;
+            border: 1px solid #5b8def;
+            border-radius: 6px;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        .board a,
+        .board button,
+        .board iframe {
+            position: absolute;
+        }
+
+        .board a:hover,
+        .board button:hover {
+            color: #fff;
+            background: #c2413b;
+        }
+
+        .board iframe {
+            left: 380px;
+            top: 30px;
+            width: 220px;
+            height: 230px;
+            border: 1px solid #8888;
+        }
+
+        .card {
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+<p>Take the card by its right edge and pull it over the link, the buttons and the map: none of them wakes up, and the card is not lost on the map.</p>
+
+<div class="board">
+    <a href="#" title="A hint" style="left: 160px; top: 75px">A link with a hint</a>
+    <button type="button" style="left: 300px; top: 70px">Save</button>
+    <button type="button" style="left: 300px; top: 130px">Delete</button>
+    <iframe title="A map" srcdoc="<body style='margin: 0; height: 100vh; color: #123; background: #cfe8d3; font: 15px sans-serif'><p style='margin: 0; padding: 12px'>A map in an iframe"></iframe>
+    <div class="card">Hana</div>
+</div>
+
+<script src="dd.js"></script>
+<script>
+const card = document.querySelector('.card');
+
+let card_x = 30;
+let card_y = 60;
+
+card.addEventListener('pointerdown', function (event) {
+    const x0 = card_x;
+    const y0 = card_y;
+    dd({
+        event,
+        // Take it out: the page lights up, and the card is lost at the map
+        mixins: [dd.no_pointer_events()],
+        update: function ({dx, dy}) {
+            card_move(x0 + dx, y0 + dy);
+        },
+    });
+});
+
+function card_move(x, y)
+{
+    card_x = x;
+    card_y = y;
+    card.style.left = `${x}px`;
+    card.style.top = `${y}px`;
+}
+
+card_move(card_x, card_y);
+</script>
+
+</body>
+</html>

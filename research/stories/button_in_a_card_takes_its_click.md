@@ -8,6 +8,8 @@ Vera's cards have a button, Done. She clicks it, and her hand slips by 3 px.
 mixins: [dd.threshold(10), dd.no_pointer_events()]
 ```
 
+[Try it](examples/button_in_a_card_takes_its_click.html)
+
 ## Expected
 
 The button gets its click. Listed after the threshold, `no_pointer_events` puts

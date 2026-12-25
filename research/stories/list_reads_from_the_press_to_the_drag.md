@@ -22,6 +22,8 @@ mixins: [
 ]
 ```
 
+[Try it](examples/list_reads_from_the_press_to_the_drag.html)
+
 ## Expected
 
 A right press gets its menu, a click with a slip stays a click. Until the

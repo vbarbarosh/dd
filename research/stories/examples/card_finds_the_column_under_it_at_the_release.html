@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Card finds the column under it at the release</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .columns {
+            display: flex;
+            gap: 12px;
+        }
+
+        .column {
+            width: 170px;
+            min-height: 240px;
+            padding: 10px;
+            border: 1px solid #8888;
+            border-radius: 8px;
+        }
+
+        .card {
+            position: relative;
+            margin-top: 8px;
+            padding: 9px 12px;
+            color: #123;
+            background: #cfe0ff;
+            border: 1px solid #5b8def;
+            border-radius: 6px;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        .card:active {
+            z-index: 1;
+        }
+
+        output {
+            display: block;
+            min-height: 1.5em;
+            font: 14px/1.5 ui-monospace, monospace;
+        }
+
+        p > output {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+
+<p>Drop a card on a column. In <code>end</code> the page is awake, and says what is under the pointer.</p>
+
+<div class="columns">
+    <div class="column" data-name="To do">To do<div class="card">Paint</div><div class="card">Sand</div></div>
+    <div class="column" data-name="Doing">Doing<div class="card">Saw</div></div>
+    <div class="column" data-name="Done">Done</div>
+</div>
+<output></output>
+
+<script src="dd.js"></script>
+<script>
+const output = document.querySelector('output');
+
+for (const card of document.querySelectorAll('.card')) {
+    card.addEventListener('pointerdown', function (event) {
+        dd({
+            event,
+            mixins: [dd.no_pointer_events()],
+            update: function ({dx, dy}) {
+                card.style.transform = `translate(${dx}px, ${dy}px)`;
+            },
+            end: function ({x, y}) {
+                card.style.transform = '';
+                const found = document.elementsFromPoint(x, y);
+                const column = found.find(v => v.matches('.column'));
+                if (column) {
+                    column.append(card);
+                }
+                output.textContent = column ? column.dataset.name : `no column, only ${found.map(v => v.tagName)}`;
+            },
+        });
+    });
+}
+</script>
+
+</body>
+</html>

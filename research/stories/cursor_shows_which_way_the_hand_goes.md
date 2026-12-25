@@ -6,10 +6,15 @@ Lars looks through a film by pulling it: to the right it goes on, to the left it
 goes back. He wants to see at the pointer which of the two it is.
 
 ```js
-const by_way = ({way_x}) => (way_x < 0) ? 'w-resize' : 'e-resize';
+function by_way({way_x})
+{
+    return (way_x < 0) ? 'w-resize' : 'e-resize';
+}
 
 mixins: [dd.cursor_by(by_way)]
 ```
+
+[Try it](examples/cursor_shows_which_way_the_hand_goes.html)
 
 ## Expected
 

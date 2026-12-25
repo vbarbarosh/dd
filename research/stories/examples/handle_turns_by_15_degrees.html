@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Handle turns by 15 degrees</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .stage {
+            position: relative;
+            height: 300px;
+        }
+
+        .picture {
+            position: absolute;
+            left: 160px;
+            top: 105px;
+            width: 140px;
+            height: 90px;
+            background: linear-gradient(160deg, #cfe0ff 50%, #5b8def 50%);
+            border: 1px solid #5b8def;
+            border-radius: 6px;
+        }
+
+        .handle {
+            position: absolute;
+            left: 50%;
+            top: -52px;
+            width: 22px;
+            height: 22px;
+            margin-left: -11px;
+            box-sizing: border-box;
+            background: #cfe0ff;
+            border: 2px solid #5b8def;
+            border-radius: 50%;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        output {
+            display: block;
+            min-height: 1.5em;
+            font: 14px/1.5 ui-monospace, monospace;
+        }
+
+        p > output {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+
+<p>Pull the handle round: the picture turns by 15 degrees at a time, and 45 is easy to hit.</p>
+
+<div class="stage"><div class="picture"><div class="handle"></div></div></div>
+<output></output>
+
+<script src="dd.js"></script>
+<script>
+const handle = document.querySelector('.handle');
+const output = document.querySelector('output');
+const picture = document.querySelector('.picture');
+
+let picture_turn = 0;
+
+handle.addEventListener('pointerdown', function (event) {
+    const turn0 = picture_turn;
+    dd({
+        event,
+        // Take the grid out, and try to hit 45
+        mixins: [dd.translate(angle_from_point), dd.grid(15)],
+        update: function ({dx}) {
+            picture_turn = turn0 + dx;
+            picture.style.rotate = `${picture_turn}deg`;
+            output.textContent = `turned by ${Math.round(picture_turn)} degrees`;
+        },
+    });
+});
+
+function angle_from_point({x, y})
+{
+    const {left, top, width, height} = picture.getBoundingClientRect();
+    const angle = Math.atan2(y - top - height/2, x - left - width/2);
+    return {x: 180*angle/Math.PI, y: 0};
+}
+</script>
+
+</body>
+</html>

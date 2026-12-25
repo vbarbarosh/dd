@@ -9,6 +9,8 @@ both change the cursor of the page: the first gives it the card's open hand.
 mixins: [dd.no_pointer_events(), dd.cursor('grabbing')]
 ```
 
+[Try it](examples/page_is_as_it_was_after_the_drag.html)
+
 ## Expected
 
 On the way it is the closed hand: the last of the list has the last word. After

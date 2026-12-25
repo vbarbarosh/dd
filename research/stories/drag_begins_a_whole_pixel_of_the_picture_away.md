@@ -9,6 +9,8 @@ a selected piece to its place.
 mixins: [dd.translate(icon), dd.threshold(1)]
 ```
 
+[Try it](examples/drag_begins_a_whole_pixel_of_the_picture_away.html)
+
 ## Expected
 
 The drag begins 16 px from the press, and at 100% it is 1 px: listed after the

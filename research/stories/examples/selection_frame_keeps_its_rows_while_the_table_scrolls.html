@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Selection frame keeps its rows while the table scrolls</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .table {
+            position: relative;
+            height: 300px;
+            overflow: auto;
+            border: 1px solid #8888;
+            border-radius: 8px;
+            touch-action: none;
+        }
+
+        .row {
+            height: 26px;
+            padding-left: 14px;
+            line-height: 26px;
+            border-bottom: 1px solid #8883;
+        }
+
+        .row.is-selected {
+            background: #5b8def55;
+        }
+
+        .frame {
+            position: absolute;
+            border: 2px solid #5b8def;
+            pointer-events: none;
+        }
+
+        output {
+            display: block;
+            min-height: 1.5em;
+            font: 14px/1.5 ui-monospace, monospace;
+        }
+
+        p > output {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+
+<p>Press beside a row, pull down, and turn the wheel with the button still down: the frame keeps the row it began at.</p>
+
+<div class="table"></div>
+<output></output>
+
+<script src="dd.js"></script>
+<script>
+const ROW_HEIGHT = 27;
+const table = document.querySelector('.table');
+const output = document.querySelector('output');
+const frame = document.createElement('div');
+frame.className = 'frame';
+
+const rows = [];
+for (let i = 0; i < 80; ++i) {
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.textContent = `Row ${i + 1}`;
+    rows.push(row);
+}
+table.append(...rows);
+
+table.addEventListener('pointerdown', function (event) {
+    dd({
+        event,
+        // Take it out: the frame stays on the screen, and the rows run away
+        mixins: [dd.translate(table)],
+        begin: function () {
+            table.append(frame);
+        },
+        update: function ({x0, y0, x, y}) {
+            frame.style.left = `${Math.min(x0, x)}px`;
+            frame.style.top = `${Math.min(y0, y)}px`;
+            frame.style.width = `${Math.abs(x - x0)}px`;
+            frame.style.height = `${Math.abs(y - y0)}px`;
+            rows_select(Math.floor(Math.min(y0, y)/ROW_HEIGHT), Math.floor(Math.max(y0, y)/ROW_HEIGHT));
+        },
+        end: function () {
+            frame.remove();
+        },
+    });
+});
+
+function rows_select(from, to)
+{
+    for (let i = 0, end = rows.length; i < end; ++i) {
+        rows[i].classList.toggle('is-selected', (i >= from) && (i <= to));
+    }
+    output.textContent = `rows ${from + 1} to ${to + 1}`;
+}
+</script>
+
+</body>
+</html>

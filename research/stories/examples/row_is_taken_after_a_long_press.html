@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Row is taken after a long press</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .list {
+            position: relative;
+            width: 280px;
+            height: 320px;
+            overflow: auto;
+            border: 1px solid #8888;
+            border-radius: 8px;
+        }
+
+        .row {
+            position: relative;
+            padding: 12px 14px;
+            border-bottom: 1px solid #8883;
+            -webkit-touch-callout: none;
+        }
+
+        .row.is-taken {
+            z-index: 1;
+            color: #123;
+            background: #cfe0ff;
+            box-shadow: 0 4px 14px #0006;
+        }
+    </style>
+</head>
+<body>
+
+<p>With a finger: a swipe scrolls the list, a finger held for 300 ms takes a row. With a mouse: hold the button, then pull.</p>
+
+<div class="list"></div>
+
+<script src="dd.js"></script>
+<script>
+const list = document.querySelector('.list');
+const names = ['Bread', 'Milk', 'Eggs', 'Butter', 'Apples', 'Tea', 'Rice', 'Salt', 'Soap', 'Onions', 'Honey', 'Flour', 'Beans', 'Cheese'];
+
+for (const name of names) {
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.textContent = name;
+    row.addEventListener('pointerdown', v => row_pull(row, v));
+    list.append(row);
+}
+
+function row_pull(row, event)
+{
+    dd({
+        event,
+        // Take it out: no swipe scrolls the list any more
+        mixins: [dd.threshold_ms(300)],
+        begin: function () {
+            row.classList.add('is-taken');
+        },
+        update: function ({dy}) {
+            row.style.transform = `translateY(${dy}px)`;
+        },
+        end: function ({dy}) {
+            row.classList.remove('is-taken');
+            row.style.transform = '';
+            const rows = Array.from(list.children).filter(v => v !== row);
+            const index = Array.from(list.children).indexOf(row) + Math.round(dy/row.offsetHeight);
+            list.insertBefore(row, rows[Math.max(0, index)] || null);
+        },
+    });
+}
+</script>
+
+</body>
+</html>

@@ -8,6 +8,8 @@ Xena opens a photo with a click and moves it with a pull.
 mixins: [dd.prevent_default(), dd.threshold(10)]
 ```
 
+[Try it](examples/photo_waits_for_the_threshold_without_its_ghost.html)
+
 ## Expected
 
 Listed before the threshold, `prevent_default` works from the press on, and the

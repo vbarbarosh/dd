@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>List reads from the press to the drag</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .canvas {
+            position: relative;
+            height: 280px;
+            overflow: auto;
+            border: 1px solid #8888;
+            border-radius: 8px;
+        }
+
+        .wide {
+            width: 1500px;
+            height: 900px;
+            background: linear-gradient(#8883 1px, transparent 1px) 0 0/15px 15px, linear-gradient(90deg, #8883 1px, transparent 1px) 0 0/15px 15px;
+        }
+
+        .card {
+            position: absolute;
+            box-sizing: border-box;
+            width: 90px;
+            height: 45px;
+            padding: 9px 12px;
+            color: #123;
+            background: #cfe0ff;
+            border: 1px solid #5b8def;
+            border-radius: 6px;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        output {
+            display: block;
+            min-height: 1.5em;
+            font: 14px/1.5 ui-monospace, monospace;
+        }
+
+        p > output {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+
+<p>All of it at once: a click with a slip, a right press, Escape before and after 10 px, the edge of the canvas, the grid.</p>
+
+<div class="canvas"><div class="wide"></div><div class="card">Dina</div></div>
+<output></output>
+
+<script src="dd.js"></script>
+<script>
+const canvas = document.querySelector('.canvas');
+const output = document.querySelector('output');
+
+document.querySelector('.card').addEventListener('click', function () {
+    output.textContent = 'clicked';
+});
+
+const card = document.querySelector('.card');
+
+let card_x = 60;
+let card_y = 60;
+
+card.addEventListener('pointerdown', function (event) {
+    const x0 = card_x;
+    const y0 = card_y;
+    dd({
+        event,
+        mixins: [
+            // from the press on
+            dd.mouse_left(),
+            dd.esc(),
+            dd.prevent_default(),
+            // not yet
+            dd.threshold(10),
+            // while the drag goes on
+            dd.no_pointer_events(),
+            dd.cursor('move'),
+            dd.autoscroll(canvas),
+            dd.translate(canvas),
+            dd.grid(15),
+        ],
+        update: function ({dx, dy}) {
+            card_move(x0 + dx, y0 + dy);
+        },
+        begin: function () {
+            output.textContent = 'begun';
+        },
+        end: function ({canceled}) {
+            if (canceled) {
+                card_move(x0, y0);
+            }
+            output.textContent = canceled ? 'end, canceled' : 'end';
+        },
+    });
+});
+
+function card_move(x, y)
+{
+    card_x = x;
+    card_y = y;
+    card.style.left = `${x}px`;
+    card.style.top = `${y}px`;
+}
+
+card_move(card_x, card_y);
+</script>
+
+</body>
+</html>

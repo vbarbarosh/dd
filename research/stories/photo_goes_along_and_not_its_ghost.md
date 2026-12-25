@@ -8,6 +8,8 @@ Juno sorts her photos, each a link to its page. She pulls one to another place.
 mixins: [dd.prevent_default()]
 ```
 
+[Try it](examples/photo_goes_along_and_not_its_ghost.html)
+
 ## Expected
 
 The photo itself goes along. The browser does not start a drag of its own, with

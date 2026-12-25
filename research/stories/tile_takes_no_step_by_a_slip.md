@@ -9,6 +9,8 @@ She clicks, and her hand slips by 8 px, more than half a square.
 mixins: [dd.threshold(10), dd.grid(15)]
 ```
 
+[Try it](examples/tile_takes_no_step_by_a_slip.html)
+
 ## Expected
 
 The tile turns and stays on its square. Pulled on, the drag begins at 10 px, and

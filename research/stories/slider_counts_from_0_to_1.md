@@ -6,13 +6,16 @@ Hugo makes a slider for the volume. It is 240 px wide on his screen and 120 on a
 phone, and what he wants of it is a number from 0 to 1.
 
 ```js
-const to_share = function ({x, y}) {
+function share_from_point({x, y})
+{
     const {left, width} = slider.getBoundingClientRect();
     return {x: (x - left)/width, y};
-};
+}
 
-mixins: [dd.translate(to_share)]
+mixins: [dd.translate(share_from_point)]
 ```
+
+[Try it](examples/slider_counts_from_0_to_1.html)
 
 ## Expected
 

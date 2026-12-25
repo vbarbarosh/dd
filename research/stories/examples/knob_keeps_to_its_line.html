@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Knob keeps to its line</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .slider {
+            position: relative;
+            width: 300px;
+            height: 6px;
+            margin: 40px 20px;
+            background: #8886;
+            border-radius: 3px;
+        }
+
+        .knob {
+            position: absolute;
+            top: -9px;
+            width: 24px;
+            height: 24px;
+            margin-left: -12px;
+            box-sizing: border-box;
+            background: #cfe0ff;
+            border: 2px solid #5b8def;
+            border-radius: 50%;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        output {
+            display: block;
+            min-height: 1.5em;
+            font: 14px/1.5 ui-monospace, monospace;
+        }
+
+        p > output {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+
+<p>Pull the knob to the side and let your hand wander: it never leaves its line.</p>
+
+<div class="slider"><div class="knob"></div></div>
+<output></output>
+
+<script src="dd.js"></script>
+<script>
+const knob = document.querySelector('.knob');
+const output = document.querySelector('output');
+
+let knob_x = 80;
+let knob_y = 0;
+
+knob.addEventListener('pointerdown', function (event) {
+    const x0 = knob_x;
+    const y0 = knob_y;
+    dd({
+        event,
+        // Take it out: the knob goes wherever the hand does
+        mixins: [dd.only_x()],
+        update: function ({dx, dy}) {
+            knob_move(x0 + dx, y0 + dy);
+            output.textContent = `dx ${dx}, dy ${dy}`;
+        },
+    });
+});
+
+function knob_move(x, y)
+{
+    knob_x = x;
+    knob_y = y;
+    knob.style.left = `${x}px`;
+    knob.style.transform = `translateY(${y}px)`;
+}
+
+knob_move(knob_x, knob_y);
+</script>
+
+</body>
+</html>

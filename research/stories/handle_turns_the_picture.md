@@ -6,14 +6,17 @@ Theo has a small handle over his picture. He takes it and pulls it round, and
 the picture is to turn with it.
 
 ```js
-const to_angle = function ({x, y}) {
+function angle_from_point({x, y})
+{
     const {left, top, width, height} = picture.getBoundingClientRect();
     const angle = Math.atan2(y - top - height/2, x - left - width/2);
     return {x: 180*angle/Math.PI, y: 0};
-};
+}
 
-mixins: [dd.translate(to_angle)]
+mixins: [dd.translate(angle_from_point)]
 ```
+
+[Try it](examples/handle_turns_the_picture.html)
 
 ## Expected
 

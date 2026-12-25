@@ -6,10 +6,15 @@ Pia moves a track on the timeline of her audio, from its very start. A second is
 20 px wide there, and 100 px when she looks closer.
 
 ```js
-const to_seconds = ({x, y}) => ({x: x/px_per_second, y});
+function seconds_from_point({x, y})
+{
+    return {x: x/px_per_second, y};
+}
 
-mixins: [dd.translate(to_seconds), dd.grid(0.5)]
+mixins: [dd.translate(seconds_from_point), dd.grid(0.5)]
 ```
+
+[Try it](examples/track_goes_by_half_seconds_at_any_zoom.html)
 
 ## Expected
 

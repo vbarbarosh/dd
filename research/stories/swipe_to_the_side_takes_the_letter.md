@@ -9,6 +9,8 @@ up or down scrolls the list.
 mixins: [dd.only_x(), dd.threshold(10)]
 ```
 
+[Try it](examples/swipe_to_the_side_takes_the_letter.html)
+
 ## Expected
 
 At 10 px to the side the letter goes with the finger, and the list stands still.

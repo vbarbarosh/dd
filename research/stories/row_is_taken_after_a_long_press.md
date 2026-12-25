@@ -9,6 +9,8 @@ for 300 ms takes the row.
 mixins: [dd.threshold_ms(300)]
 ```
 
+[Try it](examples/row_is_taken_after_a_long_press.html)
+
 ## Expected
 
 The drag begins when the time is over, with the finger still: the row lifts, and

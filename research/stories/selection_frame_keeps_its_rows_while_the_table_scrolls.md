@@ -9,6 +9,8 @@ and turns the wheel with the button still down, to get further.
 mixins: [dd.translate(table)]
 ```
 
+[Try it](examples/selection_frame_keeps_its_rows_while_the_table_scrolls.html)
+
 ## Expected
 
 The corner where he pressed stays at row 3 and scrolls away with it: `x0`, `y0`

@@ -11,6 +11,8 @@ const drag = dd({event, update, end});
 card.on('deleted', () => drag.cancel());
 ```
 
+[Try it](examples/drag_ends_when_its_card_is_gone.html)
+
 ## Expected
 
 The drag ends there and then: `end` comes once, with `canceled`, and all that

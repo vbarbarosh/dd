@@ -6,8 +6,10 @@ Mona has a slider for the size of a photo, in percent. She wants whole fives,
 and nothing over 100.
 
 ```js
-mixins: [dd.translate(to_percent), dd.grid(5), dd.clamp_x(0, 100)]
+mixins: [dd.translate(percent_from_point), dd.grid(5), dd.clamp_x(0, 100)]
 ```
+
+[Try it](examples/slider_goes_by_fives_from_0_to_100.html)
 
 ## Expected
 

@@ -9,6 +9,8 @@ place and lets go.
 mixins: [dd.threshold(10), dd.no_pointer_events()]
 ```
 
+[Try it](examples/pulled_tile_does_not_turn.html)
+
 ## Expected
 
 The tile has moved and has not turned: the page still sleeps at the release, and

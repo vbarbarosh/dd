@@ -9,6 +9,8 @@ over text, over a link, over a button.
 mixins: [dd.cursor('col-resize')]
 ```
 
+[Try it](examples/cursor_says_what_goes_on_all_the_way.html)
+
 ## Expected
 
 The cursor is the two arrows from the begin to the end, whatever is under the

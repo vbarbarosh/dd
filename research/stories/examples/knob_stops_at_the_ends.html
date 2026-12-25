@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Knob stops at the ends</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .slider {
+            position: relative;
+            width: 200px;
+            height: 6px;
+            margin: 40px 20px;
+            background: #8886;
+            border-radius: 3px;
+        }
+
+        .knob {
+            position: absolute;
+            top: -9px;
+            width: 24px;
+            height: 24px;
+            margin-left: -12px;
+            box-sizing: border-box;
+            background: #cfe0ff;
+            border: 2px solid #5b8def;
+            border-radius: 50%;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        output {
+            display: block;
+            min-height: 1.5em;
+            font: 14px/1.5 ui-monospace, monospace;
+        }
+
+        p > output {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+
+<p>Pull the knob far past the end and come back: it waits at 200 until your hand is over it again.</p>
+
+<div class="slider"><div class="knob"></div></div>
+<output></output>
+
+<script src="dd.js"></script>
+<script>
+const knob = document.querySelector('.knob');
+const output = document.querySelector('output');
+const slider = document.querySelector('.slider');
+
+let knob_x = 80;
+
+knob.addEventListener('pointerdown', function (event) {
+    const x0 = knob_x;
+    dd({
+        event,
+        // Take the second one out: the knob goes past the end
+        mixins: [dd.translate(slider), dd.clamp_x(0, 200)],
+        update: function ({dx}) {
+            knob_move(x0 + dx);
+        },
+    });
+});
+
+function knob_move(x)
+{
+    knob_x = x;
+    knob.style.left = `${x}px`;
+    output.textContent = `at ${Math.round(x)}`;
+}
+
+knob_move(knob_x);
+</script>
+
+</body>
+</html>

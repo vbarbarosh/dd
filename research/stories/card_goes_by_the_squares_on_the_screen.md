@@ -9,6 +9,8 @@ canvas, which is at 50%.
 mixins: [dd.grid(15), dd.translate(canvas)]
 ```
 
+[Try it](examples/card_goes_by_the_squares_on_the_screen.html)
+
 ## Expected
 
 The card goes from square to square, 15 px on the screen at every zoom: 30 on

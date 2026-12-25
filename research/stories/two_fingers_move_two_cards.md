@@ -9,6 +9,8 @@ both, and lets go of the left one first.
 mixins: [dd.threshold(10), dd.no_pointer_events()]
 ```
 
+[Try it](examples/two_fingers_move_two_cards.html)
+
 ## Expected
 
 Each card goes with its own finger. The page sleeps until the second one is let

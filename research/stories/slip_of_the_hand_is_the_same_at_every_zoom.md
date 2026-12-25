@@ -9,6 +9,8 @@ clicks a machine to open it, and her hand slips by 4 px.
 mixins: [dd.threshold(10), dd.translate(plan)]
 ```
 
+[Try it](examples/slip_of_the_hand_is_the_same_at_every_zoom.html)
+
 ## Expected
 
 The machine opens and stays where it is. Listed before the translate, the

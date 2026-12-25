@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cursor says what goes on all the way</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .panes {
+            position: relative;
+            display: flex;
+            height: 260px;
+            border: 1px solid #8888;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .panes > div:first-child {
+            flex: none;
+            padding: 12px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .panes > div:last-child {
+            padding: 12px;
+        }
+
+        .line {
+            flex: none;
+            width: 4px;
+            background: #5b8def;
+            cursor: col-resize;
+            touch-action: none;
+        }
+    </style>
+</head>
+<body>
+
+<p>Pull the line between the panes: the cursor stays the two arrows, over text, a link and a button alike.</p>
+
+<div class="panes">
+    <div>Files</div>
+    <div class="line"></div>
+    <div><p>Some text to pass over on the way.</p><p><a href="#">A link</a></p><p><button type="button">A button</button></p></div>
+</div>
+
+<script src="dd.js"></script>
+<script>
+const pane = document.querySelector('.panes > div');
+const line = document.querySelector('.line');
+
+let pane_width = 140;
+
+pane_resize(pane_width);
+
+line.addEventListener('pointerdown', function (event) {
+    const width0 = pane_width;
+    dd({
+        event,
+        // Take it out: the cursor turns into a hand, a caret, an arrow
+        mixins: [dd.cursor('col-resize')],
+        update: function ({dx}) {
+            pane_resize(width0 + dx);
+        },
+    });
+});
+
+function pane_resize(width)
+{
+    pane_width = Math.max(60, width);
+    pane.style.width = `${pane_width}px`;
+}
+</script>
+
+</body>
+</html>

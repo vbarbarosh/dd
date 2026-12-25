@@ -9,6 +9,8 @@ the second place, and his hand goes 40 px to the side.
 mixins: [dd.only_y()]
 ```
 
+[Try it](examples/row_keeps_to_its_column.html)
+
 ## Expected
 
 The row goes up with the pointer, and sideways it stays in line with the others:

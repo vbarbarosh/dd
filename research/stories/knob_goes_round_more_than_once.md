@@ -9,6 +9,8 @@ and round.
 mixins: [dd.turn(knob)]
 ```
 
+[Try it](examples/knob_goes_round_more_than_once.html)
+
 ## Expected
 
 `dx` counts on past a whole turn: 350, 360, 370. It does not jump at the left,

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Two fingers move two cards</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            margin: 20px;
+            font: 15px/1.5 system-ui, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .board {
+            position: relative;
+            height: 300px;
+            border: 1px solid #8888;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .card {
+            position: absolute;
+            box-sizing: border-box;
+            width: 90px;
+            height: 45px;
+            padding: 9px 12px;
+            color: #123;
+            background: #cfe0ff;
+            border: 1px solid #5b8def;
+            border-radius: 6px;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        output {
+            display: block;
+            min-height: 1.5em;
+            font: 14px/1.5 ui-monospace, monospace;
+        }
+
+        p > output {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+
+<p>On a touch screen: a finger on each card, pull both, let go of one first. The other goes on.</p>
+
+<div class="board"><div class="card" data-x="30">Left</div><div class="card" data-x="180">Right</div></div>
+<output></output>
+
+<script src="dd.js"></script>
+<script>
+const output = document.querySelector('output');
+
+for (const card of document.querySelectorAll('.card')) {
+    make_movable(card, Number(card.dataset.x), 40);
+}
+
+function make_movable(card, x, y)
+{
+    move(x, y);
+    card.addEventListener('pointerdown', function (event) {
+        const x0 = x;
+        const y0 = y;
+        dd({
+            event,
+            // The other way round the page sleeps before the second finger comes
+            mixins: [dd.threshold(10), dd.no_pointer_events()],
+            update: function ({dx, dy}) {
+                move(x0 + dx, y0 + dy);
+                page_show();
+            },
+            end: page_show,
+        });
+    });
+
+    function move(new_x, new_y) {
+        x = new_x;
+        y = new_y;
+        card.style.left = `${x}px`;
+        card.style.top = `${y}px`;
+    }
+}
+
+function page_show()
+{
+    const is_asleep = (getComputedStyle(document.documentElement).pointerEvents === 'none');
+    output.textContent = is_asleep ? 'the page is asleep' : 'the page is awake';
+}
+</script>
+
+</body>
+</html>

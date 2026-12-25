@@ -10,6 +10,8 @@ picks the column.
 mixins: [dd.no_pointer_events()]
 ```
 
+[Try it](examples/card_finds_the_column_under_it_at_the_release.html)
+
 ## Expected
 
 In `end` the column is there. The page is awake by then: the mixins tidy up
