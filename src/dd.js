@@ -132,6 +132,9 @@ function dd(context)
     function on_way_down(event) {
         unheard.push(event);
         setTimeout(hear, 0);
+        if (is_escape(event)) {
+            use_up_escape(event);
+        }
     }
 
     function hear() {
@@ -207,8 +210,7 @@ function dd(context)
     }
 
     function keydown(event) {
-        // IE reports 'Esc'
-        if (event.key === 'Escape' || event.key === 'Esc') {
+        if (is_escape(event)) {
             cancel();
         }
     }
@@ -360,6 +362,33 @@ dd.no_pointer_events = function () {
         },
     };
 };
+
+function is_escape(event)
+{
+    // IE reports 'Esc'
+    return event.key === 'Escape' || event.key === 'Esc';
+}
+
+// One press of ESC does one thing: it cancels the drag, and a dialog around the
+// item stays open. Held down, the key comes again and again, after the drag too.
+// The page's own handlers can tell by [defaultPrevented].
+function use_up_escape(event)
+{
+    prevent(event);
+    document.addEventListener('keydown', prevent, true);
+    document.addEventListener('keyup', prevent, true);
+
+    function prevent(event) {
+        if (!is_escape(event)) {
+            return;
+        }
+        event.preventDefault();
+        if (event.type === 'keyup') {
+            document.removeEventListener('keydown', prevent, true);
+            document.removeEventListener('keyup', prevent, true);
+        }
+    }
+}
 
 // The release of a dragged link is a click on it, and would open it. One press
 // gives one click at most, so what is set during a press and dropped at the

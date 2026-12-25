@@ -312,10 +312,35 @@ describe('dd', function () {
         };
         dd(context);
         document.dispatchEvent(new window.KeyboardEvent('keydown', {key: 'Escape'}));
+        document.dispatchEvent(new window.KeyboardEvent('keyup', {key: 'Escape'}));
         assert.equal(context.canceled, true);
         assert.deepEqual(calls, ['end', 'end_nothreshold']);
         pointermove(200, 200);
         assert.equal(context.x, 100, 'detached: pointermove should have no effect');
+    });
+
+    it('should use up the ESC that cancels, for a dialog around to stay open', function () {
+        const el = document.body.appendChild(document.createElement('div'));
+        const heard = [];
+        el.addEventListener('keydown', v => heard.push(v.defaultPrevented));
+        assert.equal(is_used_up('keydown', 'Escape'), false, 'no drag');
+        dd({event: pointerdown(100, 50)});
+        assert.equal(is_used_up('keydown', 'a'), false, 'another key');
+        assert.equal(is_used_up('keydown', 'Escape'), true);
+        assert.equal(is_used_up('keyup', 'a'), false, 'another key');
+        assert.equal(is_used_up('keydown', 'Escape'), true, 'held down, it comes again');
+        assert.equal(is_used_up('keyup', 'Escape'), true);
+        assert.equal(is_used_up('keydown', 'Escape'), false, 'the next press');
+        assert.equal(is_used_up('keyup', 'Escape'), false, 'the next press');
+        dd({event: pointerdown(100, 50)});
+        assert.equal(is_used_up('keydown', 'Esc'), true, 'its name in IE');
+        assert.equal(is_used_up('keyup', 'Esc'), true, 'its name in IE');
+        assert.deepEqual(heard, [false, false, true, true, false, true], "the page's own handlers can tell");
+        el.remove();
+
+        function is_used_up(type, key) {
+            return !el.dispatchEvent(new window.KeyboardEvent(type, {key, bubbles: true, cancelable: true}));
+        }
     });
 
     it('should cancel when window loses focus', function () {
