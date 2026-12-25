@@ -31,9 +31,11 @@ https://vbarbarosh.github.io/dd/docs/
 - `npm ci`: the one command after `git pull`; there is no `bin/configure`
 - `bin/test`: every test; those with a word in their name: `bin/test -g ESC`
 - `bin/build`: `dist/`
-- `bin/release major|minor|patch`: from a clean tree, in one go, the version,
-  `dist/`, the unpkg addresses in `README.md` and `docs/`, the commit, the tag,
-  the push and `npm publish`. It runs no tests: `bin/test` comes first
+- `bin/release major|minor|patch`: from a clean `master`, in one go, the tests,
+  the version, `dist/`, the version in `README.md` and `docs/`, the commit, the
+  tag and the push. The pushed tag starts `.github/workflows/npm-publish.yml`,
+  which tests again and publishes the package on npm. A publish that failed is
+  run again there, on GitHub; the version stays
 
 <!-- rules: begin https://github.com/vbarbarosh/rules 0d0f279edfa0634749897856effda301aa1765e6 2026-12-24 -->
 

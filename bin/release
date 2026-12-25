@@ -24,6 +24,18 @@ if test -n "`git status -s`"; then
     exit 1
 fi
 
+# One branch: work and releases both go to master
+if test "`git branch --show-current`" != master; then
+    echo error: releases are made from master only >&2
+    exit 1
+fi
+
+# Before anything changes, all that could stop a release halfway: a push that
+# github refuses, packages other than those of the lock file, a failing test
+git push --dry-run
+npm ci
+bin/test
+
 # Increase a version without commiting it and making a tag
 npm version $1 --no-git-tag-version
 # Rebuild dist
@@ -32,7 +44,7 @@ npm run build
 
 version=$(node -e 'console.log(require("./package.json").version)')
 # Update version in docs
-sed -i 's:\(<sub><sub>v\)[0-9]\+\.[0-9]\+\.[0-9]\+\(</sub></sub>\):\1'$version'\2:' docs/index.html
+sed -i 's:\(<small>v\)[0-9]\+\.[0-9]\+\.[0-9]\+\(</small>\):\1'$version'\2:' docs/*.html
 # Update version in unpkg urls
 sed -i 's:@vbarbarosh/dd@[0-9]\+\.[0-9]\+\.[0-9]\+:@vbarbarosh/dd@'$version':' README.md docs/*.html
 
@@ -46,5 +58,5 @@ git tag v$version
 git push
 git push --tags
 
-# Publish package on npm
-npm publish
+# Publish package on npm: github does it, the pushed tag starts the
+# npm-publish workflow

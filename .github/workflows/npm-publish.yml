@@ -1,0 +1,44 @@
+# Publishes the package when a release tag is pushed (bin/release makes and
+# pushes the tag). A job that failed can be run again: the version stays.
+#
+# Signs in to npm by Trusted Publishing (OIDC): no token and no secret. The
+# trusted publisher is set in the package's settings on npmjs.com: GitHub
+# Actions, vbarbarosh/dd, workflow npm-publish.yml.
+#
+# The website has no job here: GitHub Pages takes it from the root of master, at
+# every push.
+
+name: npm publish
+
+on:
+  push:
+    tags: [ "v*" ]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      id-token: write # npm Trusted Publishing (OIDC)
+
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 24.x
+        cache: 'npm'
+        registry-url: 'https://registry.npmjs.org'
+    - run: npm install -g npm@latest
+    - run: npm ci
+    - name: Check tag matches package version
+      run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+    - run: bin/test
+    - run: bin/build
+    - name: Check committed dist is up to date with src
+      run: git diff --exit-code -- dist
+    - run: npm publish --access public
