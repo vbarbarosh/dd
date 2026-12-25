@@ -178,6 +178,38 @@ describe('dd', function () {
         pointerup(150, 50);
     });
 
+    it('should measure the threshold by what the pointer did on the screen', function () {
+        // One pixel past the press the grid rounds to its next line
+        const calls = [];
+        dd({event: pointerdown(124, 50), threshold: 10, mixins: [dd.grid(50)], ...recorder(['begin'], calls)});
+        pointermove(133, 50);
+        assert.deepEqual(calls, [], '9 px, and dx is 50');
+        pointermove(134, 50);
+        pointermove(200, 50);
+        assert.deepEqual(calls, ['begin'], '10 px, and only once');
+        pointerup(200, 50);
+    });
+
+    it('should measure the threshold the same at any zoom', function () {
+        for (const zoom of [0.1, 4]) {
+            const calls = [];
+            dd({
+                event: pointerdown(100, 50),
+                threshold: 10,
+                translate: function (ctx) {
+                    ctx.x = ctx.client_x/zoom;
+                    ctx.y = ctx.client_y/zoom;
+                },
+                begin: v => calls.push(v.dx),
+            });
+            pointermove(100, 59);
+            assert.deepEqual(calls, [], `9 px at zoom ${zoom}`);
+            pointermove(106, 58);
+            assert.deepEqual(calls, [6/zoom], `10 px at zoom ${zoom}, 6 of them sideways`);
+            pointerup(106, 58);
+        }
+    });
+
     it('should run only end_nothreshold when released below threshold', function () {
         const calls = [];
         const context = {

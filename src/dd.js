@@ -123,7 +123,8 @@ function dd(context)
         context.client_dx = context.client_x - context.client_x0;
         context.client_dy = context.client_y - context.client_y0;
         if (waiting_threshold) {
-            const d = Math.sqrt(context.dx*context.dx + context.dy*context.dy);
+            // On the screen: a grid rounds [dx] and [dy], a zoom scales them
+            const d = Math.sqrt(context.client_dx*context.client_dx + context.client_dy*context.client_dy);
             if (d < context.threshold) {
                 return;
             }
