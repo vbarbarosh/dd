@@ -170,6 +170,11 @@ function dd(context)
         if (pointer_id !== undefined && event.pointerId !== pointer_id) {
             return;
         }
+
+        // [mouseup] comes for every button, [pointerup] for the last one only
+        if (event.buttons > 0) {
+            return;
+        }
         context.event = event;
         end();
     }

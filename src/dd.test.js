@@ -487,6 +487,17 @@ describe('dd', function () {
         assert.deepEqual(calls, ['begin', 'end'], 'the next finger should drag nothing');
     });
 
+    it('should go on when another button is released', function () {
+        const context = {event: new window.MouseEvent('mousedown', {clientX: 100, clientY: 50, buttons: 1})};
+        dd(context);
+        document.dispatchEvent(new window.MouseEvent('mouseup', {clientX: 110, clientY: 80, button: 2, buttons: 1}));
+        document.dispatchEvent(new window.MouseEvent('mousemove', {clientX: 120, clientY: 90, buttons: 1}));
+        assert.equal(context.dx, 20, 'the left button is still held');
+        document.dispatchEvent(new window.MouseEvent('mouseup', {clientX: 120, clientY: 90}));
+        document.dispatchEvent(new window.MouseEvent('mousemove', {clientX: 200, clientY: 200, buttons: 1}));
+        assert.equal(context.x, 120, 'ended by the last release');
+    });
+
     it('should cancel on pointercancel when a mouse event started it', function () {
         const context = {event: new window.MouseEvent('mousedown', {clientX: 100, clientY: 50, buttons: 1})};
         dd(context);
