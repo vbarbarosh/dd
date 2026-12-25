@@ -27,7 +27,7 @@
   "bugs": {
     "url": "https://github.com/vbarbarosh/dd/issues"
   },
-  "homepage": "https://github.com/vbarbarosh/dd#readme",
+  "homepage": "https://vbarbarosh.github.io/dd/",
   "mocha": {
     "require": "test-setup.js",
     "spec": "src/**/*.test.js"

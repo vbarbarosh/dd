@@ -23,6 +23,13 @@ An abstraction for working with the mouse.
 
     <script src="https://unpkg.com/@vbarbarosh/dd@1.9.0/dist/dd.js"></script>
 
+## Documentation
+
+Full documentation: **[vbarbarosh.github.io/dd/docs](https://vbarbarosh.github.io/dd/docs/)**
+
+* [Playground](https://vbarbarosh.github.io/dd/docs/playground.html): drag a
+  block with a threshold and a grid, copy the code
+
 ## Description
 
 This abstraction comes from the following observations:
