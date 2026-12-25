@@ -52,6 +52,12 @@ pointer.
 | `[mouse_left]` | [Right press opens the menu and moves nothing](right_press_opens_the_menu_and_moves_nothing.md) |
 | `[threshold_ms]` | [Row is taken after a long press](row_is_taken_after_a_long_press.md) |
 | `[cursor]` | [Cursor says what goes on all the way](cursor_says_what_goes_on_all_the_way.md) |
+| `[cursor_by]` | [Cursor shows which way the hand goes](cursor_shows_which_way_the_hand_goes.md) |
+| `[only_x]` | [Knob keeps to its line](knob_keeps_to_its_line.md) |
+| `[only_y]` | [Row keeps to its column](row_keeps_to_its_column.md) |
+| `[translate]` | [Slider counts from 0 to 1](slider_counts_from_0_to_1.md) |
+| `[translate]` | [Handle turns the picture](handle_turns_the_picture.md) |
+| `[turn]` | [Knob goes round more than once](knob_goes_round_more_than_once.md) |
 
 ## Two, and their order
 
@@ -60,7 +66,10 @@ pointer.
 | `[threshold, translate]` | [Slip of the hand is the same at every zoom](slip_of_the_hand_is_the_same_at_every_zoom.md) |
 | `[translate, threshold]` | [Drag begins a whole pixel of the picture away](drag_begins_a_whole_pixel_of_the_picture_away.md) |
 | `[translate, grid]` | [Track goes by half seconds at any zoom](track_goes_by_half_seconds_at_any_zoom.md) |
+| `[translate, grid]` | [Handle turns by 15 degrees](handle_turns_by_15_degrees.md) |
 | `[grid, translate]` | [Card goes by the squares on the screen](card_goes_by_the_squares_on_the_screen.md) |
+| `[translate, clamp_x]` | [Knob stops at the ends](knob_stops_at_the_ends.md) |
+| `[only_x, threshold]` | [Swipe to the side takes the letter](swipe_to_the_side_takes_the_letter.md) |
 | `[threshold, grid]` | [Tile takes no step by a slip](tile_takes_no_step_by_a_slip.md) |
 | `[grid, threshold]` | [Nothing begins until the card has a new place](nothing_begins_until_the_card_has_a_new_place.md) |
 | `[threshold, no_pointer_events]` | [Button in a card takes its click](button_in_a_card_takes_its_click.md) |
@@ -84,6 +93,7 @@ either way.
 | mixins | story |
 |---|---|
 | `threshold`, `translate`, `grid` | [Same pull in all six orders](same_pull_in_all_six_orders.md) |
+| `[translate, grid, clamp_x]` | [Slider goes by fives from 0 to 100](slider_goes_by_fives_from_0_to_100.md) |
 | `[translate, grid, on_the_board]` | [Own mixin keeps the line on its board](own_mixin_keeps_the_line_on_its_board.md) |
 | nine in one list | [List reads from the press to the drag](list_reads_from_the_press_to_the_drag.md) |
 
@@ -109,5 +119,13 @@ Where the rule has an answer, it comes first.
   the way?
 - `[dd.threshold(5), dd.threshold_ms(300)]`: do the 300 ms run from the moment
   when the pointer is 5 px away, or from the press?
+- What do the bounds of `dd.clamp_x(0, 200)` hold: the place of the pointer, as
+  the rule has it, or that of the knob? Taken 5 px beside its middle,
+  [Rita's knob](knob_stops_at_the_ends.md) stops 5 px before the end or after
+  it.
+- Which way does the hand go, for
+  [Lars' cursor](cursor_shows_which_way_the_hand_goes.md): that of the last few
+  px, as he wants it, or that from the press, as `dx` has it? And how many px
+  back turn it?
 - A press that never became a drag, a click or a right press: does its promise
   say `canceled`, or something of its own?
