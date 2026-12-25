@@ -507,13 +507,24 @@
             if (example) {
                 example.target = '_blank';
                 example.parentElement.className = 'ways';
-                example.after(make_codepen_button(example.href));
+                example.after(make_sandbox_link(out.id), make_codepen_button(example.href));
             }
         }
         catch (error) {
             console.error(error);
             out.textContent = `${out.id}.md did not load`;
         }
+        return out;
+    }
+
+    // The sandbox fetches the example by its address, and dd.js beside it. The
+    // address is the website's wherever this page stands: a local server lets no
+    // other site read its files
+    function make_sandbox_link(story) {
+        const out = document.createElement('a');
+        out.href = `https://vbarbarosh.github.io/sandbox/src/?open=https://vbarbarosh.github.io/dd/research/stories/examples/${story}.html`;
+        out.target = '_blank';
+        out.textContent = 'Sandbox';
         return out;
     }
 

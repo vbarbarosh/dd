@@ -23,9 +23,10 @@ https://vbarbarosh.github.io/dd/docs/
   version from unpkg: it shows there only after a release. `stories.html` shows
   the files of `research/stories/` as they are. Its script reads them, for which
   it needs a web server over the whole repository: opened from the disk it shows
-  none. All six open with the same header: a change of it goes into each. Its
-  styles and the colors are in `site.css`, the light and the dark theme in
-  `theme.js`.
+  none. "Sandbox" there opens the website's copy of an example: a change of one
+  shows in the sandbox only after a release. All six open with the same header:
+  a change of it goes into each. Its styles and the colors are in `site.css`,
+  the light and the dark theme in `theme.js`.
 - `img/`: `cover.html` is the cover of the README. A photograph of it at
   1280 × 640, device scale factor 2, is `cover.png`, and with `?dark`
   `cover-dark.png`. The two `.svg` are the picture on the website's front page.

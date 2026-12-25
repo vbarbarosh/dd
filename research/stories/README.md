@@ -14,7 +14,7 @@ nothing to build: it opens from the disk too. All of them run on
 `examples/dd.js`, a small draft of dd with every mixin named here, and no part
 of the package. GitHub shows only the source of an example. On
 [the website](https://vbarbarosh.github.io/dd/docs/stories.html) "Try it" runs
-it, and "CodePen" opens it there, its code beside it.
+it; "Sandbox" and "CodePen" open it there, its code beside it.
 
 ## The rule behind them
 
