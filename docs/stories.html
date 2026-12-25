@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stories of @vbarbarosh/dd — what is expected of a drag and its mixins</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🖱️</text></svg>">
+    <script src="theme.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--fg);
+            font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+            transition: background-color .2s, color .2s;
+        }
+
+        a {
+            color: var(--accent);
+        }
+
+        code,
+        pre {
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font: 13px/1.5 ui-monospace, "SF Mono", Consolas, monospace;
+        }
+
+        code {
+            padding: 1px 5px;
+        }
+
+        /* A line too long goes on in the next one: no box of its own to scroll */
+        pre {
+            margin: 14px 0;
+            padding: 10px 12px;
+            white-space: pre-wrap;
+        }
+
+        pre code {
+            padding: 0;
+            background: none;
+            border: 0;
+        }
+
+        table {
+            width: 100%;
+            margin: 14px 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 10px;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        /* A column is as wide as its longest word, or wider */
+        th,
+        td {
+            padding: 7px 13px;
+            border-bottom: 1px solid var(--border);
+            overflow-wrap: break-word;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        tr:last-child td {
+            border-bottom: 0;
+        }
+
+        th {
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+        }
+
+        main {
+            display: grid;
+            grid-template-columns: 180px minmax(0, 1fr);
+            column-gap: 40px;
+            width: min(1440px, 100%);
+            margin: 0 auto;
+            padding: 42px 24px 72px;
+            overflow-wrap: anywhere;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(28px, 5vw, 46px);
+            line-height: 1.1;
+            letter-spacing: -.03em;
+        }
+
+        #intro,
+        #intro + p {
+            grid-column: 1 / -1;
+            max-width: 760px;
+        }
+
+        #intro p {
+            margin: 12px 0 0;
+        }
+
+        #intro + p {
+            margin: 12px 0 30px;
+        }
+
+        /* Beside the sections, in reach all the way down */
+        #side {
+            position: sticky;
+            top: 80px;
+            align-self: start;
+        }
+
+        #side[hidden] {
+            display: none;
+        }
+
+        #side[hidden] + #stories {
+            grid-column: 1 / -1;
+        }
+
+        #menu {
+            display: grid;
+            gap: 2px;
+        }
+
+        #menu a,
+        #motion_button {
+            padding: 5px 10px;
+            color: var(--muted);
+            border-radius: 7px;
+            font: 14px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+            text-decoration: none;
+        }
+
+        #motion_button {
+            margin: 14px 0 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        #menu a:hover,
+        #motion_button:hover {
+            color: var(--fg);
+            background: var(--code-bg);
+        }
+
+        /* A table too wide even so scrolls in its place, not with the page */
+        section:has(> table),
+        article > div:has(table) {
+            overflow-x: auto;
+        }
+
+        section + section {
+            margin-top: 48px;
+        }
+
+        section h2 {
+            margin: 0 0 12px;
+            font-size: 28px;
+            line-height: 1.2;
+            letter-spacing: -.025em;
+        }
+
+        section > p,
+        section > ul {
+            max-width: 760px;
+        }
+
+        section li {
+            margin: 6px 0;
+        }
+
+        /* The lists stand one under another with their columns in line */
+        section > table th:first-child {
+            width: 31%;
+        }
+
+        /* A story: its picture on the left, the words on the right, one under the
+           other in a narrow window */
+
+        article {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px 32px;
+            margin-top: 16px;
+            padding: 18px 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+        }
+
+        article:target {
+            border-color: var(--accent);
+        }
+
+        article > div {
+            flex: 1 1 420px;
+            min-width: 0;
+        }
+
+        article > div:empty {
+            display: none;
+        }
+
+        /* A picture takes the colors of the page's theme, not of the system */
+        article img {
+            display: block;
+            width: 100%;
+            aspect-ratio: auto 480 / 216;
+            color-scheme: light;
+        }
+
+        :root[data-theme="dark"] article img {
+            color-scheme: dark;
+        }
+
+        article h3 {
+            margin: 0 0 8px;
+            font-size: 18px;
+            line-height: 1.35;
+        }
+
+        article h4 {
+            margin: 0 0 4px;
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+        }
+
+        article p {
+            margin: 0 0 12px;
+        }
+
+        article > div > :last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 1200px) {
+            main {
+                display: block;
+                padding: 30px 16px 56px;
+            }
+
+            #side {
+                position: static;
+                margin-bottom: 34px;
+            }
+
+            #menu {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            #menu a {
+                background: var(--card);
+                border: 1px solid var(--border);
+            }
+        }
+
+        /* On a phone a picture goes from edge to edge of its card */
+        @media (max-width: 500px) {
+            article {
+                padding: 18px 14px;
+            }
+
+            article img {
+                width: calc(100% + 20px);
+                max-width: none;
+                margin: 0 -10px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="site-header">
+    <a class="brand" href="index.html">
+        <span class="brand-badge" aria-hidden="true">dd</span>
+        <span class="brand-name">@vbarbarosh/dd <small>v1.9.0</small></span>
+    </a>
+    <nav class="header-nav" aria-label="Pages">
+        <a href="index.html">Docs</a>
+        <a href="index.html#api">API</a>
+        <a href="playground.html">Playground</a>
+        <a href="demo1.html">Demos</a>
+        <a href="stories.html" aria-current="page">Stories</a>
+    </nav>
+    <div class="header-links">
+        <a class="header-icon" href="https://github.com/vbarbarosh/dd" target="_blank" rel="noreferrer" title="GitHub" aria-label="GitHub">
+            <svg viewBox="0 0 16 16" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" /></svg>
+        </a>
+        <button id="theme_button" class="header-icon" type="button" aria-label="Switch color theme">
+            <svg class="theme-sun" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z" /></svg>
+            <svg class="theme-moon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z" /></svg>
+        </button>
+    </div>
+</header>
+
+<main>
+
+    <div id="intro">
+        <h1>Stories</h1>
+    </div>
+
+    <p>The files on GitHub: <a href="https://github.com/vbarbarosh/dd/tree/master/research/stories" target="_blank" rel="noreferrer">research/stories</a></p>
+
+    <div id="side" hidden>
+        <nav id="menu" aria-label="Sections"></nav>
+        <button id="motion_button" type="button"></button>
+    </div>
+
+    <div id="stories">
+        <noscript>A script shows the stories here. Without it, read their files on GitHub.</noscript>
+    </div>
+
+</main>
+
+<script src="https://unpkg.com/marked@18.3.0/lib/marked.umd.js"></script>
+<script>
+// Shows the files of research/stories as they are: its README.md, and in each
+// section of it the stories that the section's table lists. A new story takes
+// its row in that table and nothing here
+(function () {
+    let is_still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let place_timer = null;
+
+    const folder_url = new URL('../research/stories/', location.href);
+    const motion_button = document.querySelector('#motion_button');
+    const stories = document.querySelector('#stories');
+
+    motion_button.addEventListener('click', function () {
+        is_still = !is_still;
+        refresh_pictures();
+    });
+    refresh_stories();
+
+    async function refresh_stories() {
+        stories.textContent = 'Loading the stories…';
+        try {
+            const [lead, ...chapters] = (await text_fetch('README.md')).split(/^(?=## )/m);
+            const sections = await Promise.all(chapters.map(v => make_section(v)));
+            document.querySelector('#intro').replaceChildren(content_from_markdown(lead, 0));
+            document.querySelector('#menu').append(...sections.map(v => make_menu_link(v)));
+            document.querySelector('#side').hidden = false;
+            stories.replaceChildren(...sections);
+            refresh_pictures();
+        }
+        catch (error) {
+            console.error(error);
+            stories.textContent = (location.protocol === 'file:')
+                ? 'A page opened from the disk cannot read the stories. Read their files on GitHub.'
+                : 'The stories did not load. Reload the page, or read their files on GitHub.';
+            return;
+        }
+
+        // The browser looks for the reader's place, or for what the address
+        // names, before the text has come. Both are found here, with the text
+        if (history.state) {
+            window.scrollTo(0, history.state.scroll_y);
+        }
+        else if (location.hash) {
+            location.replace(location.hash);
+        }
+        window.addEventListener('scroll', place_save_later);
+    }
+
+    // A picture with #still at the end of its address does not move. With the
+    // hash alone changed Safari goes on with the picture it has, hence ?still
+    function refresh_pictures() {
+        const imgs = stories.querySelectorAll('img');
+        motion_button.hidden = (imgs.length === 0);
+        motion_button.textContent = is_still ? 'Play the pictures' : 'Stop the pictures';
+        for (const img of imgs) {
+            const url = new URL(img.src);
+            url.search = is_still ? 'still' : '';
+            url.hash = is_still ? 'still' : '';
+            img.src = url.href;
+        }
+    }
+
+    // At a pause in the scrolling: a state written as the page closes is lost
+    function place_save_later() {
+        clearTimeout(place_timer);
+        place_timer = setTimeout(() => history.replaceState({scroll_y: window.scrollY}, ''), 150);
+    }
+
+    async function text_fetch(name) {
+        const response = await fetch(new URL(name, folder_url));
+        if (!response.ok) {
+            throw new Error(`${name}: ${response.status}`);
+        }
+        return response.text();
+    }
+
+    // A link to a story leads to it on this page, any other link and a picture
+    // to where they lead in the folder
+    function content_from_markdown(markdown, heading_shift) {
+        const template = document.createElement('template');
+        template.innerHTML = marked.parse(markdown, {
+            walkTokens: function (token) {
+                if (token.type === 'heading') {
+                    token.depth += heading_shift;
+                }
+                if ((token.type === 'link') || (token.type === 'image')) {
+                    const story = token.href.match(/^(\w+)\.md$/);
+                    token.href = story ? `#${story[1]}` : new URL(token.href, folder_url).href;
+                }
+            },
+        });
+        for (const img of template.content.querySelectorAll('img')) {
+            img.loading = 'lazy';
+        }
+        return template.content;
+    }
+
+    async function make_section(markdown) {
+        const out = document.createElement('section');
+        out.append(content_from_markdown(markdown, 0));
+        const title = out.querySelector('h2').textContent;
+        out.id = title.toLowerCase().replace(/[^\w ]/g, '').replace(/ /g, '-');
+        const links = Array.from(out.querySelectorAll('td a[href^="#"]'));
+        out.append(...await Promise.all(links.map(v => make_story(v))));
+        return out;
+    }
+
+    function make_menu_link(section) {
+        const out = document.createElement('a');
+        out.href = `#${section.id}`;
+        out.textContent = section.querySelector('h2').textContent;
+        return out;
+    }
+
+    async function make_story(link) {
+        const out = document.createElement('article');
+        out.id = link.hash.slice(1);
+        try {
+            const text = await text_fetch(`${out.id}.md`);
+
+            // The title and the picture beside the words. With no picture, the
+            // title and the use beside what is expected
+            const cut = /^!\[/m.test(text) ? /(?<=^!\[.*\n)/m : /^(?=## )/m;
+            const [left, ...right] = text.split(cut);
+            for (const markdown of [left, right.join('')]) {
+                const side = document.createElement('div');
+                side.append(content_from_markdown(markdown, 2));
+                out.append(side);
+            }
+        }
+        catch (error) {
+            console.error(error);
+            out.textContent = `${out.id}.md did not load`;
+        }
+        return out;
+    }
+})();
+</script>
+
+</body>
+</html>

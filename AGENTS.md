@@ -20,9 +20,12 @@ https://vbarbarosh.github.io/dd/docs/
 - `docs/`: the website, plain HTML with no build. `index.html` and
   `playground.html` load `../dist/dd.js`: a change of `src/dd.js` shows there
   only after `bin/build`. `demo1.html` to `demo3.html` load the released
-  version from unpkg: it shows there only after a release. All five open with the
-  same header: a change of it goes into each. Its styles and the colors are in
-  `site.css`, the light and the dark theme in `theme.js`.
+  version from unpkg: it shows there only after a release. `stories.html` shows
+  the files of `research/stories/` as they are. Its script reads them, for which
+  it needs a web server over the whole repository: opened from the disk it shows
+  none. All six open with the same header: a change of it goes into each. Its
+  styles and the colors are in `site.css`, the light and the dark theme in
+  `theme.js`.
 - GitHub Pages gets the website from a release, once npm has the package: a push
   alone changes nothing online. The two settings it needs on GitHub are at the
   top of `.github/workflows/npm-publish.yml`. The `index.html` of the root leads
@@ -33,7 +36,8 @@ https://vbarbarosh.github.io/dd/docs/
   needs it writes its line there, under the version to come.
 - `research/`: experiments, no part of the package. In `research/stories/` small
   uses of dd, each with what is expected of it: the mixins of 2.0.0 are made to
-  fit them, and a new use gets a story of its own.
+  fit them. A new use gets a story of its own and its row in a table of the
+  `README.md` there: from it `docs/stories.html` takes the story.
 
 ## Commands
 
