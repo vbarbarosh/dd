@@ -1,4 +1,7 @@
-![@vbarbarosh/dd](img/cover.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/cover-dark.png">
+  <img alt="@vbarbarosh/dd" src="img/cover.png">
+</picture>
 
 An abstraction for working with the mouse.
 

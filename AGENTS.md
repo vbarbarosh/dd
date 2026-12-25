@@ -26,6 +26,9 @@ https://vbarbarosh.github.io/dd/docs/
   none. All six open with the same header: a change of it goes into each. Its
   styles and the colors are in `site.css`, the light and the dark theme in
   `theme.js`.
+- `img/`: `cover.html` is the cover of the README. A photograph of it at
+  1280 × 640, device scale factor 2, is `cover.png`, and with `?dark`
+  `cover-dark.png`. The two `.svg` are the picture on the website's front page.
 - GitHub Pages gets the website from a release, once npm has the package: a push
   alone changes nothing online. The two settings it needs on GitHub are at the
   top of `.github/workflows/npm-publish.yml`. The `index.html` of the root leads
