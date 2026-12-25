@@ -27,7 +27,9 @@ https://vbarbarosh.github.io/dd/docs/
   pull request to `master`.
 - `CHANGELOG.md`: what a caller has to look at in a newer version. A change that
   needs it writes its line there, under the version to come.
-- `research/`: experiments, no part of the package.
+- `research/`: experiments, no part of the package. In `research/stories/` small
+  uses of dd, each with what is expected of it: the mixins of 2.0.0 are made to
+  fit them, and a new use gets a story of its own.
 
 ## Commands
 

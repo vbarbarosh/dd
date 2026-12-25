@@ -1,0 +1,19 @@
+# Photo goes along and not its ghost
+
+Juno sorts her photos, each a link to its page. She pulls one to another place.
+
+```js
+mixins: [dd.prevent_default()]
+```
+
+## Expected
+
+The photo itself goes along. The browser does not start a drag of its own, with
+a pale copy at the pointer, and selects no text on the way. The release opens
+nothing. A press without a move is still a click, and the page of the photo
+opens.
+
+## Why
+
+A browser drags photos and links by itself. Once it does, the page gets no more
+moves, and the photo stays where it was.

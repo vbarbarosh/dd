@@ -1,0 +1,18 @@
+# Photo waits for the threshold without its ghost
+
+Xena opens a photo with a click and moves it with a pull.
+
+```js
+mixins: [dd.prevent_default(), dd.threshold(10)]
+```
+
+## Expected
+
+Listed before the threshold, `prevent_default` works from the press on, and the
+browser starts no drag of its own. At 10 px the photo itself goes along, and its
+release opens nothing. A click with a slip of 3 px opens it.
+
+## Why
+
+The browser does not wait for the threshold: it starts after a few px, and then
+the page gets no more moves.
