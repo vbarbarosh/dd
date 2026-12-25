@@ -29,7 +29,7 @@ https://vbarbarosh.github.io/dd/docs/
 ## Commands
 
 - `npm ci`: the one command after `git pull`; there is no `bin/configure`
-- `bin/test`: every test; those with a word in their name: `bin/test -- -g ESC`
+- `bin/test`: every test; those with a word in their name: `bin/test -g ESC`
 - `bin/build`: `dist/`
 - `bin/release major|minor|patch`: from a clean tree, in one go, the version,
   `dist/`, the unpkg addresses in `README.md` and `docs/`, the commit, the tag,
