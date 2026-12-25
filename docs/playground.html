@@ -647,9 +647,12 @@
             translate: function (ctx) {
                 const port_rect = transformport.getBoundingClientRect();
                 const matrix = new DOMMatrix(getComputedStyle(transformed_world).transform);
+
+                // Turned or scaled up, the world is larger than its board: the
+                // pointer is kept on the board, and with it the marker it holds
                 const local = new DOMPoint(
-                    ctx.client_x - port_rect.left - transformport.clientLeft,
-                    ctx.client_y - port_rect.top - transformport.clientTop
+                    clamp(ctx.client_x - port_rect.left - transformport.clientLeft, 16, transformport.clientWidth - 16),
+                    clamp(ctx.client_y - port_rect.top - transformport.clientTop, 16, transformport.clientHeight - 16)
                 ).matrixTransform(matrix.inverse());
                 ctx.x = local.x;
                 ctx.y = local.y;
