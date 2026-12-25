@@ -379,18 +379,26 @@
         window.addEventListener('scroll', place_save_later);
     }
 
-    // A picture with #still at the end of its address does not move. With the
-    // hash alone changed Safari goes on with the picture it has, hence ?still
     function refresh_pictures() {
-        const imgs = stories.querySelectorAll('img');
+        const imgs = document.querySelectorAll('img[data-src]');
         motion_button.hidden = (imgs.length === 0);
         motion_button.textContent = is_still ? 'Play the pictures' : 'Stop the pictures';
         for (const img of imgs) {
-            const url = new URL(img.src);
-            url.search = is_still ? 'still' : '';
-            url.hash = is_still ? 'still' : '';
-            img.src = url.href;
+            refresh_picture(img);
         }
+    }
+
+    // A still picture is one of its own: the file, still whatever its address.
+    // By #still in the address alone Chrome holds it still only the first time.
+    // The button may be pressed again while the file comes: [is_still] is asked
+    // after it
+    async function refresh_picture(img) {
+        if (is_still && !img.dataset.still) {
+            const svg = await text_fetch(img.dataset.src);
+            const file = new Blob([svg.replace('#still:target', '')], {type: 'image/svg+xml'});
+            img.dataset.still = URL.createObjectURL(file);
+        }
+        img.src = is_still ? img.dataset.still : img.dataset.src;
     }
 
     // At a pause in the scrolling: a state written as the page closes is lost
@@ -424,6 +432,12 @@
         });
         for (const img of template.content.querySelectorAll('img')) {
             img.loading = 'lazy';
+        }
+
+        // Shown by refresh_picture, moving or still
+        for (const img of template.content.querySelectorAll('img[src$=".svg"]')) {
+            img.dataset.src = img.src;
+            img.removeAttribute('src');
         }
         return template.content;
     }
