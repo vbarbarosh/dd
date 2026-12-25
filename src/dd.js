@@ -303,6 +303,21 @@ dd.prevent_default = function () {
             document.removeEventListener('selectstart', prevent_selection, true);
         },
     };
+
+    // Made for each drag: its end takes off its own, not those of another drag
+    function prevent(event) {
+        event.preventDefault();
+    }
+
+    function prevent_selection(event) {
+        // It is sent to the text itself
+        const el = (event.target.nodeType === 3) ? event.target.parentNode : event.target;
+
+        // The caret of an editable is a selection too
+        if (!el.isContentEditable) {
+            event.preventDefault();
+        }
+    }
 };
 
 // The page is off from the press on: an iframe beside a thin splitter would
@@ -346,31 +361,17 @@ dd.no_pointer_events = function () {
     };
 };
 
-function prevent(event)
-{
-    event.preventDefault();
-}
-
-function prevent_selection(event)
-{
-    // It is sent to the text itself
-    const el = (event.target.nodeType === 3) ? event.target.parentNode : event.target;
-
-    // The caret of an editable is a selection too
-    if (!el.isContentEditable) {
-        event.preventDefault();
-    }
-}
-
 // The release of a dragged link is a click on it, and would open it. One press
 // gives one click at most, so what is set during a press and dropped at the
 // next one meets no other click. A key and a script click without a press:
 // their [detail] is 0.
 function prevent_next_click()
 {
+    // [mousedown] comes for another button of the same press too
+    const press = window.PointerEvent ? 'pointerdown' : 'mousedown';
+
     document.addEventListener('click', click, true);
-    document.addEventListener('pointerdown', off, true);
-    document.addEventListener('mousedown', off, true);
+    document.addEventListener(press, off, true);
 
     function click(event) {
         if (event.detail > 0) {
@@ -381,8 +382,7 @@ function prevent_next_click()
 
     function off() {
         document.removeEventListener('click', click, true);
-        document.removeEventListener('pointerdown', off, true);
-        document.removeEventListener('mousedown', off, true);
+        document.removeEventListener(press, off, true);
     }
 }
 

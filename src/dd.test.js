@@ -705,6 +705,20 @@ describe('dd.prevent_default', function () {
         assert.equal(is_prevented(el.firstChild, 'selectstart'), false);
     });
 
+    it('should last until the end of its own drag', function () {
+        press(20);
+
+        // A finger beside the mouse
+        const event = new window.PointerEvent('pointerdown', {clientX: 10, clientY: 10, pointerId: 2});
+        dd({event, mixins: [dd.prevent_default()]});
+        pointerup(10, 10, 2);
+        assert.equal(is_prevented(el, 'dragstart'), true);
+        assert.equal(is_prevented(el.firstChild, 'selectstart'), true);
+        pointerup(100, 50);
+        assert.equal(is_prevented(el, 'dragstart'), false);
+        assert.equal(is_prevented(el.firstChild, 'selectstart'), false);
+    });
+
     it('should leave the caret in an editable alone', function () {
         // jsdom has no [isContentEditable]
         el.isContentEditable = true;
@@ -719,6 +733,14 @@ describe('dd.prevent_default', function () {
         pointerup(300, 50);
         assert.equal(is_prevented(el, 'click', 1), true);
         assert.equal(is_prevented(el, 'click', 1), false, 'one press, one click');
+    });
+
+    it('should prevent the click after another button was pressed in the drag', function () {
+        press(20);
+        pointermove(300, 50);
+        el.dispatchEvent(new window.MouseEvent('mousedown', {bubbles: true, button: 1, buttons: 5}));
+        pointerup(300, 50);
+        assert.equal(is_prevented(el, 'click', 1), true);
     });
 
     it('should prevent the click that comes after ESC', function () {
@@ -778,11 +800,19 @@ describe('dd.prevent_default', function () {
         el.dispatchEvent(new window.PointerEvent('pointerdown', {bubbles: true}));
         assert.equal(is_prevented(el, 'click', 1), false, 'the next press');
 
-        press(20);
-        pointermove(300, 50);
-        pointerup(300, 50);
-        el.dispatchEvent(new window.MouseEvent('mousedown', {bubbles: true}));
-        assert.equal(is_prevented(el, 'click', 1), false, 'the next press without PointerEvent');
+        const saved = window.PointerEvent;
+        delete window.PointerEvent;
+        try {
+            const event = new window.MouseEvent('mousedown', {clientX: 100, clientY: 50});
+            dd({event, threshold: 20, mixins: [dd.prevent_default()]});
+            document.dispatchEvent(new window.MouseEvent('mousemove', {clientX: 300, clientY: 50}));
+            document.dispatchEvent(new window.MouseEvent('mouseup', {clientX: 300, clientY: 50}));
+            el.dispatchEvent(new window.MouseEvent('mousedown', {bubbles: true}));
+            assert.equal(is_prevented(el, 'click', 1), false, 'the next press without PointerEvent');
+        }
+        finally {
+            window.PointerEvent = saved;
+        }
     });
 });
 
