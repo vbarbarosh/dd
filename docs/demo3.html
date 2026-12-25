@@ -37,7 +37,7 @@
 
 <div id="app" class="rel w800 h400 ma bs5 rainbow">
 
-    <div v-for="item in items" v-on:mousedown="mousedown_item($event, item)" v-bind:style="render_style_item(item)" class="abs w50 h50 fs10 flex-row-center">
+    <div v-for="item in items" v-on:pointerdown="pointerdown_item($event, item)" v-bind:style="render_style_item(item)" style="touch-action:none" class="abs w50 h50 fs10 flex-row-center">
         {{ item.x }},{{ item.y }}
     </div>
 
@@ -58,7 +58,7 @@
         render_style_item: function (item) {
             return {top: px(item.y), left: px(item.x)};
         },
-        mousedown_item: function (event, item) {
+        pointerdown_item: function (event, item) {
             const {x, y} = item;
             dd({
                 event,
