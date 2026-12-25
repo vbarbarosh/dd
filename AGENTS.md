@@ -38,7 +38,9 @@ https://vbarbarosh.github.io/dd/docs/
   the version, `dist/`, the version in `README.md` and `docs/`, the commit, the
   tag and the push. The pushed tag starts `.github/workflows/npm-publish.yml`,
   which tests again and publishes the package on npm. A publish that failed is
-  run again there, on GitHub; the version stays
+  run again there, on GitHub; the version stays. 2.0.0 comes with the new
+  mechanism of the mixins, sketched at the end of `src/dd.js`: until it is in, a
+  release is `minor` or `patch`
 
 <!-- rules: begin https://github.com/vbarbarosh/rules 0d0f279edfa0634749897856effda301aa1765e6 2026-12-24 -->
 
